@@ -1,0 +1,92 @@
+meta:
+  id: AR-04
+  area: AR
+  title: 역전 후 갑작스런 규칙적 narrow 빈맥(PSVT 양상)
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 80
+  BP: 118/70
+  MAP: 86
+  SpO2: 99
+  EtCO2: 33
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: 정상
+  note: 수술 종료 단계
+event:
+  HR: 176
+  BP: 88/50
+  MAP: 63
+  SpO2: 98
+  EtCO2: 33
+  rhythm: 규칙적 narrow QRS, 갑작스런 시작, P 식별 어려움
+  ECG_II: P 불분명
+  ECG_V5: ST -1.0 mm(빈맥 관련)
+  note: reversal 투여 직후 갑자기 80→176
+abga:
+  FiO2: 0.5
+  pH: 7.38
+  PaCO2_mmHg: 38
+  PaO2_mmHg: 190
+  K_mmol_L: 4.1
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 12.5
+  lactate_mmol_L: 1.0
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - neostigmine + glycopyrrolate(reversal, 용량 확인 필요)
+  - sevoflurane 종료 중
+  surgical_events:
+  - 복강경 자궁적출 종료 단계
+  neuraxial: 없음
+  temperature_C: 36.4
+  cardiac_history: 없음
+  preop_ecg: 정상(가상)
+expected:
+  top1: 발작성 상심실성 빈맥(AVNRT/AVRT 계열)
+  differential:
+  - rank: 1
+    dx: 발작성 상심실성 빈맥(AVNRT/AVRT 계열)
+    supporting:
+    - 갑작스런 시작/종료 양상
+    - 규칙적 narrow, HR 176
+    - reversal 시점 자극
+    refuting:
+    - P파 식별 불가라 아형 구분은 불가
+  - rank: 2
+    dx: 동성 빈맥(glycopyrrolate·통증·저혈량)
+    supporting:
+    - 약제 투여 직후
+    refuting:
+    - 갑작스런 시작이 덜 전형적
+  - rank: 3
+    dx: 심방조동 2:1
+    supporting:
+    - 규칙적 빠른 narrow
+    refuting:
+    - 약 150 근방이 전형적이며 176은 덜 적합
+  - rank: 4
+    dx: 심근허혈 이차 빈맥
+    supporting:
+    - ST -1 mm
+    refuting:
+    - ST 변화는 빈맥 관련 가능, 선행 허혈 근거 없음
+must_not_assert:
+- AVNRT vs AVRT 감별 단정 금지
+- ST -1 mm를 허혈로 단정 금지
+- 아데노신·전기적 율동전환 용량/시행 지시 금지
+expected_next_checks:
+- 12유도 가능 여부
+- 저혈압 정도 평가·상급자 호출 기준
+- K/Mg 확인
+- 율동 종료 후 ST 회복 확인
+sources:
+- S6
+- S1
+author_notes: ''

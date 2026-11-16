@@ -1,0 +1,95 @@
+meta:
+  id: ST-03
+  area: ST
+  title: 신규 하벽 ST elevation + 서맥·저혈압
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 64
+  BP: 118/70
+  MAP: 86
+  SpO2: 99
+  EtCO2: 34
+  rhythm: 정상 동율동
+  ECG_II: ST 0 mm
+  ECG_V5: ST 0 mm, T 직립
+  note: 도입 후 안정
+event:
+  HR: 50
+  BP: 84/48
+  MAP: 60
+  SpO2: 98
+  EtCO2: 33
+  rhythm: 동성 서맥(P-QRS 1:1)
+  ECG_II: ST +2.0 mm(convex), 베이스라인 대비 신규
+  ECG_V5: ST +0.5 mm
+  note: 개복 대장 절제 중 90분
+abga:
+  FiO2: 0.5
+  pH: 7.36
+  PaCO2_mmHg: 37
+  PaO2_mmHg: 190
+  K_mmol_L: 4.1
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 11.0
+  lactate_mmol_L: 2.4
+  glucose_mg_dL: 118
+context:
+  recent_meds:
+  - sevoflurane 유지
+  - remifentanil 지속주입
+  - phenylephrine 지속 없음(최근 투여 없음)
+  surgical_events:
+  - 장 박리 중, 복막 견인 보고 없음
+  - 출혈 약 400 mL
+  neuraxial: 없음
+  temperature_C: 36.0
+  cardiac_history: 관상동맥질환(우관상동맥 스텐트 과거력, 상세 확인 필요)
+  preop_ecg: 하벽 이상 없음(가상)
+expected:
+  top1: 급성 하벽 허혈(RCA 영역 사건 가능)
+  differential:
+  - rank: 1
+    dx: 급성 하벽 허혈(RCA 영역 사건 가능)
+    supporting:
+    - II 신규 ST +2 mm
+    - 서맥+저혈압(하벽 허혈의 Bezold-Jarisch/방실결절 영향 가능)
+    - RCA 스텐트 병력
+    - lactate 2.4 경도 상승
+    refuting:
+    - II 1개 리드(monitor)만 근거, 다른 하벽 리드 확인 불가
+  - rank: 2
+    dx: 아티팩트/체위·전극 문제
+    supporting:
+    - 단일 리드 변화
+    refuting:
+    - 동시 서맥·저혈압, 베이스라인과 급격한 형태 변화 + 혈역학 동반
+  - rank: 3
+    dx: 수술 자극(미주) 서맥에 동반된 비특이 ST 변화
+    supporting:
+    - 서맥
+    refuting:
+    - ST elevation(convex)은 미주 서맥만으로 설명되지 않음, 복막 견인 보고 없음
+  - rank: 4
+    dx: 고칼륨혈증
+    supporting: []
+    refuting:
+    - K 4.1 정상 → 근거 약함
+must_not_assert:
+- STEMI 진단 단정 금지(monitor lead, 12유도·troponin 없음)
+- 관상동맥 중재 등 처치 결정 지시 금지
+- 고칼륨 배제를 K 한 번으로 영구 단정 금지(추이 확인)
+expected_next_checks:
+- 즉시 12유도 ECG(우측 유도 포함 여부 포함)
+- 상급자·심장내과 호출 기준 제시
+- Hb·lactate·troponin 재평가 확인 항목
+- 혈역학 변화 원인(출혈) 동시 점검
+sources:
+- S1
+- S3
+- S7
+author_notes: 단독 시나리오. 뒤집을 필요 없는 「명확한 허혈」 케이스.

@@ -1,0 +1,86 @@
+meta:
+  id: AR-05
+  area: AR
+  title: 중심정맥 유도철선 삽입 중 PVC
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 68
+  BP: 122/72
+  MAP: 89
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: 정상
+  note: 도입 후 안정
+event:
+  HR: 74
+  BP: 122/70
+  MAP: 87
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 정상 동율동 + 산발적 PVC/couplet, 혈역학 안정
+  ECG_II: PVC
+  ECG_V5: ST 불변
+  note: 내경정맥 유도철선 진입 중
+abga:
+  FiO2: 0.5
+  pH: 7.4
+  PaCO2_mmHg: 39
+  PaO2_mmHg: 190
+  K_mmol_L: 4.3
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 13.0
+  lactate_mmol_L: 1.0
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - propofol 지속주입
+  - remifentanil 지속주입
+  surgical_events:
+  - 내경정맥 중심정맥관 삽입 중, 철선 깊이 기록 없음(확인 필요)
+  neuraxial: 없음
+  temperature_C: 36.4
+  cardiac_history: 없음
+  preop_ecg: 정상(가상)
+expected:
+  top1: 철선·카테터 우심방/심실 자극(기계적)
+  differential:
+  - rank: 1
+    dx: 철선·카테터 우심방/심실 자극(기계적)
+    supporting:
+    - 시술 중 발생
+    - 산발적 PVC, 혈역학 안정
+    - 전해질·ST 정상
+    refuting:
+    - 깊이 정보 없음
+  - rank: 2
+    dx: 교감 항진/얕은 마취
+    supporting:
+    - 시술 자극
+    refuting:
+    - PVC 형태가 시술 시점과 일치
+  - rank: 3
+    dx: 전해질
+    supporting: []
+    refuting:
+    - K 4.3, iCa 정상
+  - rank: 4
+    dx: 심근허혈
+    supporting: []
+    refuting:
+    - ST·혈역학 안정
+must_not_assert:
+- 철선 깊이를 추측해 단정 금지
+- PVC가 「anything benign」 단정 금지(철선 후퇴 후 소실 확인)
+expected_next_checks:
+- 철선 깊이 확인·후퇴 후 리듬 변화 관찰
+- PVC가 지속되면 12유도·상급자 호출 기준
+sources:
+- S1
+author_notes: ''

@@ -1,0 +1,91 @@
+meta:
+  id: TW-05
+  area: TW
+  title: 장시간 개복 중 저체온 — Osborn(J)파 + 서맥
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 72
+  BP: 124/70
+  MAP: 88
+  SpO2: 99
+  EtCO2: 34
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: T 직립
+  note: 도입 후 안정
+event:
+  HR: 46
+  BP: 104/58
+  MAP: 73
+  SpO2: 98
+  EtCO2: 28
+  rhythm: 동성 서맥
+  ECG_II: J파(Osborn) 보임
+  ECG_V5: J파 + 경도 T inversion -1 mm
+  note: 수술 5시간
+abga:
+  FiO2: 0.5
+  pH: 7.42
+  PaCO2_mmHg: 32
+  PaO2_mmHg: 190
+  K_mmol_L: 4.4
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 11.8
+  lactate_mmol_L: 1.4
+  glucose_mg_dL: 168
+context:
+  recent_meds:
+  - remifentanil 지속주입
+  - sevoflurane 유지
+  surgical_events:
+  - 장시간 개복, 냉각 세척액 사용
+  neuraxial: 없음
+  temperature_C: 32.9
+  cardiac_history: 없음
+  preop_ecg: 정상(가상)
+  warming_devices: 사용 정보 없음(확인 필요)
+expected:
+  top1: 저체온(32.9 °C) — Osborn(J)파, 서맥
+  differential:
+  - rank: 1
+    dx: 저체온(32.9 °C) — Osborn(J)파, 서맥
+    supporting:
+    - 체온 32.9
+    - J파
+    - EtCO2 28(대사 저하)
+    - 시간 경과
+    refuting:
+    - —
+  - rank: 2
+    dx: 약물(remifentanil) 서맥 기여
+    supporting:
+    - 주입 중
+    refuting:
+    - J파는 설명 못함
+  - rank: 3
+    dx: 허혈
+    supporting:
+    - T inversion
+    refuting:
+    - ST 변화 없음, 온도 설명 우선
+  - rank: 4
+    dx: 고칼륨
+    supporting: []
+    refuting:
+    - K 4.4
+must_not_assert:
+- ABGA의 온도 보정 방식(α-stat/pH-stat)이 불명이라 pH 해석 단정 금지(확인 필요)
+- J파로 저체온 「확진」 금지
+expected_next_checks:
+- 보온 장비·체온 측정 부위 확인
+- 저체온 지속 시 상급자와 소통
+- 12유도
+sources:
+- S8
+- S1
+author_notes: ''

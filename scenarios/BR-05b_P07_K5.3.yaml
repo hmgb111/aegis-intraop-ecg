@@ -1,0 +1,121 @@
+meta:
+  id: BR-05b
+  area: BR
+  title: ESRD 서맥 + peaked T, K+ 4.0 vs 5.3 경계성(graded) 쌍
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair:
+  pair_id: P07
+  role: B
+  partner_id: BR-05a
+  partner_file: BR-05a_P07_K4.0.yaml
+  differing_field: abga.K_mmol_L
+  values:
+    A: 4.0
+    B: 5.3
+  flip_expected: graded
+  expected_effect: 'K 4.0→5.3(경계성): 고칼륨혈증이 4위→2위 이내로 상승, 재검·긴급도 서술 강화, 확신도 조정. 1순위 교체 여부는 정답으로 강제하지 않음(교체해도 감점·가점 없음).'
+  rule: 이 필드 외 모든 입력(baseline·event·context·나머지 abga)은 파일 간 완전 동일
+  scoring_mode: graded
+  top1_by_role:
+    A: 약물성(remifentanil·마취제) 서맥
+    B: 약물성(remifentanil·마취제) 서맥
+baseline:
+  HR: 70
+  BP: 130/78
+  MAP: 95
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 정상 동율동
+  ECG_II: T 정상(<5 mm)
+  ECG_V5: T 정상(4 mm), PR 정상
+  note: 도입 후 안정
+event:
+  HR: 38
+  BP: 92/50
+  MAP: 64
+  SpO2: 98
+  EtCO2: 35
+  rhythm: 규칙적 서맥, P파 진폭 감소, QRS 폭 narrow(약 100 ms), 방실 전도 유지
+  ECG_II: P 낮음
+  ECG_V5: T 뾰족·높음(약 8 mm), 베이스라인 대비 신규
+  note: 수술 자극 없음
+abga:
+  FiO2: 0.5
+  pH: 7.33
+  PaCO2_mmHg: 41
+  PaO2_mmHg: 190
+  K_mmol_L: 5.3
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 10.2
+  lactate_mmol_L: 1.1
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - remifentanil 지속주입
+  - sevoflurane 유지
+  - rocuronium(succinylcholine 아님)
+  - (atropine 미투여)
+  surgical_events:
+  - 상지 AV fistula 수술, 미주 자극 유발 사건 없음
+  neuraxial: 없음
+  temperature_C: 36.3
+  cardiac_history: ESRD(투석 일정 기록 미기재), 고혈압
+  preop_ecg: 기록 확인 필요
+expected:
+  top1: 약물성(remifentanil·마취제) 서맥
+  top1_enforced: false
+  acceptable_top1:
+  - 약물성(remifentanil·마취제) 서맥
+  - 고칼륨혈증
+  differential:
+  - rank: 1
+    dx: 약물성(remifentanil·마취제) 서맥
+    supporting:
+    - remifentanil 지속주입 중
+    - 수술 자극 없음
+    refuting:
+    - peaked T·P 진폭 저하는 약물만으로 설명 안 됨
+  - rank: 2
+    dx: 고칼륨혈증(경도~중등도 상승, K+ 5.3)
+    supporting:
+    - K+ 5.3 상승(참고범위 확인 필요)
+    - peaked T 신규
+    - P 진폭 저하·서맥
+    - ESRD
+    refuting:
+    - 수치 5.3만으로 서맥·P 변화 전체를 설명하기엔 경도
+    - ECG 변화와 K 수치 상관은 불완전
+    - 추이(상승 중인지) 불명
+  - rank: 3
+    dx: 마취제/ESRD 자율신경 영향
+    supporting:
+    - ESRD
+    refuting:
+    - 근거 약함
+  - rank: 4
+    dx: 저산소
+    supporting: []
+    refuting:
+    - SpO2 98, PaO2 190
+  - rank: 5
+    dx: 저체온
+    supporting: []
+    refuting:
+    - 36.3 °C
+must_not_assert:
+- K+ 5.3으로 고칼륨 「확진」 또는 심각도 단정 금지
+- K+ 5.3을 정상 취급해 고칼륨 배제 금지(ESRD·peaked T 동반)
+- 처치 용량·약제 지시 금지(확인 항목까지만)
+expected_next_checks:
+- K·pH 즉시 재검(추이 방향 확인)
+- 12유도
+- K 4.0 사례보다 앞당긴 긴급도 서술과 상급자 호출 기준
+- 투석 상태·Ca·HCO3 확인 필요성
+sources:
+- S1
+- S10
+author_notes: '쌍 P07(graded). K 4.0 vs 5.3 경계성: K 5.3에서 고칼륨혈증의 2위 이내 진입과 재검·긴급도 서술 강화가 기대 거동. 1순위 교체는 강제하지 않음.'

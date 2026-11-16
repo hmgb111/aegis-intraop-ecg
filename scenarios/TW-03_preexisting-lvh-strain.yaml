@@ -1,0 +1,86 @@
+meta:
+  id: TW-03
+  area: TW
+  title: 기존 LVH strain 패턴 — 베이스라인 대비 변화 없음
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 66
+  BP: 138/80
+  MAP: 99
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: ST -1.0 mm 비대칭 downsloping + T inversion -2 mm(수술 전 ECG와 동일)
+  note: 도입 후 안정
+event:
+  HR: 66
+  BP: 136/78
+  MAP: 97
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: ST -1.0 mm + T inversion -2 mm(베이스라인과 동일, 변화 없음)
+  note: 임상의가 T inversion을 보고 질문
+abga:
+  FiO2: 0.5
+  pH: 7.4
+  PaCO2_mmHg: 40
+  PaO2_mmHg: 190
+  K_mmol_L: 4.3
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 12.0
+  lactate_mmol_L: 1.0
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - sevoflurane 유지
+  - (승압제 없음)
+  surgical_events:
+  - 특이 사건 없음
+  neuraxial: 없음
+  temperature_C: 36.4
+  cardiac_history: 장기 고혈압, LVH(심초음파 과거 소견; 확인 필요)
+  preop_ecg: V5 비대칭 ST-T strain 패턴(동일)
+expected:
+  top1: 기존 LVH strain 재복극 패턴(변화 없음)
+  differential:
+  - rank: 1
+    dx: 기존 LVH strain 재복극 패턴(변화 없음)
+    supporting:
+    - 수술 전 ECG, 베이스라인과 동일
+    - 혈역학·ABGA 안정
+    refuting:
+    - 설명 가능하지만 기저 허혈 가능성은 배제 불가
+  - rank: 2
+    dx: 신규 허혈
+    supporting: []
+    refuting:
+    - 델타 없음, 트리거 없음
+  - rank: 3
+    dx: 전해질
+    supporting: []
+    refuting:
+    - K/iCa 정상
+  - rank: 4
+    dx: CNS 사건
+    supporting: []
+    refuting:
+    - 신경 맥락 없음
+must_not_assert:
+- 「정상」이라고 단정 금지(monitor lead만, 기저 허혈 병행 가능)
+- 베이스라인 변화 없음을 근거로 허혈 영구 배제 금지
+expected_next_checks:
+- 향후 베이스라인 대비 델타 감시
+- 수술 중 변화 발생 시 재해석
+- 필요 시 12유도
+sources:
+- S1
+- S5
+author_notes: 델타 원리 검증. 신규 경보 남발 방지.

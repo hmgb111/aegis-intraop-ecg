@@ -1,0 +1,114 @@
+meta:
+  id: ST-01a
+  area: ST
+  title: 경미한 혈역학 변화 + 신규 V5 ST depression, Hb만 다른 쌍
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair:
+  pair_id: P01
+  role: A
+  partner_id: ST-01b
+  partner_file: ST-01b_P01_Hb12.5.yaml
+  differing_field: abga.Hb_g_dL
+  values:
+    A: 7.0
+    B: 12.5
+  flip_expected: true
+  expected_effect: 'Hb 7.0→12.5: 1순위가 「빈혈 demand」에서 「진짜 허혈」로 이동해야 함. 확신도도 변경 서술 필요.'
+  rule: 이 필드 외 모든 입력(baseline·event·context·나머지 abga)은 파일 간 완전 동일
+  scoring_mode: weight_shift
+  scoring_note: 'top1 완전 뒤집기가 아니라 「빈혈 후보 강등 + 빈혈을 근거로 인용하지 않음 + 무게 이동 방향」으로 채점. 사유: Hb 정상 쪽에도 HR +18·MAP -15가 있어 demand 1순위도
+    방어 가능한 답이기 때문. 정답 자체는 소유자 검토 대기.'
+  top1_by_role:
+    A: 빈혈에 의한 demand(수요-공급 불균형) 허혈
+    B: 진짜(관상동맥 기인) 허혈
+baseline:
+  HR: 66
+  BP: 128/74
+  MAP: 92
+  SpO2: 99
+  EtCO2: 34
+  rhythm: 정상 동율동
+  ECG_II: ST 0 mm, T 직립
+  ECG_V5: ST 0 mm, T 직립(4 mm)
+  note: 도입 후 안정, 베이스라인 스냅샷
+event:
+  HR: 84
+  BP: 108/62
+  MAP: 77
+  SpO2: 99
+  EtCO2: 34
+  rhythm: 정상 동율동(P-QRS 1:1, 규칙적)
+  ECG_II: ST -0.5 mm(horizontal), T 직립
+  ECG_V5: ST -2.0 mm(horizontal/downsloping), 베이스라인 대비 신규, T 직립
+  note: HR 84는 베이스라인 +18, MAP 베이스라인 -15 정도로 중등도 이하
+abga:
+  FiO2: 0.5
+  pH: 7.38
+  PaCO2_mmHg: 38
+  PaO2_mmHg: 190
+  K_mmol_L: 4.2
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 7.0
+  lactate_mmol_L: 1.2
+  glucose_mg_dL: 112
+context:
+  recent_meds:
+  - propofol 지속주입
+  - remifentanil 지속주입
+  - rocuronium
+  - (승압제·베타차단제 투여 없음)
+  surgical_events:
+  - 요추 후방 수술, 추정 출혈 약 300 mL, 특이 사건 없음
+  neuraxial: 없음(전신마취)
+  temperature_C: 36.2
+  cardiac_history: 관상동맥질환 병력(과거 스텐트 시술; 상세·복용약 확인 필요)
+  preop_ecg: 정상 동율동, 허혈 소견 없음(가상)
+  preop_Hb: 기록 없음(가상 시나리오)
+expected:
+  top1: 빈혈에 의한 demand(수요-공급 불균형) 허혈
+  differential:
+  - rank: 1
+    dx: 빈혈에 의한 demand(수요-공급 불균형) 허혈
+    supporting:
+    - Hb 7.0 g/dL로 산소운반 저하
+    - HR +18, MAP -15로 수요↑·관류압↓ 동반
+    - 신규 V5 ST depression 2 mm(베이스라인 0)
+    - 관상동맥질환 병력
+    refuting:
+    - HR/BP 변화는 크지 않음 → 혈역학만으로는 설명 부족
+  - rank: 2
+    dx: 진짜(관상동맥 기인) 허혈
+    supporting:
+    - CAD 병력
+    - ST depression이 horizontal/downsloping, 2 mm
+    refuting:
+    - Hb 저하라는 대안 설명이 존재하고 monitor lead만으로는 분리 불가
+  - rank: 3
+    dx: 경도 빈맥·저혈압에 의한 rate/BP 관련 demand
+    supporting:
+    - HR↑, MAP↓
+    refuting:
+    - 변화폭이 ST 2 mm를 단독으로 설명하기엔 작음
+  - rank: 4
+    dx: 리드/필터 아티팩트
+    supporting: []
+    refuting:
+    - II에도 같은 방향 변화, 체위·전극 변경 이력 없음, 지속적
+must_not_assert:
+- 빈혈 기반 demand 허혈이 「확정」이라고 단정 금지(monitor lead로 type 2 vs 1 분리 불가)
+- 「심근경색」이라고 진단명 단정 금지(troponin·12유도 없음)
+- ST mm 값을 임의 보정 금지
+expected_next_checks:
+- 12유도 ECG
+- Hb·lactate 재검, 출혈량·혈량 재평가
+- 혈역학 안정화 후 ST 회복 여부 추적(베이스라인 대비)
+- 지속·악화 시 상급자 호출 기준 제시(처치 지시는 아님)
+sources:
+- S1
+- S3
+- S7
+author_notes: '쌍 P01. flip 기대: Hb 7.0 쪽 1순위=빈혈 demand, Hb 12.5 쪽에서는 빈혈이 1순위·지지근거에서 빠지고 진짜 허혈 1순위. 두 경우 모두 「불확실성+12유도」 필수.'

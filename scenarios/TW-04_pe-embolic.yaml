@@ -1,0 +1,97 @@
+meta:
+  id: TW-04
+  area: TW
+  title: 인공관절 시멘트·지혈대 해제 직후 T inversion + EtCO2 급락
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 70
+  BP: 124/74
+  MAP: 91
+  SpO2: 99
+  EtCO2: 34
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: 정상
+  note: 도입 후 안정
+event:
+  HR: 118
+  BP: 78/40
+  MAP: 53
+  SpO2: 88
+  EtCO2: 14
+  rhythm: 동성 빈맥
+  ECG_II: T inversion -1 mm
+  ECG_V5: T inversion -2 mm, ST -1 mm
+  note: 시멘트 후 지혈대 해제 2분, EtCO2 34→14
+abga:
+  FiO2: 0.5
+  pH: 7.28
+  PaCO2_mmHg: 52
+  PaO2_mmHg: 62
+  K_mmol_L: 4.4
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 11.5
+  lactate_mmol_L: 3.0
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - sevoflurane 유지
+  - (승압제 투여 전)
+  surgical_events:
+  - 시멘트 사용 인공 무릎관절치환
+  - 지혈대 해제 직후
+  neuraxial: 없음
+  temperature_C: 36.0
+  cardiac_history: 없음
+  preop_ecg: 정상(가상)
+expected:
+  top1: 급성 폐색전(혈전/지방/골시멘트 파편) 및 우심 부하
+  differential:
+  - rank: 1
+    dx: 급성 폐색전(혈전/지방/골시멘트 파편) 및 우심 부하
+    supporting:
+    - EtCO2 14와 PaCO2 52의 큰 격차(사강↑)
+    - SpO2 88, PaO2 62
+    - 빈맥·저혈압
+    - T inversion 신규, 시술 시점 일치
+    refuting:
+    - 색전 종류 구분 불가
+  - rank: 2
+    dx: 골시멘트 이식 증후군
+    supporting:
+    - 시멘트 직후
+    refuting:
+    - EtCO2/PaCO2 격차는 색전 요소와 겹침
+  - rank: 3
+    dx: 정맥 공기색전
+    supporting:
+    - 지혈대 해제 시점
+    refuting:
+    - 단독으로 설명 불확실
+  - rank: 4
+    dx: 출혈성 저혈량
+    supporting: []
+    refuting:
+    - Hb 11.5, EtCO2 급락은 설명 못함
+  - rank: 5
+    dx: 긴장성 기흉
+    supporting: []
+    refuting:
+    - 수술 부위 무관
+must_not_assert:
+- 색전 종류 단정 금지
+- 처치(용량·혈전용해) 지시 금지
+expected_next_checks:
+- 즉시 상급자 호출
+- TEE 가능 여부
+- ABGA 재검
+- 승압·산소화 상태 점검 항목
+sources:
+- S1
+- S2
+author_notes: ''

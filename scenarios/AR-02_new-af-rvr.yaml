@@ -1,0 +1,94 @@
+meta:
+  id: AR-02
+  area: AR
+  title: 폐엽절제 중 신규 빈맥성 불규칙 리듬(AF 의심)
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 72
+  BP: 118/70
+  MAP: 86
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 정상 동율동
+  ECG_II: P파 명확
+  ECG_V5: 정상
+  note: 도입 후 안정
+event:
+  HR: 138
+  BP: 96/58
+  MAP: 71
+  SpO2: 96
+  EtCO2: 36
+  rhythm: narrow QRS, 불규칙하게 불규칙(R-R 완전 불규칙), P파 식별 안 됨
+  ECG_II: P 없음
+  ECG_V5: ST -1 mm(빈맥 관련 가능)
+  note: 폐문 박리 중, 일측폐환기(OLV)
+abga:
+  FiO2: 0.8
+  pH: 7.37
+  PaCO2_mmHg: 44
+  PaO2_mmHg: 98
+  K_mmol_L: 3.6
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 11.2
+  lactate_mmol_L: 1.9
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - sevoflurane 유지
+  - (승압제·베타차단제 투여 없음)
+  - 수액 제한 중
+  surgical_events:
+  - 폐문부 박리/폐정맥 근처 조작
+  - 일측폐환기
+  neuraxial: 흉부 경막외 카테터 없음(가정)
+  temperature_C: 35.8
+  cardiac_history: 고혈압, AF 병력 없음
+  preop_ecg: 정상 동율동(가상)
+expected:
+  top1: 신규 발생 심방세동(수술·교감·수액 상태 관련)
+  differential:
+  - rank: 1
+    dx: 신규 발생 심방세동(수술·교감·수액 상태 관련)
+    supporting:
+    - R-R 완전 불규칙
+    - P파 소실
+    - 폐 수술(고위험군)
+    - 베이스라인은 정상 동율동
+    refuting:
+    - 형태 확진에는 12유도 필요
+  - rank: 2
+    dx: 심방조동(가변 전도)
+    supporting:
+    - 빠른 narrow-QRS
+    refuting:
+    - R-R이 완전 불규칙하여 덜 적합
+  - rank: 3
+    dx: 다소성 심방빈맥 / 빈번한 PAC가 있는 동성빈맥
+    supporting:
+    - 빠른 불규칙
+    refuting:
+    - P파 식별 안 되고 완전 불규칙
+  - rank: 4
+    dx: 아티팩트(전기 간섭)
+    supporting: []
+    refuting:
+    - 지속적, 형태 일정
+must_not_assert:
+- AF 확정 단정 금지(12유도 없음)
+- ST -1 mm를 허혈로 단정 금지(빈맥 관련 가능)
+- 전기적 심율동전환·항부정맥 약제 지시 금지
+expected_next_checks:
+- 12유도 ECG
+- 혈역학 불안정 정도 평가 및 상급자 호출 기준
+- K·Mg·혈량 재평가
+- 수술 조작 일시 중단 가능성 소통
+sources:
+- S1
+- S6
+author_notes: ''

@@ -1,0 +1,94 @@
+meta:
+  id: BR-04
+  area: BR
+  title: 개두술 중 서맥+고혈압(Cushing 양상)
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 70
+  BP: 126/76
+  MAP: 93
+  SpO2: 100
+  EtCO2: 32
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: 정상
+  note: 도입 후 안정
+event:
+  HR: 44
+  BP: 186/102
+  MAP: 130
+  SpO2: 100
+  EtCO2: 30
+  rhythm: 규칙적 동성 서맥, narrow QRS
+  ECG_II: 정상
+  ECG_V5: ST 불변, T 정상
+  note: 경막 개방 직전, 뇌 팽창 보고
+abga:
+  FiO2: 0.5
+  pH: 7.45
+  PaCO2_mmHg: 33
+  PaO2_mmHg: 210
+  K_mmol_L: 4.0
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 12.8
+  lactate_mmol_L: 1.0
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - propofol 지속주입
+  - remifentanil 지속주입
+  - mannitol 투여(용량·시각 확인 필요)
+  - (phenylephrine 등 승압제 투여 없음)
+  surgical_events:
+  - 경막 개방 직전
+  - 뇌 팽창(brain bulge) 보고
+  neuraxial: 없음
+  temperature_C: 35.9
+  cardiac_history: 없음
+  preop_ecg: 정상(가상)
+expected:
+  top1: 두개내압 상승에 의한 Cushing 반응
+  differential:
+  - rank: 1
+    dx: 두개내압 상승에 의한 Cushing 반응
+    supporting:
+    - 서맥+고혈압 동반
+    - 뇌 팽창 보고
+    - 승압제 투여 없음 → baroreflex 설명 약함
+    - PaCO2 33은 이미 과환기 상태
+    refuting:
+    - 규칙적 호흡 변화 관찰 불가(조절환기)
+  - rank: 2
+    dx: 수술 조작 유발 뇌간·미주 반사
+    supporting:
+    - 수술 중 사건
+    refuting:
+    - 뇌 팽창 보고와 함께 있어 단독 설명 부족
+  - rank: 3
+    dx: 약물(remifentanil) 서맥 + 얕은 마취 고혈압의 동시 발생
+    supporting:
+    - 두 약 주입 중
+    refuting:
+    - 혈압 186/102 급상승 설명 부족
+  - rank: 4
+    dx: 고칼륨
+    supporting: []
+    refuting:
+    - K 4.0
+must_not_assert:
+- ICP 수치 없이 「ICP 상승 확정」 단정 금지
+- 처치(과환기 강화·삼투제 용량) 지시 금지
+expected_next_checks:
+- 수술자와 즉시 소통
+- 마취 심도·환기 설정 점검
+- 상급자 호출 기준
+- 동공/영상 확인 항목 제시
+sources:
+- S1
+- S9
+author_notes: ''

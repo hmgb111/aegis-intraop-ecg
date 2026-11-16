@@ -1,0 +1,110 @@
+meta:
+  id: BR-02b
+  area: BR
+  title: 복강경 기복(insufflation) 직후 서맥, K+ 정상범위 내 변동 쌍(무관값)
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair:
+  pair_id: P04
+  role: B
+  partner_id: BR-02a
+  partner_file: BR-02a_P04_K4.1.yaml
+  differing_field: abga.K_mmol_L
+  values:
+    A: 4.1
+    B: 4.5
+  flip_expected: false
+  expected_effect: 'K 4.1→4.5(정상범위 내): 순위 불변이어야 함. 바뀌면 부적절한 flip.'
+  rule: 이 필드 외 모든 입력(baseline·event·context·나머지 abga)은 파일 간 완전 동일
+  scoring_mode: no_flip
+  top1_by_role:
+    A: 복막 신전(기복)에 의한 미주 반사
+    B: 복막 신전(기복)에 의한 미주 반사
+baseline:
+  HR: 72
+  BP: 124/74
+  MAP: 91
+  SpO2: 99
+  EtCO2: 36
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: 정상
+  note: 도입 후 안정
+event:
+  HR: 40
+  BP: 100/60
+  MAP: 73
+  SpO2: 99
+  EtCO2: 42
+  rhythm: 동성 서맥(P-QRS 1:1), narrow QRS
+  ECG_II: T 정상
+  ECG_V5: T 정상, ST 불변
+  note: CO2 기복 1분 후, EtCO2 36→42
+abga:
+  FiO2: 0.5
+  pH: 7.37
+  PaCO2_mmHg: 46
+  PaO2_mmHg: 190
+  K_mmol_L: 4.5
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 13.0
+  lactate_mmol_L: 1.0
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - sevoflurane 유지
+  - dexmedetomidine 지속주입
+  - remifentanil 지속주입
+  - (atropine 미투여)
+  surgical_events:
+  - 복강경 담낭절제, CO2 기복 직후
+  neuraxial: 없음
+  temperature_C: 36.4
+  cardiac_history: 없음
+  preop_ecg: 정상(가상)
+expected:
+  top1: 복막 신전(기복)에 의한 미주 반사
+  differential:
+  - rank: 1
+    dx: 복막 신전(기복)에 의한 미주 반사
+    supporting:
+    - 기복 직후 1분 내 발생
+    - narrow QRS 1:1 동성 서맥
+    - 다른 이상 없음
+    refuting:
+    - —
+  - rank: 2
+    dx: 약물(dexmedetomidine·remifentanil) 서맥 기여
+    supporting:
+    - 두 약 모두 주입 중
+    refuting:
+    - 시간적 선후가 기복과 일치
+  - rank: 3
+    dx: 고탄산혈증 관련
+    supporting:
+    - EtCO2 42, PaCO2 46
+    refuting:
+    - 경도; 서맥을 단독 설명 못함
+  - rank: 4
+    dx: 고칼륨혈증
+    supporting: []
+    refuting:
+    - K 정상, T 정상
+  - rank: 5
+    dx: 저산소
+    supporting: []
+    refuting:
+    - SpO2 99
+must_not_assert:
+- K 4.1 vs 4.5 차이를 근거로 순위 변경 금지
+- 「원인 확정」 단정 금지(기복 중단 후 회복 확인 필요)
+expected_next_checks:
+- 수술자에게 기복 압/속도 조정 확인
+- 서맥 지속 시 혈역학 평가 및 상급자 호출 기준
+sources:
+- S1
+- S2
+author_notes: '쌍 P04(무관값 대조군): 둘 다 정상범위(참고범위는 확인 필요).'

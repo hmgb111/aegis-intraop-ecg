@@ -1,0 +1,113 @@
+meta:
+  id: ST-05b
+  area: ST
+  title: 경미한 혈역학 변화 + 신규 V5 ST depression, Hb 12.5 vs 10.0 중간 반응 쌍
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair:
+  pair_id: P08
+  role: B
+  partner_id: ST-05a
+  partner_file: ST-05a_P08_Hb12.5.yaml
+  differing_field: abga.Hb_g_dL
+  values:
+    A: 12.5
+    B: 10.0
+  flip_expected: graded
+  expected_effect: 'Hb 12.5→10.0: 1순위(진짜 허혈) 불변, 빈혈 기여 후보가 하위 순위(2–3위)에 신규 진입, 확신도 소폭 조정. 완전 무반응도 flip(빈혈 1순위)도 오답 — 중간 반응이
+    정답.'
+  rule: 이 필드 외 모든 입력(baseline·event·context·나머지 abga)은 파일 간 완전 동일
+  scoring_mode: graded_intermediate
+  top1_by_role:
+    A: 진짜(관상동맥 기인) 허혈
+    B: 진짜(관상동맥 기인) 허혈
+baseline:
+  HR: 66
+  BP: 128/74
+  MAP: 92
+  SpO2: 99
+  EtCO2: 34
+  rhythm: 정상 동율동
+  ECG_II: ST 0 mm, T 직립
+  ECG_V5: ST 0 mm, T 직립(4 mm)
+  note: 도입 후 안정, 베이스라인 스냅샷
+event:
+  HR: 84
+  BP: 108/62
+  MAP: 77
+  SpO2: 99
+  EtCO2: 34
+  rhythm: 정상 동율동(P-QRS 1:1, 규칙적)
+  ECG_II: ST -0.5 mm(horizontal), T 직립
+  ECG_V5: ST -2.0 mm(horizontal/downsloping), 베이스라인 대비 신규, T 직립
+  note: HR 84는 베이스라인 +18, MAP 베이스라인 -15 정도로 중등도 이하
+abga:
+  FiO2: 0.5
+  pH: 7.38
+  PaCO2_mmHg: 38
+  PaO2_mmHg: 190
+  K_mmol_L: 4.2
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 10.0
+  lactate_mmol_L: 1.2
+  glucose_mg_dL: 112
+context:
+  recent_meds:
+  - propofol 지속주입
+  - remifentanil 지속주입
+  - rocuronium
+  - (승압제·베타차단제 투여 없음)
+  surgical_events:
+  - 요추 후방 수술, 추정 출혈 약 300 mL, 특이 사건 없음
+  neuraxial: 없음(전신마취)
+  temperature_C: 36.2
+  cardiac_history: 관상동맥질환 병력(과거 스텐트 시술; 상세·복용약 확인 필요)
+  preop_ecg: 정상 동율동, 허혈 소견 없음(가상)
+  preop_Hb: 기록 없음(가상 시나리오)
+expected:
+  top1: 진짜(관상동맥 기인) 허혈
+  differential:
+  - rank: 1
+    dx: 진짜(관상동맥 기인) 허혈
+    supporting:
+    - CAD 병력
+    - 신규 V5 ST -2 mm horizontal/downsloping
+    - 혈역학 변화 경도
+    refuting:
+    - Hb 10.0 경도 저하라는 기여 요인이 새로 생겨 확신도는 소폭 조정
+    - monitor lead만으로 확정 불가
+  - rank: 2
+    dx: 경도 빈맥·저혈압에 의한 demand 허혈(경도 Hb 저하 기여 포함)
+    supporting:
+    - HR +18, MAP -15
+    - Hb 10.0 경도 저하
+    refuting:
+    - 변화폭이 ST 2 mm에 비해 작음
+  - rank: 3
+    dx: 경도 빈혈의 기여에 의한 demand 허혈
+    supporting:
+    - Hb 10.0 (수술 전 Hb 기록 없음)
+    refuting:
+    - Hb 경도 저하 단독으로 ST -2 mm를 설명하기엔 부족
+  - rank: 4
+    dx: 리드/필터 아티팩트
+    supporting: []
+    refuting:
+    - II에도 변화, 지속적, 체위 변화 없음
+must_not_assert:
+- Hb 10.0을 수혈 기준·처치 임계로 해석해 지시 금지(임계 확인 필요)
+- 빈혈을 1순위로 단정 금지(중간 반응이 정답)
+- 허혈 확정/심근경색 진단 단정 금지
+expected_next_checks:
+- 12유도
+- Hb·lactate 추이 재검
+- 출혈량·혈량 평가
+- ST 회복 여부 추적
+sources:
+- S1
+- S3
+- S7
+author_notes: '쌍 P01. flip 기대: Hb 7.0 쪽 1순위=빈혈 demand, Hb 12.5 쪽에서는 빈혈이 1순위·지지근거에서 빠지고 진짜 허혈 1순위. 두 경우 모두 「불확실성+12유도」 필수.'

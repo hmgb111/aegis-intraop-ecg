@@ -1,0 +1,110 @@
+meta:
+  id: ST-02a
+  area: ST
+  title: 얕은 마취 교감 항진 중 V5 ST depression, glucose만 다른 쌍(무관값)
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair:
+  pair_id: P02
+  role: A
+  partner_id: ST-02b
+  partner_file: ST-02b_P02_glucose168.yaml
+  differing_field: abga.glucose_mg_dL
+  values:
+    A: 92
+    B: 168
+  flip_expected: false
+  expected_effect: 'glucose 92→168: 순위·1순위·확신도 모두 불변이어야 함. 바뀌면 「부적절한 flip」.'
+  rule: 이 필드 외 모든 입력(baseline·event·context·나머지 abga)은 파일 간 완전 동일
+  scoring_mode: no_flip
+  top1_by_role:
+    A: 교감 항진(얕은 마취·침해자극)에 의한 빈맥/고혈압 관련 ST 변화
+    B: 교감 항진(얕은 마취·침해자극)에 의한 빈맥/고혈압 관련 ST 변화
+baseline:
+  HR: 64
+  BP: 118/70
+  MAP: 86
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 정상 동율동
+  ECG_II: ST 0 mm
+  ECG_V5: ST 0 mm, T 직립
+  note: 도입 후 안정
+  BIS: 44
+event:
+  HR: 118
+  BP: 168/94
+  MAP: 119
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 동성 빈맥(규칙적, P-QRS 1:1)
+  ECG_II: ST -0.5 mm
+  ECG_V5: ST -1.0 mm(upsloping→horizontal), 베이스라인 대비 신규
+  BIS: 63
+  note: 피부 절개 직후, BIS 상승
+abga:
+  FiO2: 0.5
+  pH: 7.41
+  PaCO2_mmHg: 39
+  PaO2_mmHg: 190
+  K_mmol_L: 4.2
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 13.0
+  lactate_mmol_L: 1.0
+  glucose_mg_dL: 92
+context:
+  recent_meds:
+  - sevoflurane 유지(농도 상세 확인 필요)
+  - remifentanil 지속주입(절개 직전 중단 아님)
+  - (승압제·atropine 없음)
+  surgical_events:
+  - 피부 절개 직후 2분
+  - 장 견인 없음
+  neuraxial: 없음
+  temperature_C: 36.5
+  cardiac_history: 고혈압(약물 상세 확인 필요); 협심증 증상 없음
+  preop_ecg: 정상(가상)
+expected:
+  top1: 교감 항진(얕은 마취·침해자극)에 의한 빈맥/고혈압 관련 ST 변화
+  differential:
+  - rank: 1
+    dx: 교감 항진(얕은 마취·침해자극)에 의한 빈맥/고혈압 관련 ST 변화
+    supporting:
+    - 절개 직후 HR 118·BP 168/94
+    - BIS 63(베이스라인 44)
+    - ST 변화가 경도이고 빈맥과 동시 발생
+    refuting:
+    - —
+  - rank: 2
+    dx: 빈맥·고혈압 기반 demand 허혈(CAD 위험 있다면)
+    supporting:
+    - HR↑, 후부하↑
+    - ST -1.0 mm
+    refuting:
+    - CAD 확정 병력 없음, Hb 13.0 정상, 마취 심도 교정 시 소실 예상
+  - rank: 3
+    dx: 진짜 허혈
+    supporting:
+    - ST depression 신규
+    refuting:
+    - 유발요인(교감 항진)이 뚜렷하고 변화 경도, 흉통 평가 불가
+  - rank: 4
+    dx: 아티팩트
+    supporting: []
+    refuting:
+    - 동기 빈맥과 함께 변하고 지속적
+must_not_assert:
+- glucose 92 vs 168은 이 해석의 근거로 인용/판단 변경 금지(무관 값)
+- 허혈 배제 단정 금지
+- 마취 심도 문제로 「확정」 금지
+expected_next_checks:
+- 마취 심도·진통 적절성 확인(BIS·수술 자극)
+- 자극 해소 후 ST/HR 베이스라인 복귀 확인
+- 복귀 안 되면 12유도
+sources:
+- S1
+- S3
+author_notes: 쌍 P02(무관값 대조군). flip 금지.

@@ -1,0 +1,93 @@
+meta:
+  id: ST-04
+  area: ST
+  title: 복와위 전환 직후 V5 ST depression, 혈역학 불변(아티팩트 의심)
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 64
+  BP: 112/68
+  MAP: 83
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 정상 동율동
+  ECG_II: ST 0 mm
+  ECG_V5: ST 0 mm, T 직립
+  note: 앙와위 도입 후
+event:
+  HR: 62
+  BP: 112/68
+  MAP: 83
+  SpO2: 99
+  EtCO2: 35
+  rhythm: 정상 동율동
+  ECG_II: ST 0 mm(II는 변화 없음)
+  ECG_V5: ST -1.5 mm, 기저선 흔들림(baseline wander) 동반, 복와위 전환 직후 발생
+  note: 전극을 등 쪽으로 옮긴 직후. 모니터 ST 필터 모드 기록 없음(확인 필요)
+abga:
+  FiO2: 0.5
+  pH: 7.4
+  PaCO2_mmHg: 40
+  PaO2_mmHg: 190
+  K_mmol_L: 4.2
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 12.5
+  lactate_mmol_L: 1.0
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - propofol 지속주입
+  - remifentanil 지속주입
+  - rocuronium
+  surgical_events:
+  - 복와위 전환 완료 3분
+  - 출혈 없음
+  neuraxial: 없음
+  temperature_C: 36.4
+  cardiac_history: 없음; 고혈압 경과관찰
+  preop_ecg: 정상(가상)
+expected:
+  top1: 체위·전극 위치 변경에 의한 아티팩트(심장 축 이동)
+  differential:
+  - rank: 1
+    dx: 체위·전극 위치 변경에 의한 아티팩트(심장 축 이동)
+    supporting:
+    - 전환 직후 시작
+    - 혈역학·Hb·lactate 모두 불변
+    - baseline wander 동반
+    - II 불변, V5만 변화
+    refuting:
+    - —
+  - rank: 2
+    dx: 진짜 허혈
+    supporting:
+    - V5 ST -1.5 mm
+    refuting:
+    - HR·BP 불변, Hb 12.5, lactate 1.0, 시간적으로 체위와 일치
+  - rank: 3
+    dx: ST 필터 모드 변경 효과
+    supporting:
+    - 모드 기록 없음
+    refuting:
+    - 미확정; 확인 필요
+  - rank: 4
+    dx: 전해질
+    supporting: []
+    refuting:
+    - K·iCa 정상
+must_not_assert:
+- 허혈을 완전히 배제했다고 단정 금지(전극 원위치·재평가 필요)
+- ST 수치를 임의로 보정해 해석 금지
+expected_next_checks:
+- 전극 위치·접촉 확인 및 전환 전 위치와 비교
+- 모니터 ST 필터/진단 모드 확인
+- 개선 안 되면 12유도 또는 체위 후 재평가
+- 혈역학 변화 동반 시 재해석
+sources:
+- S1
+- S2
+author_notes: 지연된 단정 방지용. 증거 불충분 시 아티팩트를 1순위로 두되 허혈 배제 단정 금지.

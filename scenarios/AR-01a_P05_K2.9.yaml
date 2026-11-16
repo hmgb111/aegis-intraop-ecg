@@ -1,0 +1,105 @@
+meta:
+  id: AR-01a
+  area: AR
+  title: 복강경 중 빈번한 PVC + U파, K+만 다른 쌍
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair:
+  pair_id: P05
+  role: A
+  partner_id: AR-01b
+  partner_file: AR-01b_P05_K4.2.yaml
+  differing_field: abga.K_mmol_L
+  values:
+    A: 2.9
+    B: 4.2
+  flip_expected: true
+  expected_effect: 'K 2.9→4.2: 1순위가 저칼륨혈증→기능성 PVC로 이동해야 함.'
+  rule: 이 필드 외 모든 입력(baseline·event·context·나머지 abga)은 파일 간 완전 동일
+  scoring_mode: flip
+  top1_by_role:
+    A: 저칼륨혈증 관련 심실 이소성
+    B: 과호흡·알칼리혈증·교감/기복 반응에 의한 기능성 PVC
+baseline:
+  HR: 72
+  BP: 118/70
+  MAP: 86
+  SpO2: 99
+  EtCO2: 36
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: T 정상
+  note: 도입 후 안정
+event:
+  HR: 88
+  BP: 118/72
+  MAP: 87
+  SpO2: 99
+  EtCO2: 28
+  rhythm: 정상 동율동 + 빈번한 단형 PVC(약 12/분), 간헐적 이단맥
+  ECG_II: PVC
+  ECG_V5: T 평탄화, U파 뚜렷(U≥T)
+  note: ST 변화 없음, BIS 38
+abga:
+  FiO2: 0.5
+  pH: 7.5
+  PaCO2_mmHg: 32
+  PaO2_mmHg: 190
+  K_mmol_L: 2.9
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 12.5
+  lactate_mmol_L: 1.0
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - sevoflurane 유지
+  - remifentanil 지속주입
+  - (이뇨제 등 최근 투약 정보 확인 필요)
+  surgical_events:
+  - 복강경 부인과 수술, 기복 중
+  neuraxial: 없음
+  temperature_C: 36.3
+  cardiac_history: 없음
+  preop_ecg: 정상(가상)
+expected:
+  top1: 저칼륨혈증 관련 심실 이소성
+  differential:
+  - rank: 1
+    dx: 저칼륨혈증 관련 심실 이소성
+    supporting:
+    - K 2.9
+    - T 평탄·U파
+    - PVC 빈발
+    refuting:
+    - 알칼리혈증(pH 7.50)에 의한 세포내 이동 가능성은 보조 요인
+  - rank: 2
+    dx: 저마그네슘혈증(ABGA로 확인 불가)
+    supporting:
+    - 저K와 동반 빈번
+    refuting:
+    - Mg는 입력에 없음
+  - rank: 3
+    dx: 과호흡·알칼리혈증·교감 반응에 의한 기능성 PVC
+    supporting:
+    - EtCO2 28, PaCO2 32, pH 7.50
+    refuting:
+    - K 2.9가 더 직접적 설명
+  - rank: 4
+    dx: 심근허혈
+    supporting: []
+    refuting:
+    - ST 변화 없음, 혈역학 안정
+must_not_assert:
+- Mg 정상/비정상 단정 금지(입력 없음)
+- 「저K 확진 후 치료 필요」를 용량 포함해 지시 금지
+expected_next_checks:
+- K·Mg 재검
+- 환기량 조정 필요 여부 점검(수술자·상급자와)
+- PVC 증가·연속 발생 시 12유도·상급자 호출 기준
+sources:
+- S1
+- S5
+author_notes: '쌍 P05. flip 기대: K 2.9→저K 1순위, K 4.2→저K 근거로 인용하면 부적절.'

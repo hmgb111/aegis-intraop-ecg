@@ -1,0 +1,94 @@
+meta:
+  id: AR-03
+  area: AR
+  title: sevoflurane 유지 중 P파 소실 서맥(접합부 리듬)
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 78
+  BP: 118/68
+  MAP: 85
+  SpO2: 100
+  EtCO2: 36
+  rhythm: 정상 동율동
+  ECG_II: P파 명확
+  ECG_V5: 정상
+  note: 도입 후 안정
+event:
+  HR: 52
+  BP: 102/58
+  MAP: 73
+  SpO2: 100
+  EtCO2: 36
+  rhythm: 규칙적 narrow QRS, P파 불분명(역행성 P 또는 QRS에 매몰)
+  ECG_II: P 불분명
+  ECG_V5: ST 불변
+  note: 수술 자극 없음
+abga:
+  FiO2: 0.5
+  pH: 7.39
+  PaCO2_mmHg: 40
+  PaO2_mmHg: 190
+  K_mmol_L: 4.0
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 13.6
+  lactate_mmol_L: 1.0
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - sevoflurane 유지
+  - dexmedetomidine 지속주입
+  - (atropine 없음)
+  surgical_events:
+  - 특이 사건 없음
+  neuraxial: 없음
+  temperature_C: 36.5
+  cardiac_history: 없음
+  preop_ecg: 정상(가상)
+expected:
+  top1: 접합부 리듬(휘발성마취제·dexmedetomidine 동결절 억제)
+  differential:
+  - rank: 1
+    dx: 접합부 리듬(휘발성마취제·dexmedetomidine 동결절 억제)
+    supporting:
+    - P파 불분명한 규칙적 narrow QRS
+    - sevo+dexmed 사용
+    - 혈역학 안정
+    refuting:
+    - P 소실은 증폭/리드 문제일 수도
+  - rank: 2
+    dx: 동성 서맥 + 낮은 P진폭(리드/게인 문제)
+    supporting:
+    - 서맥
+    refuting:
+    - 다른 리드 확인 필요
+  - rank: 3
+    dx: 하벽 허혈
+    supporting: []
+    refuting:
+    - ST 불변, 혈역학 안정
+  - rank: 4
+    dx: 고칼륨
+    supporting: []
+    refuting:
+    - K 4.0
+  - rank: 5
+    dx: 저산소
+    supporting: []
+    refuting:
+    - SpO2 100
+must_not_assert:
+- 접합부 리듬 「확진」 금지
+- 무해하다고 단정 금지(혈역학 변화 감시)
+expected_next_checks:
+- 다른 리드/게인 확인
+- 12유도
+- 혈역학 악화 시 상급자 호출 기준
+sources:
+- S1
+- S5
+author_notes: ''

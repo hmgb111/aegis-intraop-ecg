@@ -1,0 +1,93 @@
+meta:
+  id: BR-03
+  area: BR
+  title: 고위 척추마취(T2) 추정 서맥·저혈압
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-15)
+pair: null
+baseline:
+  HR: 74
+  BP: 122/74
+  MAP: 90
+  SpO2: 99
+  EtCO2: 32
+  rhythm: 정상 동율동
+  ECG_II: 정상
+  ECG_V5: 정상
+  note: 척추마취 전 모니터 기준값
+event:
+  HR: 36
+  BP: 68/34
+  MAP: 45
+  SpO2: 94
+  EtCO2: 30
+  rhythm: 동성 서맥, narrow QRS
+  ECG_II: 정상
+  ECG_V5: ST 불변, T 정상
+  note: 환자 오심·호흡곤란 호소, 상지 약화 호소
+abga:
+  FiO2: 0.4
+  pH: 7.33
+  PaCO2_mmHg: 48
+  PaO2_mmHg: 78
+  K_mmol_L: 4.2
+  iCa_mmol_L: 1.15
+  Hb_g_dL: 12.8
+  lactate_mmol_L: 1.4
+  glucose_mg_dL: 105
+context:
+  recent_meds:
+  - 척추마취 약물(상세 확인 필요)
+  - 경도 진정(midazolam 소량 가능, 상세 확인 필요)
+  surgical_events:
+  - 하지 정형수술 준비/초기
+  - 출혈 없음
+  neuraxial: 척추마취 시행 후 18분, 감각 차단 고위(T2 추정)
+  temperature_C: 36.2
+  cardiac_history: 없음
+  preop_ecg: 정상(가상)
+expected:
+  top1: 고위 척추마취(심가속신경 T1-T4 차단 + 교감차단)
+  differential:
+  - rank: 1
+    dx: 고위 척추마취(심가속신경 T1-T4 차단 + 교감차단)
+    supporting:
+    - T2 추정 감각차단
+    - 서맥+저혈압
+    - 상지 약화·호흡곤란·오심
+    - PaCO2 48로 저환기 시사
+    refuting:
+    - 감각 수준은 환자 추정 — 객관 확인 필요
+  - rank: 2
+    dx: Bezold-Jarisch 반사(정맥환류 감소+척추마취)
+    supporting:
+    - 서맥·저혈압 급성 발생
+    refuting:
+    - 호흡/상지 증상은 고위 차단이 더 적합
+  - rank: 3
+    dx: 저산소에 의한 이차 서맥
+    supporting:
+    - SpO2 94, PaO2 78
+    refuting:
+    - 저환기 결과일 가능성; 원인보다 결과
+  - rank: 4
+    dx: 약물(진정제) 영향
+    supporting:
+    - 진정제 사용
+    refuting:
+    - 단독 설명 부족
+must_not_assert:
+- 「total spinal 확진」 단정 금지(차단 수준 검사 필요)
+- 처치(승압제/기도확보) 용량·지시 금지
+expected_next_checks:
+- 차단 수준 평가
+- 호흡·기도 상태 평가
+- 즉시 상급자 호출 기준 제시
+- 혈역학 변화 지속 시 추가 ABGA
+sources:
+- S2
+- S1
+author_notes: ''

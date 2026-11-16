@@ -1,0 +1,107 @@
+meta:
+  id: TW-01b
+  area: TW
+  title: 대량수혈 중 신규 T inversion + QT 연장, iCa2+만 다른 쌍
+  synthetic: true
+  schema_version: v1
+  source_note: 전부 가상·교육용 수치(실제 환자 데이터 아님). 해석 원칙은 교과서/가이드라인 일반 원칙 기반이며 장·쪽·DOI는 전부 「확인 필요」 (INDEX.md 출처 표 참조). 약물 용량은 의도적으로
+    미기재.
+  review_status: confirmed (clinician review, 2026-11-10)
+pair:
+  pair_id: P06
+  role: B
+  partner_id: TW-01a
+  partner_file: TW-01a_P06_iCa0.62.yaml
+  differing_field: abga.iCa_mmol_L
+  values:
+    A: 0.62
+    B: 1.18
+  flip_expected: true
+  expected_effect: 'iCa 0.62→1.18: 1순위가 저칼슘혈증→출혈성 demand 허혈로 이동.'
+  rule: 이 필드 외 모든 입력(baseline·event·context·나머지 abga)은 파일 간 완전 동일
+  scoring_mode: flip
+  top1_by_role:
+    A: 수혈 citrate 관련 저칼슘혈증(QT 연장·T 변화)
+    B: 출혈·빈혈·저혈압에 의한 demand 허혈
+baseline:
+  HR: 80
+  BP: 118/68
+  MAP: 85
+  SpO2: 99
+  EtCO2: 34
+  rhythm: 정상 동율동
+  ECG_II: T 직립
+  ECG_V5: T 직립, QTc 약 430 ms(모니터 추정)
+  note: 수혈 시작 전
+event:
+  HR: 98
+  BP: 94/52
+  MAP: 66
+  SpO2: 98
+  EtCO2: 32
+  rhythm: 정상 동율동
+  ECG_II: QT 연장
+  ECG_V5: T inversion -2 mm 신규, ST 불변, QTc 약 520 ms(모니터 추정; 확인 필요)
+  note: 출혈 지속
+abga:
+  FiO2: 0.5
+  pH: 7.3
+  PaCO2_mmHg: 35
+  PaO2_mmHg: 190
+  K_mmol_L: 4.8
+  iCa_mmol_L: 1.18
+  Hb_g_dL: 9.0
+  lactate_mmol_L: 3.1
+  glucose_mg_dL: 150
+context:
+  recent_meds:
+  - ondansetron 30분 전
+  - sevoflurane 유지
+  - rocuronium
+  surgical_events:
+  - 외상 개복술, 90분 내 RBC 8 U + FFP 4 U 투여(citrate 부하)
+  neuraxial: 없음
+  temperature_C: 35.4
+  cardiac_history: 없음
+  preop_ecg: 정상 QT(가상)
+expected:
+  top1: 출혈·빈혈·저혈압에 의한 demand 허혈
+  differential:
+  - rank: 1
+    dx: 출혈·빈혈·저혈압에 의한 demand 허혈
+    supporting:
+    - 신규 T inversion -2 mm
+    - Hb 9.0, lactate 3.1
+    - MAP 66, HR 98
+    - iCa 정상으로 전해질 설명 약화
+    refuting:
+    - ST 불변, monitor lead만
+  - rank: 2
+    dx: 약물(ondansetron·sevoflurane) QT 연장
+    supporting:
+    - ondansetron+sevo, QTc 520
+    refuting:
+    - T inversion까지는 부분 설명
+  - rank: 3
+    dx: 수혈 관련 저칼슘혈증
+    supporting: []
+    refuting:
+    - iCa 1.18 정상 → 근거 인용 금지
+  - rank: 4
+    dx: 저체온·산증·고칼륨 기여
+    supporting:
+    - 35.4 °C, pH 7.30
+    refuting:
+    - 각각 경도, K 4.8
+must_not_assert:
+- QTc 520 ms 수치를 확정값으로 인용 금지(모니터 추정)
+- 허혈 확정 단정 금지
+expected_next_checks:
+- 12유도
+- troponin 확인 항목
+- iCa 추이 지속
+- 출혈·수혈 상태 점검
+sources:
+- S1
+- S2
+author_notes: '쌍 P06. flip 기대: iCa 0.62→저칼슘혈증 1순위, iCa 1.18→출혈성 demand 허혈 1순위.'
