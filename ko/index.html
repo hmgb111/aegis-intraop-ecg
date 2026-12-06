@@ -1,0 +1,3374 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  AEGIS 프로젝트 소개 페이지: 실시간 상태 유지보수 가이드
+  =============================================================================
+  갱신 가능한 상태 블록 및 요소 ID 목록:
+
+  1. 히어로 상태 요약 (HERO STATUS SUMMARY)
+     - #status-project-overview         : 최상위 연구 프로토타입 고지
+     - #status-hero-phase-0             : 히어로 Phase 0 상태 칩 및 요약
+     - #status-hero-phase-1             : 히어로 Phase 1 상태 칩 및 요약
+     - #status-hero-phase-2             : 히어로 Phase 2 상태 칩 및 요약
+
+  2. 검증 단계 요약 스트립 (#validation)
+     - #status-validation-overview-phase-0 : 요약 칩 및 Phase 0 개요
+     - #status-validation-overview-phase-1 : 요약 칩 및 Phase 1 개요
+     - #status-validation-overview-phase-2 : 요약 칩 및 Phase 2 개요
+
+  3. 검증 세부 단계 블록 (#validation)
+     - #validation-phase-0              : Phase 0 전체 항목 컨테이너
+         - #status-phase-0-chip         : Phase 0 상태 칩
+         - #status-phase-0-finding      : Phase 0 결과 및 미통과 공개 블록
+     - #validation-phase-1              : Phase 1 전체 항목 컨테이너
+         - #status-phase-1-chip         : Phase 1 상태 칩
+         - #status-phase-1-metrics      : 준비된 VitalDB 데이터셋 수치
+     - #validation-phase-2              : Phase 2 전체 항목 컨테이너
+         - #status-phase-2-chip         : Phase 2 상태 칩
+
+  4. 연구 산출물 (#outputs)
+     - #output-anchor-validation        : 앵커 검증 연구 행
+         - #status-output-anchor-validation      : 상태 칩
+     - #output-vitaldb-preprocessing    : VitalDB 전처리 방법론 노트 행
+         - #status-output-vitaldb-preprocessing  : 상태 칩
+     - #output-phase0-methodology       : Phase 0 평가 방법론 논문 행
+         - #status-output-phase0-methodology     : 상태 칩
+
+  상태 전환에 사용할 수 있는 칩 CSS 수정자 클래스:
+     .chip-fail     (진홍색: 미통과 / 기준 미달)
+     .chip-design   (호박색: 설계 중 / 진행 중)
+     .chip-planned  (회청색: 예정 / 대기 중)
+     .chip-pass     (녹색: 통과 / 완료 / 출판)
+     .chip-info     (청록색: 중립 연구 프로토타입 라벨)
+  =============================================================================
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aegis: 수술 중 ECG 맥락 해석 연구</title>
+  <style>
+    :root {
+      --paper: #faf9f6;
+      --paper-alt: #f3f1eb;
+      --paper-rule: #dcd9cf;
+      --paper-rule-strong: #bdb9ac;
+
+      --ink: #151a21;
+      --ink-secondary: #434b56;
+      --ink-muted: #666f7a;
+
+      --accent: #0f4c5c;
+      --accent-soft: #e7f0f2;
+      --accent-border: #b8d2d9;
+
+      --status-fail: #9e2f24;
+      --status-fail-dot: #c0392b;
+      --status-fail-bg: #fbf0ee;
+      --status-fail-border: #dfa8a1;
+
+      --status-design: #855714;
+      --status-design-dot: #b7791f;
+      --status-design-bg: #faf4e8;
+      --status-design-border: #dec391;
+
+      --status-planned: #475569;
+      --status-planned-dot: #64748b;
+      --status-planned-bg: #eef2f6;
+      --status-planned-border: #c5d0dc;
+
+      --status-pass: #1b6e4a;
+      --status-pass-dot: #1e7d53;
+      --status-pass-bg: #ebf7f1;
+      --status-pass-border: #a6d9c1;
+
+      --mon-bg: #0f151d;
+      --mon-panel: #141c26;
+      --mon-screen: #0a0f15;
+      --mon-border: #243140;
+      --mon-border-soft: #1a2430;
+      --mon-text: #e6edf4;
+      --mon-secondary: #a5b4c5;
+      --mon-muted: #76879b;
+      --mon-ecg: #38d388;
+      --mon-baseline: #63798f;
+      --mon-amber: #e6ab42;
+      --mon-red: #ef6461;
+      --mon-cyan: #57b6df;
+      --mon-violet: #a78bfa;
+
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Liberation Serif", "DejaVu Serif", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+      --max-w: 1200px;
+      --gutter: 32px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-inline: var(--gutter);
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Crisp Status Chips */
+    .phase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      line-height: 1.3;
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .phase-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: currentColor;
+    }
+
+    .chip-fail {
+      color: var(--status-fail);
+      background: var(--status-fail-bg);
+      border-color: var(--status-fail-border);
+    }
+
+    .chip-fail::before {
+      background: var(--status-fail-dot);
+    }
+
+    .chip-design {
+      color: var(--status-design);
+      background: var(--status-design-bg);
+      border-color: var(--status-design-border);
+    }
+
+    .chip-design::before {
+      background: var(--status-design-dot);
+    }
+
+    .chip-planned {
+      color: var(--status-planned);
+      background: var(--status-planned-bg);
+      border-color: var(--status-planned-border);
+    }
+
+    .chip-planned::before {
+      background: var(--status-planned-dot);
+    }
+
+    .chip-pass {
+      color: var(--status-pass);
+      background: var(--status-pass-bg);
+      border-color: var(--status-pass-border);
+    }
+
+    .chip-pass::before {
+      background: var(--status-pass-dot);
+    }
+
+    .chip-info {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--paper-rule-strong);
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.005em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .site-nav a {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      padding-block: 4px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .site-nav a.lang-switch {
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 3px 12px;
+    }
+
+    .site-nav a.lang-switch:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 48px 58px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+      gap: 42px;
+      align-items: start;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 4.6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(1.14rem, 1.55vw, 1.3rem);
+      line-height: 1.48;
+      color: var(--ink);
+      margin: 0 0 16px;
+      max-width: 34em;
+    }
+
+    .hero-positioning {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      margin: 0 0 26px;
+      max-width: 50ch;
+    }
+
+    .status-ledger {
+      margin: 0;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--paper-rule-strong);
+      padding: 0;
+    }
+
+    .status-row {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--paper-rule);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .status-row:last-child {
+      border-bottom: none;
+    }
+
+    .status-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-row-detail {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.46;
+    }
+
+    /* Hero Figure 1: Dense Patient-Monitor Instrument */
+    .figure-wrap {
+      margin: 0;
+    }
+
+    .specimen-frame {
+      background: var(--mon-bg);
+      border: 1px solid var(--mon-border);
+      border-radius: 6px;
+      color: var(--mon-text);
+      overflow: hidden;
+      box-shadow: 0 20px 42px -22px rgba(10, 15, 21, 0.42);
+    }
+
+    .specimen-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 13px;
+      background: var(--mon-panel);
+      border-bottom: 1px solid var(--mon-border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--mon-secondary);
+    }
+
+    .specimen-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--mon-text);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mon-ecg);
+      box-shadow: 0 0 0 3px rgba(56, 211, 136, 0.16);
+      flex-shrink: 0;
+    }
+
+    .specimen-bar-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mon-tag {
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 0.66rem;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--mon-border);
+      color: var(--mon-muted);
+    }
+
+    .mon-tag-example {
+      color: #f2c46d;
+      background: rgba(230, 171, 66, 0.1);
+      border-color: rgba(230, 171, 66, 0.38);
+      font-weight: 600;
+    }
+
+    /* Dense Multi-Channel Patient Monitor Deck */
+    .monitor-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 156px;
+      background: var(--mon-screen);
+      border-bottom: 1px solid var(--mon-border);
+    }
+
+    .waveforms-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--mon-border);
+      min-width: 0;
+    }
+
+    .wave-channel {
+      padding: 8px 11px 6px;
+    }
+
+    .wave-channel + .wave-channel {
+      border-top: 1px solid var(--mon-border-soft);
+    }
+
+    .wave-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--mon-secondary);
+    }
+
+    .wave-lead-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+    }
+
+    .wave-lead-ecg { color: var(--mon-ecg); }
+    .wave-lead-art { color: var(--mon-red); }
+
+    .wave-sub {
+      color: var(--mon-muted);
+      font-weight: 400;
+    }
+
+    .ecg-legend-compact {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--mon-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch-current {
+      width: 11px;
+      height: 2px;
+      background: var(--mon-ecg);
+      display: inline-block;
+    }
+
+    .swatch-baseline {
+      width: 11px;
+      height: 0;
+      border-top: 1.5px dashed var(--mon-baseline);
+      display: inline-block;
+    }
+
+    .baseline-toggle {
+      appearance: none;
+      background: #131c26;
+      border: 1px solid var(--mon-border);
+      color: var(--mon-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 2px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .baseline-toggle:hover {
+      border-color: var(--mon-baseline);
+      color: var(--mon-text);
+    }
+
+    .wave-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .baseline-trace,
+    .delta-annotation {
+      transition: opacity 0.2s ease;
+    }
+
+    .baseline-hidden .baseline-trace,
+    .baseline-hidden .delta-annotation {
+      opacity: 0;
+    }
+
+    /* Bedside Monitor Right Numeric Stack */
+    .vitals-col {
+      display: flex;
+      flex-direction: column;
+      background: #0d131b;
+      font-family: var(--font-mono);
+    }
+
+    .vital-block {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--mon-border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .vital-block:last-child {
+      border-bottom: none;
+    }
+
+    .vital-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 0.63rem;
+      letter-spacing: 0.04em;
+      color: var(--mon-muted);
+      margin-bottom: 2px;
+    }
+
+    .vital-num {
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .vital-num-sm {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .vital-sub {
+      font-size: 0.64rem;
+      color: var(--mon-muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .vital-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .c-ecg { color: var(--mon-ecg); }
+    .c-red { color: var(--mon-red); }
+    .c-cyan { color: var(--mon-cyan); }
+    .c-amber { color: var(--mon-amber); }
+    .c-violet { color: var(--mon-violet); }
+
+    /* Four-Layer Telemetry Strip */
+    .layers-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--mon-border);
+      background: #121922;
+    }
+
+    .layer-cell {
+      padding: 8px 10px;
+      border-right: 1px solid var(--mon-border);
+      font-family: var(--font-mono);
+      position: relative;
+    }
+
+    .layer-cell:last-child {
+      border-right: none;
+    }
+
+    .layer-cell-name {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.63rem;
+      color: var(--mon-muted);
+      margin-bottom: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .layer-pip {
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+
+    .layer-cell-val {
+      font-size: 0.72rem;
+      color: var(--mon-text);
+      line-height: 1.35;
+    }
+
+    .layer-cell-sub {
+      display: block;
+      color: var(--mon-muted);
+      font-size: 0.64rem;
+      margin-top: 1px;
+    }
+
+    .layer-cell-val.val-ecg { color: var(--mon-ecg); }
+    .layer-cell-val.val-amber { color: var(--mon-amber); font-weight: 600; }
+    .layer-cell-val.val-red { color: var(--mon-red); font-weight: 600; }
+    .layer-cell-val.val-cyan { color: var(--mon-cyan); font-weight: 600; }
+    .layer-cell-val.val-violet { color: var(--mon-violet); }
+
+    /* Counterfactual Scenario Switcher */
+    .scenario-controls {
+      padding: 9px 13px;
+      background: var(--mon-panel);
+      border-bottom: 1px solid var(--mon-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scenario-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--mon-muted);
+    }
+
+    .scenario-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .scenario-btn {
+      appearance: none;
+      background: #0d131a;
+      border: 1px solid var(--mon-border);
+      color: var(--mon-secondary);
+      border-radius: 4px;
+      padding: 6px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      line-height: 1.32;
+    }
+
+    .scenario-btn:hover {
+      border-color: #42566e;
+      color: var(--mon-text);
+    }
+
+    .scenario-btn[aria-selected="true"] {
+      background: #1b2836;
+      border-color: #5b8799;
+      color: var(--mon-text);
+    }
+
+    .scenario-btn strong {
+      display: block;
+      font-weight: 600;
+      color: inherit;
+    }
+
+    .scenario-btn span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--mon-muted);
+      margin-top: 1px;
+    }
+
+    .scenario-btn[aria-selected="true"] span {
+      color: #9ec4d1;
+    }
+
+    .interp-body {
+      padding: 12px 13px;
+      font-size: 0.81rem;
+      line-height: 1.48;
+    }
+
+    .interp-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .rev-badge {
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .rev-provisional {
+      background: rgba(230, 171, 66, 0.12);
+      border-color: rgba(230, 171, 66, 0.35);
+      color: var(--mon-amber);
+    }
+
+    .rev-act {
+      background: rgba(239, 100, 97, 0.15);
+      border-color: rgba(239, 100, 97, 0.42);
+      color: #f38c89;
+    }
+
+    .rev-ruled-out {
+      background: rgba(87, 182, 223, 0.13);
+      border-color: rgba(87, 182, 223, 0.38);
+      color: #7cc9ea;
+    }
+
+    .interp-history-note {
+      color: var(--mon-muted);
+    }
+
+    .diff-list {
+      list-style: none;
+      margin: 0 0 10px;
+      padding: 0;
+      border-top: 1px solid var(--mon-border);
+    }
+
+    .diff-item {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #1b2531;
+      align-items: start;
+    }
+
+    .diff-rank {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--mon-muted);
+      padding-top: 1px;
+    }
+
+    .diff-heading {
+      font-weight: 600;
+      color: var(--mon-text);
+      margin-bottom: 2px;
+    }
+
+    .diff-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 500;
+      margin-left: 6px;
+      color: var(--mon-secondary);
+    }
+
+    .diff-detail {
+      color: var(--mon-secondary);
+      font-size: 0.78rem;
+      line-height: 1.46;
+    }
+
+    .uncertainty-line {
+      padding: 7px 10px;
+      background: #141c25;
+      border-left: 2px solid var(--mon-amber);
+      color: #ced9e5;
+      font-size: 0.76rem;
+      margin-bottom: 8px;
+    }
+
+    .revision-diff {
+      padding: 8px 10px;
+      background: #0c1219;
+      border: 1px solid var(--mon-border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--mon-secondary);
+      line-height: 1.48;
+    }
+
+    .revision-diff strong {
+      color: var(--mon-text);
+      font-weight: 600;
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 0.81rem;
+      line-height: 1.52;
+      color: var(--ink-muted);
+    }
+
+    .figure-caption strong {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    /* Standard Section Layout */
+    .section {
+      padding-block: 68px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .section-band {
+      background: var(--paper-alt);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.018em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .section-aside-note {
+      font-size: 0.91rem;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .prose p {
+      margin: 0 0 18px;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+      font-size: 0.99rem;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section: The Gap */
+    .question-contrast {
+      margin-top: 26px;
+      border-top: 1px solid var(--paper-rule-strong);
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .question-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--paper-rule);
+      align-items: start;
+    }
+
+    .question-row:last-child {
+      border-bottom: none;
+    }
+
+    .question-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-top: 3px;
+    }
+
+    .question-quote {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin: 0 0 5px;
+      line-height: 1.32;
+    }
+
+    .question-row.is-aegis .question-label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .question-row.is-aegis .question-quote {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .question-desc {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      max-width: 58ch;
+    }
+
+    .editorial-statement {
+      margin: 28px 0;
+      padding: 2px 0 2px 20px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .editorial-statement p {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.56;
+      color: var(--ink);
+      margin: 0 0 8px;
+      max-width: 60ch;
+    }
+
+    .editorial-statement p:last-child {
+      margin-bottom: 0;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .form-spec {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--paper-rule);
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 20px;
+      align-items: baseline;
+    }
+
+    .form-spec-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Section: How It Works */
+    .section-header-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    .arch-figure {
+      margin: 0 0 34px;
+    }
+
+    .arch-canvas {
+      background: #f5f4ef;
+      border: 1px solid var(--paper-rule-strong);
+      border-radius: 5px;
+      padding: 18px 18px 12px;
+      overflow-x: auto;
+    }
+
+    .arch-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .arch-toolbar-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .layer-filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .layer-filter-btn {
+      appearance: none;
+      background: var(--paper);
+      border: 1px solid var(--paper-rule-strong);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .layer-filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .layer-filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .arch-svg {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+    }
+
+    .arch-node,
+    .arch-edge {
+      transition: opacity 0.18s ease;
+    }
+
+    .arch-svg[data-focus="patient"] .arch-node:not([data-layer="patient"]):not([data-layer="core"]),
+    .arch-svg[data-focus="patient"] .arch-edge:not([data-layer="patient"]):not([data-layer="core"]),
+    .arch-svg[data-focus="machine"] .arch-node:not([data-layer="machine"]):not([data-layer="core"]),
+    .arch-svg[data-focus="machine"] .arch-edge:not([data-layer="machine"]):not([data-layer="core"]),
+    .arch-svg[data-focus="lab"] .arch-node:not([data-layer="lab"]):not([data-layer="core"]),
+    .arch-svg[data-focus="lab"] .arch-edge:not([data-layer="lab"]):not([data-layer="core"]),
+    .arch-svg[data-focus="depth"] .arch-node:not([data-layer="depth"]):not([data-layer="core"]),
+    .arch-svg[data-focus="depth"] .arch-edge:not([data-layer="depth"]):not([data-layer="core"]) {
+      opacity: 0.22;
+    }
+
+    /* Four-Layer Specification Table */
+    .spec-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 36px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--paper-rule-strong);
+      font-size: 0.91rem;
+    }
+
+    .spec-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 11px 14px 11px 0;
+      border-bottom: 1px solid var(--paper-rule-strong);
+    }
+
+    .spec-table td {
+      padding: 14px 16px 14px 0;
+      border-bottom: 1px solid var(--paper-rule);
+      vertical-align: top;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+    }
+
+    .spec-table tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .spec-table tbody tr:hover {
+      background: rgba(15, 76, 92, 0.04);
+    }
+
+    .spec-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-table tbody tr.is-highlighted {
+      background: var(--accent-soft);
+    }
+
+    .layer-name-cell {
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--ink);
+      padding-left: 6px;
+    }
+
+    .layer-swatch {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .param-list {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      line-height: 1.58;
+    }
+
+    .arch-notes-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--paper-rule);
+      margin-bottom: 42px;
+    }
+
+    .arch-note h3 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .arch-note p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Anchor Reinterpretation Strip */
+    .reinterp-band {
+      padding-top: 32px;
+      border-top: 1.5px solid var(--paper-rule-strong);
+    }
+
+    .reinterp-head {
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: 48px;
+      margin-bottom: 24px;
+      align-items: baseline;
+    }
+
+    .reinterp-head h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .reinterp-head p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      max-width: 64ch;
+    }
+
+    .reinterp-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--paper-rule);
+      border-bottom: 1px solid var(--paper-rule);
+      margin-bottom: 34px;
+    }
+
+    .reinterp-step {
+      padding: 20px 22px 20px 0;
+      border-right: 1px solid var(--paper-rule);
+    }
+
+    .reinterp-step:not(:first-child) {
+      padding-left: 22px;
+    }
+
+    .reinterp-step:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .reinterp-stage-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .reinterp-step h4 {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .reinterp-step p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Ranked Differential Diagnosis Log Visual (Clinical Monitor Readout) */
+    .ddx-figure {
+      margin: 0;
+    }
+
+    .ddx-readout {
+      background: var(--mon-bg);
+      border: 1px solid var(--mon-border);
+      border-radius: 6px;
+      color: var(--mon-text);
+      overflow: hidden;
+      box-shadow: 0 18px 36px -22px rgba(10, 15, 21, 0.36);
+    }
+
+    .ddx-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--mon-panel);
+      border-bottom: 1px solid var(--mon-border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .ddx-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ddx-title {
+      color: var(--mon-text);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .ddx-rev-switch {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ddx-rev-btn {
+      appearance: none;
+      background: #0c1219;
+      border: 1px solid var(--mon-border);
+      color: var(--mon-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 4px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ddx-rev-btn:hover {
+      border-color: #465b73;
+      color: var(--mon-text);
+    }
+
+    .ddx-rev-btn[aria-pressed="true"] {
+      background: #1b2836;
+      border-color: #5b8799;
+      color: var(--mon-text);
+      font-weight: 600;
+    }
+
+    .ddx-trigger-strip {
+      padding: 11px 16px;
+      background: var(--mon-screen);
+      border-bottom: 1px solid var(--mon-border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-family: var(--font-mono);
+    }
+
+    .ddx-trigger-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+    }
+
+    .ddx-trigger-event {
+      color: var(--mon-amber);
+      font-weight: 600;
+    }
+
+    .ddx-trigger-time {
+      color: var(--mon-muted);
+      font-size: 0.71rem;
+    }
+
+    .ddx-context-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .ddx-ctx-box {
+      padding: 7px 9px;
+      background: #111822;
+      border: 1px solid var(--mon-border-soft);
+      border-left: 2px solid var(--mon-border);
+      border-radius: 3px;
+      font-size: 0.69rem;
+      line-height: 1.4;
+    }
+
+    .ddx-ctx-box.ctx-patient { border-left-color: var(--mon-ecg); }
+    .ddx-ctx-box.ctx-machine { border-left-color: var(--mon-cyan); }
+    .ddx-ctx-box.ctx-lab { border-left-color: var(--mon-red); }
+    .ddx-ctx-box.ctx-depth { border-left-color: var(--mon-violet); }
+
+    .ddx-ctx-lbl {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--mon-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .ddx-ctx-val {
+      color: var(--mon-text);
+    }
+
+    .ddx-entries {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ddx-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--mon-border-soft);
+      border-left: 3px solid transparent;
+      align-items: start;
+    }
+
+    .ddx-row.rank-primary {
+      border-left-color: var(--mon-amber);
+      background: rgba(230, 171, 66, 0.04);
+    }
+
+    .ddx-row.rank-secondary {
+      border-left-color: var(--mon-cyan);
+    }
+
+    .ddx-row.rank-deprioritized {
+      border-left-color: #3a495c;
+      opacity: 0.84;
+    }
+
+    .ddx-rank-num {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--mon-text);
+      padding-top: 1px;
+    }
+
+    .ddx-rank-sub {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 400;
+      color: var(--mon-muted);
+      margin-top: 2px;
+    }
+
+    .ddx-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .ddx-cause {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--mon-text);
+    }
+
+    .ddx-status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+    }
+
+    .pill-primary {
+      color: var(--mon-amber);
+      background: rgba(230, 171, 66, 0.13);
+      border-color: rgba(230, 171, 66, 0.36);
+    }
+
+    .pill-secondary {
+      color: #7cc9ea;
+      background: rgba(87, 182, 223, 0.12);
+      border-color: rgba(87, 182, 223, 0.35);
+    }
+
+    .pill-excluded {
+      color: var(--mon-secondary);
+      background: rgba(118, 135, 155, 0.12);
+      border-color: #344354;
+    }
+
+    .ddx-rationale {
+      margin: 0 0 8px;
+      font-size: 0.83rem;
+      color: var(--mon-secondary);
+      line-height: 1.5;
+      max-width: 78ch;
+    }
+
+    .evidence-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ev-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: #0c1219;
+      border: 1px solid var(--mon-border);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #d1dce8;
+    }
+
+    .ev-src {
+      font-weight: 700;
+      font-size: 0.63rem;
+      letter-spacing: 0.03em;
+    }
+
+    .ev-src-patient { color: var(--mon-ecg); }
+    .ev-src-machine { color: var(--mon-cyan); }
+    .ev-src-lab { color: var(--mon-red); }
+    .ev-src-depth { color: var(--mon-violet); }
+
+    .ddx-footer-blocks {
+      padding: 12px 16px;
+      background: #0d131a;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      border-bottom: 1px solid var(--mon-border);
+    }
+
+    .ddx-note-box {
+      padding: 9px 11px;
+      background: #131b24;
+      border: 1px solid var(--mon-border-soft);
+      border-radius: 3px;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      color: var(--mon-secondary);
+    }
+
+    .ddx-note-box.is-uncertainty {
+      border-left: 2px solid var(--mon-amber);
+    }
+
+    .ddx-note-box.is-audit {
+      border-left: 2px solid var(--mon-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .ddx-note-box strong {
+      color: var(--mon-text);
+      font-weight: 600;
+    }
+
+    .ddx-disclaimer-strip {
+      padding: 8px 16px;
+      background: var(--mon-panel);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--mon-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Section: Design Principles */
+    .principles-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .principle-item {
+      display: grid;
+      grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+      gap: 28px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--paper-rule);
+      align-items: start;
+    }
+
+    .principle-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .principle-body {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .principle-micro {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .anchor-pair {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      gap: 0;
+      border: 1px solid var(--paper-rule-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      background: var(--paper);
+    }
+
+    .anchor-branch {
+      padding: 7px 12px;
+      line-height: 1.4;
+    }
+
+    .anchor-branch:first-child {
+      border-right: 1px solid var(--paper-rule-strong);
+    }
+
+    .anchor-branch strong {
+      font-weight: 600;
+    }
+
+    .branch-act strong {
+      color: var(--status-fail);
+    }
+
+    .branch-exclude strong {
+      color: var(--accent);
+    }
+
+    .delta-inline-svg {
+      display: block;
+      max-width: 436px;
+      width: 100%;
+      height: auto;
+      margin-top: 12px;
+    }
+
+    /* Section: Validation */
+    .validation-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .phase-progress-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--paper-rule-strong);
+      margin-bottom: 36px;
+      background: var(--paper);
+    }
+
+    .progress-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--paper-rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .progress-cell:last-child {
+      border-right: none;
+    }
+
+    .progress-phase-name {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .progress-phase-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .phase-ledger {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .phase-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 336px) minmax(0, 1fr);
+      gap: 40px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--paper-rule-strong);
+      align-items: start;
+    }
+
+    .phase-entry:first-child {
+      padding-top: 8px;
+    }
+
+    .phase-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .phase-meta h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin: 0 0 10px;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+
+    .phase-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .phase-badges .phase-chip {
+      white-space: normal;
+    }
+
+    .phase-scope-note {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .phase-content p {
+      margin: 0 0 16px;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+      line-height: 1.62;
+    }
+
+    .phase-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .honest-finding {
+      margin: 18px 0 22px;
+      padding: 14px 18px;
+      background: var(--status-fail-bg);
+      border-left: 3px solid var(--status-fail);
+      border-top: 1px solid var(--status-fail-border);
+      border-right: 1px solid var(--status-fail-border);
+      border-bottom: 1px solid var(--status-fail-border);
+      max-width: 66ch;
+    }
+
+    .honest-finding-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--status-fail);
+      margin: 0 0 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .honest-finding p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.56;
+    }
+
+    .phase-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--paper-rule-strong);
+      border-bottom: 1px solid var(--paper-rule-strong);
+      margin: 18px 0 22px;
+      max-width: 680px;
+    }
+
+    .metric-cell {
+      padding: 12px 14px 12px 0;
+      border-right: 1px solid var(--paper-rule);
+    }
+
+    .metric-cell:not(:first-child) {
+      padding-left: 14px;
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .metric-lbl {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .phase-diagram {
+      margin: 16px 0 0;
+      max-width: 680px;
+    }
+
+    .phase-diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--paper);
+      border: 1px solid var(--paper-rule-strong);
+      border-radius: 4px;
+    }
+
+    .safety-gate-note {
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-left: 3px solid var(--ink-muted);
+      background: var(--paper);
+      font-size: 0.9rem;
+      color: var(--ink);
+      max-width: 66ch;
+    }
+
+    /* Section: Research Outputs */
+    .outputs-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .outputs-table tr {
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .outputs-table td {
+      padding: 20px 18px 20px 0;
+      vertical-align: top;
+    }
+
+    .outputs-table td:last-child {
+      padding-right: 0;
+    }
+
+    .output-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 34%;
+      line-height: 1.34;
+    }
+
+    .output-status {
+      width: 17%;
+      white-space: nowrap;
+      padding-top: 22px;
+    }
+
+    .output-desc {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Footer with Prominent Clinical Boundary Notice */
+    .site-footer {
+      background: var(--paper-alt);
+      border-top: 2px solid var(--ink);
+      padding-block: 38px 46px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-notice {
+      padding: 18px 22px;
+      background: #fcf4f3;
+      border: 1px solid var(--status-fail-border);
+      border-left: 4px solid var(--status-fail);
+      border-radius: 4px;
+      margin-bottom: 28px;
+    }
+
+    .footer-notice-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--status-fail);
+      margin: 0 0 8px;
+    }
+
+    .footer-notice-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .footer-notice p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.58;
+      color: var(--ink);
+      max-width: 86ch;
+    }
+
+    .footer-colophon {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid var(--paper-rule-strong);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .footer-origin {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      line-height: 1.56;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1060px) {
+      .hero-grid,
+      .section-grid,
+      .section-header-wide,
+      .validation-intro,
+      .reinterp-head,
+      .phase-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .hero {
+        padding-block: 38px 46px;
+      }
+
+      .section {
+        padding-block: 52px;
+      }
+
+      .arch-notes-row,
+      .ddx-footer-blocks {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .reinterp-steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .reinterp-step {
+        border-right: none;
+        border-bottom: 1px solid var(--paper-rule);
+        padding: 18px 0;
+      }
+
+      .reinterp-step:not(:first-child) {
+        padding-left: 0;
+      }
+
+      .reinterp-step:last-child {
+        border-bottom: none;
+      }
+
+      .phase-progress-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .progress-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--paper-rule);
+      }
+
+      .progress-cell:last-child {
+        border-bottom: none;
+      }
+
+      .ddx-context-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .brand-divider,
+      .brand-sub {
+        display: none;
+      }
+
+      .site-nav {
+        gap: 14px;
+      }
+
+      .site-nav a {
+        font-size: 0.82rem;
+      }
+
+      .monitor-deck {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .waveforms-col {
+        border-right: none;
+        border-bottom: 1px solid var(--mon-border);
+      }
+
+      .vitals-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .vital-block {
+        border-right: 1px solid var(--mon-border-soft);
+      }
+
+      .vital-block:nth-child(2n) {
+        border-right: none;
+      }
+
+      .question-row,
+      .form-spec,
+      .principle-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      .layers-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .layer-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .layer-cell:nth-child(1),
+      .layer-cell:nth-child(2) {
+        border-bottom: 1px solid var(--mon-border);
+      }
+
+      .scenario-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ddx-context-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ddx-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      .phase-metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .metric-cell:nth-child(3) {
+        padding-left: 0;
+        border-top: 1px solid var(--paper-rule);
+      }
+
+      .metric-cell:nth-child(4) {
+        border-top: 1px solid var(--paper-rule);
+      }
+
+      .outputs-table,
+      .outputs-table tbody,
+      .outputs-table tr,
+      .outputs-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .outputs-table td {
+        padding: 4px 0;
+      }
+
+      .outputs-table tr {
+        padding: 16px 0;
+      }
+
+      .output-status {
+        padding-top: 4px;
+      }
+
+      .anchor-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .anchor-branch:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--paper-rule-strong);
+      }
+
+      .phase-chip {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Aegis 홈">
+        <svg class="brand-mark" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+          <path d="M1 12H6.5L8.5 9.5L10.5 14L13 3L15.5 16.5L17.5 12H20.5C21.5 12 22.3 7.2 23.4 7.2C24.5 7.2 25.2 12 26.2 12H27" stroke="#0f4c5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Aegis</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">수술 중 ECG 맥락 해석 연구</span>
+      </a>
+      <nav class="site-nav" aria-label="페이지 목차">
+        <a href="#gap">해결할 공백</a>
+        <a href="#architecture">작동 방식</a>
+        <a href="#principles">설계 원칙</a>
+        <a href="#validation">검증 현황</a>
+        <a href="#outputs">연구 산출물</a>
+        <a class="lang-switch" href="../" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Aegis</h1>
+          <p class="hero-lead">수술 중 발생하는 ECG 이상 소견을 환자 모니터 지표, 마취기, 혈액가스검사(ABGA), 마취 심도와 함께 판독하여 근거가 명시된 순위형 감별진단을 설명하는 마취통증의학과 의사용 해석 보조 도구이다.</p>
+          <p class="hero-positioning">마취통증의학과 전공의가 진행하는 개인 연구 프로젝트이다. 최종 판단과 책임은 임상의가 가지며, 소프트웨어는 자료 수집, 해석, 예측 지원을 담당한다. 대체가 아닌 보조를 지향한다.</p>
+
+          <div class="status-ledger" aria-label="프로젝트 검증 및 연구 현황">
+            <div class="status-row" id="status-project-overview">
+              <div class="status-row-head">
+                <span class="phase-chip chip-info">연구 프로토타입: RESEARCH PROTOTYPE</span>
+              </div>
+              <p class="status-row-detail">개인 연구 프로젝트이다. 의료기기가 아니며 임상 진료 목적으로 사용할 수 없다.</p>
+            </div>
+            <div class="status-row" id="status-hero-phase-0">
+              <div class="status-row-head">
+                <span class="phase-chip chip-fail">Phase 0 미통과: COMPLETE, NOT PASSING OVERALL</span>
+              </div>
+              <p class="status-row-detail">엄격한 기준 아래 <span class="num">28</span>개 합성 반사실적(counterfactual) 시나리오 평가를 완료했으나, 칼슘 증례에서 기준 하나를 통과하지 못했다.</p>
+            </div>
+            <div class="status-row" id="status-hero-phase-1">
+              <div class="status-row-head">
+                <span class="phase-chip chip-design">Phase 1 설계 중: IN DESIGN</span>
+              </div>
+              <p class="status-row-detail">후향적 VitalDB 평가 설계 중(<span class="num">3,227</span>건 증례, 혈액가스검사 <span class="num">8,675</span>회, ST 에피소드 <span class="num">215</span>건 준비 완료).</p>
+            </div>
+            <div class="status-row" id="status-hero-phase-2">
+              <div class="status-row-head">
+                <span class="phase-chip chip-planned">Phase 2 예정: PLANNED</span>
+              </div>
+              <p class="status-row-detail">수술실 1곳 대상 실시간 섀도우 파일럿(shadow pilot) 예정(Philips IntelliVue 모니터 데이터 추출 경로 준비 중).</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-wrap" aria-labelledby="fig1-caption">
+          <div class="specimen-frame" id="specimen-frame">
+            <div class="specimen-bar">
+              <div class="specimen-title-group">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Aegis 수술실 데스크톱 관찰 뷰</span>
+              </div>
+              <div class="specimen-bar-tags">
+                <span class="mon-tag mon-tag-example">합성 예시 (EXAMPLE)</span>
+                <span class="mon-tag">수동 관찰 / 질의 입력 없음</span>
+              </div>
+            </div>
+
+            <div class="monitor-deck" id="ecg-stage">
+              <div class="waveforms-col">
+                <div class="wave-channel">
+                  <div class="wave-head">
+                    <span class="wave-lead-id wave-lead-ecg">II <span class="wave-sub">25 mm/s | ST +0.05 (BL 0.00)</span></span>
+                    <div class="ecg-legend-compact">
+                      <span class="legend-item"><span class="swatch-current"></span>현재</span>
+                      <span class="legend-item"><span class="swatch-baseline"></span>기준선</span>
+                      <button type="button" class="baseline-toggle" id="baseline-toggle" aria-pressed="true">기준선: 켜짐</button>
+                    </div>
+                  </div>
+
+                  <svg class="wave-svg" viewBox="0 0 430 104" role="img" aria-label="환자 기준선 스냅샷과 현재 뾰족한 T파가 겹쳐 표시된 합성 ECG Lead II 파형 예시">
+                    <defs>
+                      <pattern id="ecg-minor" width="10" height="10" patternUnits="userSpaceOnUse">
+                        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#131d27" stroke-width="0.6"/>
+                      </pattern>
+                      <pattern id="ecg-major" width="50" height="50" patternUnits="userSpaceOnUse">
+                        <rect width="50" height="50" fill="url(#ecg-minor)"/>
+                        <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#1c2a38" stroke-width="0.9"/>
+                      </pattern>
+                    </defs>
+                    <rect x="0" y="0" width="430" height="104" fill="url(#ecg-major)"/>
+                    <line x1="0" y1="70" x2="430" y2="70" stroke="#1e2f40" stroke-width="0.8"/>
+
+                    <!-- 환자 기준선 스냅샷 (정상 3주기, 둥근 T파) -->
+                    <path class="baseline-trace" fill="none" stroke="#63798f" stroke-width="1.35" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"
+                      d="M 6 70 L 22 70 C 26 70 29 63 33 63 C 37 63 40 70 44 70 L 50 70 L 53 75 L 59 25 L 65 82 L 69 70 L 82 70 C 89 70 94 56 101 56 C 108 56 113 70 121 70 L 148 70
+                         L 164 70 C 168 70 171 63 175 63 C 179 63 182 70 186 70 L 192 70 L 195 75 L 201 25 L 207 82 L 211 70 L 224 70 C 231 70 236 56 243 56 C 250 56 255 70 263 70 L 290 70
+                         L 306 70 C 310 70 313 63 317 63 C 321 63 324 70 328 70 L 334 70 L 337 75 L 343 25 L 349 82 L 353 70 L 366 70 C 373 70 378 56 385 56 C 392 56 397 70 405 70 L 424 70"/>
+
+                    <!-- 현재 ECG 파형 (3주기, 대칭적으로 뾰족한 T파) -->
+                    <path fill="none" stroke="#38d388" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                      d="M 6 70 L 22 70 C 26 70 29 63 33 63 C 37 63 40 70 44 70 L 50 70 L 53 75 L 59 25 L 65 82 L 69 70 L 85 70 C 92 70 96 40 101 32 C 106 40 110 70 117 70 L 148 70
+                         L 164 70 C 168 70 171 63 175 63 C 179 63 182 70 186 70 L 192 70 L 195 75 L 201 25 L 207 82 L 211 70 L 227 70 C 234 70 238 40 243 32 C 248 40 252 70 259 70 L 290 70
+                         L 306 70 C 310 70 313 63 317 63 C 321 63 324 70 328 70 L 334 70 L 337 75 L 343 25 L 349 82 L 353 70 L 369 70 C 376 70 380 40 385 32 C 390 40 394 70 401 70 L 424 70"/>
+
+                    <!-- 중간 박동의 변화량(Delta) 주석 -->
+                    <g class="delta-annotation">
+                      <line x1="243" y1="32" x2="243" y2="56" stroke="#e6ab42" stroke-width="1.3"/>
+                      <line x1="239" y1="32" x2="247" y2="32" stroke="#e6ab42" stroke-width="1.2"/>
+                      <line x1="239" y1="56" x2="247" y2="56" stroke="#e6ab42" stroke-width="1.2"/>
+                      <line x1="248" y1="32" x2="265" y2="18" stroke="#e6ab42" stroke-width="0.9"/>
+                      <rect x="265" y="7" width="155" height="19" rx="3" fill="#17202a" stroke="#e6ab42" stroke-opacity="0.68" stroke-width="0.9"/>
+                      <text x="272" y="19.5" fill="#f1c56c" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9">Delta: 뾰족한 T파 (vs BL)</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="wave-channel">
+                  <div class="wave-head">
+                    <span class="wave-lead-id wave-lead-art">ART <span class="wave-sub">0-160 mmHg | Radial</span></span>
+                    <span class="wave-sub">PPV 7% | Dicrotic notch 유지</span>
+                  </div>
+                  <svg class="wave-svg" viewBox="0 0 430 50" role="img" aria-label="ECG 주기와 동기화된 합성 동맥혈압 파형 예시">
+                    <rect x="0" y="0" width="430" height="50" fill="#0a0f15"/>
+                    <line x1="0" y1="12" x2="430" y2="12" stroke="#16212c" stroke-width="0.7" stroke-dasharray="2 3"/>
+                    <line x1="0" y1="28" x2="430" y2="28" stroke="#16212c" stroke-width="0.7" stroke-dasharray="2 3"/>
+                    <line x1="0" y1="42" x2="430" y2="42" stroke="#16212c" stroke-width="0.7"/>
+                    <path fill="none" stroke="#ef6461" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                      d="M 6 38 L 62 39 L 70 11 C 74 10 78 21 83 25 C 87 22 91 22 95 25 C 110 31 132 36 150 38 L 204 39 L 212 11 C 216 10 220 21 225 25 C 229 22 233 22 237 25 C 252 31 274 36 292 38 L 346 39 L 354 11 C 358 10 362 21 367 25 C 371 22 375 22 379 25 C 394 31 412 36 424 38"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="vitals-col" aria-label="합성 환자 모니터 수치 예시">
+                <div class="vital-block">
+                  <div class="vital-top"><span>HR</span><span>bpm</span></div>
+                  <div class="vital-num c-ecg num">66</div>
+                  <div class="vital-sub">BL 70 | ΔT 뾰족함</div>
+                </div>
+                <div class="vital-block">
+                  <div class="vital-top"><span>ART</span><span>mmHg</span></div>
+                  <div class="vital-num-sm c-red num">114/68</div>
+                  <div class="vital-sub">MAP (83) | PPV 7%</div>
+                </div>
+                <div class="vital-block">
+                  <div class="vital-split">
+                    <div>
+                      <div class="vital-top"><span>SpO2</span></div>
+                      <div class="vital-num-sm c-cyan num">99<span style="font-size:0.7rem;">%</span></div>
+                    </div>
+                    <div>
+                      <div class="vital-top"><span>EtCO2</span></div>
+                      <div class="vital-num-sm c-amber num">36</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="vital-block">
+                  <div class="vital-top"><span>BIS</span><span>BSR 0%</span></div>
+                  <div class="vital-num-sm c-violet num">45</div>
+                  <div class="vital-sub">Sevo 1.0 MAC</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="layers-strip" aria-label="활성 입력 계층">
+              <div class="layer-cell">
+                <div class="layer-cell-name"><span class="layer-pip" style="background:#38d388;"></span>환자 (PATIENT)</div>
+                <div class="layer-cell-val val-ecg">ΔT 뾰족함<span class="layer-cell-sub">ST +0.05 | PPV 7%</span></div>
+              </div>
+              <div class="layer-cell">
+                <div class="layer-cell-name"><span class="layer-pip" style="background:#57b6df;"></span>마취기 (MACHINE)</div>
+                <div class="layer-cell-val">VCV | Vt 460<span class="layer-cell-sub">PEEP 5 | 1.0 MAC</span></div>
+              </div>
+              <div class="layer-cell">
+                <div class="layer-cell-name"><span class="layer-pip" style="background:#ef6461;"></span>검사 앵커 (LAB)</div>
+                <div class="layer-cell-val val-amber" id="anchor-cell-val">ABGA 대기 중<span class="layer-cell-sub">이전 K+ 4.2 (T-55m)</span></div>
+              </div>
+              <div class="layer-cell">
+                <div class="layer-cell-name"><span class="layer-pip" style="background:#a78bfa;"></span>심도 (DEPTH)</div>
+                <div class="layer-cell-val val-violet">BIS 45 | BSR 0%<span class="layer-cell-sub">돌발억제 없음</span></div>
+              </div>
+            </div>
+
+            <div class="scenario-controls">
+              <div class="scenario-label">앵커 재해석 확인 (간략한 반사실적 K+ 쌍, 합성 예시):</div>
+              <div class="scenario-tabs" role="tablist" aria-label="앵커 재해석 상태">
+                <button type="button" class="scenario-btn" role="tab" id="tab-v1" aria-selected="true" data-state="v1">
+                  <strong>v1 잠정 해석</strong>
+                  <span>ABGA 결과 도착 전</span>
+                </button>
+                <button type="button" class="scenario-btn" role="tab" id="tab-v2a" aria-selected="false" data-state="v2a">
+                  <strong>v2a 앵커: K+ 6.2</strong>
+                  <span>일치 검사값 -&gt; 조치 필요</span>
+                </button>
+                <button type="button" class="scenario-btn" role="tab" id="tab-v2b" aria-selected="false" data-state="v2b">
+                  <strong>v2b 앵커: K+ 4.0</strong>
+                  <span>고칼륨혈증 배제</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="interp-body" id="interp-panel" role="tabpanel" aria-live="polite">
+              <div class="interp-meta">
+                <span class="rev-badge rev-provisional" id="interp-badge">v1 잠정 해석 / ABGA 도착 전</span>
+                <span class="interp-history-note" id="interp-history">저장된 버전: v1</span>
+              </div>
+              <ol class="diff-list" id="interp-diff-list">
+                <li class="diff-item">
+                  <span class="diff-rank">#1</span>
+                  <div>
+                    <div class="diff-heading">고칼륨혈증 (Hyperkalemia) <span class="diff-tag">잠정 후보</span></div>
+                    <div class="diff-detail">인용 근거: 환자 기준선 스냅샷 대비 Lead II 뾰족한 T파 관찰, 혈역학 안정(ABP 114/68, HR 66). 확진 또는 배제를 위해 ABGA 칼륨 수치 확인이 필요하다.</div>
+                  </div>
+                </li>
+                <li class="diff-item">
+                  <span class="diff-rank">#2</span>
+                  <div>
+                    <div class="diff-heading">비고칼륨혈증성 재분극 변화 <span class="diff-tag">대체 감별진단</span></div>
+                    <div class="diff-detail">인용 맥락: 기준선 대비 ST-II +0.05 mV, 안정적 VCV 환기(EtCO2 36, Sevo 1.0 MAC) 및 적절한 마취 심도(BIS 45) 유지 상태에서 검사 앵커 대기 중.</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="uncertainty-line" id="interp-uncertainty">
+                <strong>명시적 불확실성:</strong> ABGA 결과 도착 전 불확실성이 높다. 파형 소견만으로는 혈청 칼륨 수치를 확진할 수 없다. 임상적 결정은 임상의의 몫이다.
+              </div>
+              <div class="revision-diff" id="interp-revlog">
+                <strong>개정 로그 (v1):</strong> 기준선 대비 변화(delta) 감지로 초기 잠정 해석을 기록했다. 객관적 자료(hard data)가 도착해도 이전 버전은 보존된다.
+              </div>
+            </div>
+          </div>
+          <figcaption class="figure-caption" id="fig1-caption">
+            <strong>그림 1.</strong> 프로젝트의 반사실적 ABGA 칼륨 예시(뾰족한 T파에 K+ 6.2 대 K+ 4.0)를 바탕으로 <strong>합성 예시 수치</strong>로 구성한 수술실 데스크톱 수동 모니터 화면 예시이다. 기준선 대비 변화(delta) 비교, 4개 계층 원격측정 맥락, 명시적 불확실성, 버전화된 앵커 재해석을 보여준다.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="gap" class="section">
+      <div class="container section-grid">
+        <div>
+          <h2 class="section-heading">왜 맥락 해석이 비어 있는가</h2>
+          <p class="section-aside-note">기존 모니터는 파형 이상을 알린다. 그러나 수술실에서 그 원인을 파악하려면 서로 다른 4개의 임상 정보 흐름을 교차 확인해야 한다.</p>
+        </div>
+
+        <div class="prose">
+          <p>리듬 분류 도구는 이미 존재하며, 환자 모니터는 ST 알람, 서맥(bradycardia) 경고, 부정맥 라벨을 지속적으로 출력한다. 그러나 수술 중 ST 변화, 서맥, 부정맥, T파 역전(T-wave inversion)이 나타났을 때 리듬의 명칭을 붙이는 것만으로 임상적 의문이 해결되는 경우는 드물다.</p>
+          <p>수술실에서 남아 있는 핵심 질문은 <strong>"이것이 무슨 리듬인가"</strong>가 아니라 <strong>"왜 이런 변화가 발생했는가"</strong>이다. 이에 답하려면 ECG 변화를 동맥혈압, 맥압 변동성(PPV), 산소화(SpO2), 호기말 이산화탄소 분압(EtCO2), 인공호흡기 설정, 마취제 농도(MAC), 혈액가스검사(ABGA) 수치, 마취 심도(BIS/PSI)와 함께 읽어야 한다. 맥락 해석(context interpretation)은 기존 모니터 제조사와 단독 분류 도구가 다루지 않는 계층이다.</p>
+
+          <div class="question-contrast" aria-label="리듬 분류와 맥락 해석의 비교">
+            <div class="question-row">
+              <div class="question-label">기존 도구</div>
+              <div>
+                <p class="question-quote">"이것이 무슨 리듬인가?"</p>
+                <p class="question-desc">인공호흡기, 검사 결과, 마취 심도 상태를 통합하지 않은 채 환자 모니터 단일 신호 흐름에서 수행하는 분류 및 임계값 알람(ST 경고, 심박수 알람, 리듬 라벨)이다.</p>
+              </div>
+            </div>
+            <div class="question-row is-aegis">
+              <div class="question-label">Aegis 목표 계층</div>
+              <div>
+                <p class="question-quote">"왜 이런 변화가 발생했는가?"</p>
+                <p class="question-desc">환자 본인의 기준선 대비 ECG 변화를 모니터 지표, 마취기, ABGA 앵커, 마취 심도와 함께 평가하여 인용 근거가 포함된 순위형 감별진단을 제시하는 다중 스트림 해석이다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-statement">
+            <p>대체가 아닌 보조이다. 판단과 책임은 임상의가 유지하며, 소프트웨어는 자료 수집, 해석, 예측 지원을 보조한다.</p>
+            <p>Aegis는 마취통증의학과 전공의가 개인 연구 프로젝트로 구축 중인 마취통증의학과 의사용 해석 보조 도구이다.</p>
+          </div>
+
+          <div class="form-spec">
+            <h3 class="form-spec-title">수술실 내 형태</h3>
+            <div>
+              <p>수술실에는 이미 제조사별 전용 단말기가 지나치게 많다. Aegis는 새로운 하드웨어를 추가하지 않는다. 기존 수술실 데스크톱에서 실행되는 소프트웨어로 설계되어, 유입되는 임상 데이터 흐름을 지속적으로 관찰하고 임상의가 작업을 멈추어 질의를 입력하지 않아도 구조화된 해석을 수동적으로 제시한다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-band">
+      <div class="container">
+        <div class="section-header-wide">
+          <div>
+            <h2 class="section-heading">Aegis의 작동 방식</h2>
+            <p class="section-aside-note">4개의 입력 계층이 제조사 중립적(vendor-neutral) 내부 모델로 유입된다. 자료는 상시 수집하고, ECG 변화 시 선택적으로 해석하며, 객관적 자료가 도착할 때마다 개정한다.</p>
+          </div>
+          <div class="prose">
+            <p>Aegis는 처음부터 특정 모니터 제조사의 독자 프로토콜이나 원시 파형(raw waveform) 파이프라인에 직접 의존하지 않는다. 환자 모니터가 이미 계산한 지표를 출발점으로 삼아 제조사별 어댑터를 통해 마취기, 검사실, 마취 심도 자료와 정렬한다.</p>
+          </div>
+        </div>
+
+        <figure class="arch-figure" aria-labelledby="fig2-caption">
+          <div class="arch-canvas">
+            <div class="arch-toolbar">
+              <span class="arch-toolbar-note">그림 2. 제조사 중립 아키텍처와 앵커 재해석 흐름</span>
+              <div class="layer-filter-group" role="group" aria-label="입력 계층 강조 필터">
+                <button type="button" class="layer-filter-btn" data-layer-filter="all" aria-pressed="true">전체 계층</button>
+                <button type="button" class="layer-filter-btn" data-layer-filter="patient" aria-pressed="false">환자</button>
+                <button type="button" class="layer-filter-btn" data-layer-filter="machine" aria-pressed="false">마취기</button>
+                <button type="button" class="layer-filter-btn" data-layer-filter="lab" aria-pressed="false">검사 (앵커)</button>
+                <button type="button" class="layer-filter-btn" data-layer-filter="depth" aria-pressed="false">심도</button>
+              </div>
+            </div>
+
+            <svg class="arch-svg" id="arch-svg" data-focus="all" viewBox="0 0 1040 340" role="img" aria-label="4개 입력 계층이 제조사별 어댑터를 거쳐 제조사 중립 모델, 기준선 변화량 저장소, 선택적 맥락 해석기, 버전화된 앵커 재해석 루프를 통과해 기존 수술실 데스크톱으로 출력되는 아키텍처 다이어그램">
+              <defs>
+                <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#434b56"/>
+                </marker>
+                <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#0f4c5c"/>
+                </marker>
+                <marker id="arrow-anchor" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#9e2f24"/>
+                </marker>
+              </defs>
+
+              <text x="20" y="22" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10.5" fill="#666f7a">4개 입력 계층</text>
+              <text x="278" y="22" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10.5" fill="#666f7a">어댑터 경계</text>
+              <text x="454" y="22" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10.5" fill="#666f7a">선택적 해석</text>
+              <text x="766" y="22" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10.5" fill="#666f7a">버전화된 출력</text>
+
+              <g class="arch-node" data-layer="core">
+                <rect x="278" y="38" width="136" height="240" rx="4" fill="#faf9f6" stroke="#bdb9ac" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <text x="290" y="64" font-family="Georgia, Liberation Serif, serif" font-size="13.5" font-weight="700" fill="#151a21">제조사별</text>
+                <text x="290" y="81" font-family="Georgia, Liberation Serif, serif" font-size="13.5" font-weight="700" fill="#151a21">어댑터</text>
+                <text x="290" y="106" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">초기 설계부터</text>
+                <text x="290" y="121" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">제조사 중립적인</text>
+                <text x="290" y="136" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">내부 데이터 모델</text>
+                <line x1="290" y1="156" x2="402" y2="156" stroke="#dcd9cf" stroke-width="1"/>
+                <text x="290" y="176" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.6" fill="#0f4c5c">모든 데이터 수집</text>
+                <text x="290" y="191" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.6" fill="#666f7a">변화 시 선택 해석</text>
+                <line x1="290" y1="208" x2="402" y2="208" stroke="#dcd9cf" stroke-width="1"/>
+                <text x="290" y="226" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#666f7a">Phase 2 경로:</text>
+                <text x="290" y="241" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#151a21" font-weight="600">Philips IntelliVue</text>
+                <text x="290" y="256" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#666f7a">데이터 추출 준비 중</text>
+              </g>
+
+              <g class="arch-node" data-layer="patient">
+                <rect x="20" y="38" width="232" height="52" rx="4" fill="#faf9f6" stroke="#1e7d53" stroke-width="1.3"/>
+                <rect x="20" y="38" width="5" height="52" rx="2" fill="#1e7d53"/>
+                <text x="34" y="57" font-family="Georgia, Liberation Serif, serif" font-size="13" font-weight="700" fill="#151a21">환자 계층 (Patient)</text>
+                <text x="34" y="74" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.7" fill="#434b56">ST, 부정맥, ABP, PPV, SpO2, EtCO2</text>
+              </g>
+              <path class="arch-edge" data-layer="patient" d="M 252 64 L 276 64" stroke="#1e7d53" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+              <g class="arch-node" data-layer="machine">
+                <rect x="20" y="101" width="232" height="52" rx="4" fill="#faf9f6" stroke="#0f4c5c" stroke-width="1.3"/>
+                <rect x="20" y="101" width="5" height="52" rx="2" fill="#0f4c5c"/>
+                <text x="34" y="120" font-family="Georgia, Liberation Serif, serif" font-size="13" font-weight="700" fill="#151a21">마취기 계층 (Machine)</text>
+                <text x="34" y="137" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.7" fill="#434b56">모드, Vt, PEEP, 기도압, MAC</text>
+              </g>
+              <path class="arch-edge" data-layer="machine" d="M 252 127 L 276 127" stroke="#0f4c5c" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+              <g class="arch-node" data-layer="lab">
+                <rect x="20" y="164" width="232" height="52" rx="4" fill="#fbf0ee" stroke="#9e2f24" stroke-width="1.4"/>
+                <rect x="20" y="164" width="5" height="52" rx="2" fill="#9e2f24"/>
+                <text x="34" y="183" font-family="Georgia, Liberation Serif, serif" font-size="13" font-weight="700" fill="#9e2f24">검사 계층 (Lab, 앵커)</text>
+                <text x="34" y="200" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.7" fill="#434b56">ABGA 및 혈액검사 수치</text>
+              </g>
+              <path class="arch-edge" data-layer="lab" d="M 252 190 L 276 190" stroke="#9e2f24" stroke-width="1.5" marker-end="url(#arrow-anchor)"/>
+
+              <g class="arch-node" data-layer="depth">
+                <rect x="20" y="227" width="232" height="52" rx="4" fill="#faf9f6" stroke="#624b8f" stroke-width="1.3"/>
+                <rect x="20" y="227" width="5" height="52" rx="2" fill="#624b8f"/>
+                <text x="34" y="246" font-family="Georgia, Liberation Serif, serif" font-size="13" font-weight="700" fill="#151a21">심도 계층 (Depth)</text>
+                <text x="34" y="263" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.7" fill="#434b56">BIS/PSI, 돌발억제(BSR)</text>
+              </g>
+              <path class="arch-edge" data-layer="depth" d="M 252 253 L 276 253" stroke="#624b8f" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+              <path class="arch-edge" data-layer="core" d="M 414 148 L 451 148" stroke="#0f4c5c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+
+              <g class="arch-node" data-layer="core">
+                <rect x="454" y="38" width="272" height="240" rx="4" fill="#faf9f6" stroke="#0f4c5c" stroke-width="1.5"/>
+                <rect x="454" y="38" width="272" height="32" rx="4" fill="#e7f0f2"/>
+                <line x1="454" y1="70" x2="726" y2="70" stroke="#b8d2d9" stroke-width="1"/>
+                <text x="468" y="58" font-family="Georgia, Liberation Serif, serif" font-size="13.5" font-weight="700" fill="#0f4c5c">맥락 해석기</text>
+
+                <rect x="468" y="84" width="244" height="54" rx="3" fill="#f5f4ef" stroke="#dcd9cf" stroke-width="1"/>
+                <text x="478" y="102" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" font-weight="600" fill="#151a21">기준선 대비 변화 감지</text>
+                <text x="478" y="118" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">환자 본인의 기준선과 비교해 ECG 변화</text>
+                <text x="478" y="131" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">추출 (ST, 서맥, T파 변화 등).</text>
+
+                <rect x="468" y="148" width="244" height="56" rx="3" fill="#f5f4ef" stroke="#dcd9cf" stroke-width="1"/>
+                <text x="478" y="166" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" font-weight="600" fill="#151a21">고정된 설명 가능 형식</text>
+                <text x="478" y="182" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">파형 특징, 수치, 명시적 불확실성을</text>
+                <text x="478" y="195" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">인용한 순위형 감별진단 출력.</text>
+
+                <rect x="468" y="214" width="244" height="50" rx="3" fill="#fbf0ee" stroke="#e4bbb6" stroke-width="1"/>
+                <text x="478" y="232" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" font-weight="600" fill="#9e2f24">앵커 재해석</text>
+                <text x="478" y="248" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">ABGA, 검사값, 약물 반응 도착 시 개정.</text>
+              </g>
+
+              <path class="arch-edge" data-layer="core" d="M 726 148 L 763 148" stroke="#0f4c5c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+
+              <g class="arch-node" data-layer="core">
+                <rect x="766" y="38" width="254" height="240" rx="4" fill="#0f151d" stroke="#243140" stroke-width="1.4"/>
+                <text x="782" y="63" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10" fill="#7cc9ea">기존 수술실 데스크톱</text>
+                <text x="782" y="83" font-family="Georgia, Liberation Serif, serif" font-size="13.5" font-weight="700" fill="#e6edf4">수동적 제시 (Passive)</text>
+                <text x="782" y="100" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#a4b3c4">전용 단말기 없음, 수동 질의 불필요.</text>
+
+                <rect x="782" y="116" width="222" height="36" rx="3" fill="#17202b" stroke="#2a3a4c" stroke-width="1"/>
+                <text x="792" y="132" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" fill="#e6ab42">v1  잠정 해석</text>
+                <text x="792" y="145" font-family="-apple-system, Liberation Sans, sans-serif" font-size="9.8" fill="#899bb0">버전 이력에 원본 보존</text>
+
+                <rect x="782" y="160" width="222" height="44" rx="3" fill="#1b2633" stroke="#5b8799" stroke-width="1.2"/>
+                <text x="792" y="176" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" fill="#e6edf4">v2  앵커 기반 개정</text>
+                <text x="792" y="191" font-family="-apple-system, Liberation Sans, sans-serif" font-size="9.8" fill="#a4b3c4">변경 내용과 사유 명시 보고</text>
+
+                <line x1="782" y1="220" x2="1004" y2="220" stroke="#243140" stroke-width="1"/>
+                <text x="782" y="239" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#e6edf4" font-weight="600">판단 주체는 임상의</text>
+                <text x="782" y="256" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.4" fill="#899bb0">임상적 책임은 전적으로 임상의에게 있음.</text>
+              </g>
+
+              <path class="arch-edge" data-layer="lab" d="M 136 216 L 136 312 L 590 312 L 590 280" fill="none" stroke="#9e2f24" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arrow-anchor)"/>
+              <rect class="arch-node" data-layer="lab" x="196" y="299" width="374" height="24" rx="3" fill="#fbf0ee" stroke="#e4bbb6" stroke-width="1"/>
+              <text class="arch-node" data-layer="lab" x="208" y="314.5" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.2" fill="#9e2f24">객관적 자료 트리거 (ABGA, 검사값, 약물 반응) -&gt; v(n+1) 개정</text>
+            </svg>
+          </div>
+          <figcaption class="figure-caption" id="fig2-caption">
+            <strong>그림 2.</strong> 4개 입력 계층 아키텍처와 버전화된 앵커 재해석 루프이다. 상단 필터 버튼이나 아래 표의 각 행을 클릭하면 어댑터 경계를 통과하는 각 계층의 흐름을 강조해 확인할 수 있다.
+          </figcaption>
+        </figure>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table" aria-label="4개 입력 계층 명세">
+            <thead>
+              <tr>
+                <th scope="col">입력 계층</th>
+                <th scope="col">판독 지표</th>
+                <th scope="col">수술 중 해석에서의 역할</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-layer-row="patient" tabindex="0">
+                <td class="layer-name-cell"><span class="layer-swatch" style="background:#1e7d53;"></span>환자 계층</td>
+                <td class="param-list">유도별 ST, 부정맥 경고, 동맥혈압, PPV, SpO2, EtCO2</td>
+                <td>원시 파형이 아니라 환자 모니터가 이미 산출한 지표에서 출발한다. ECG 이상을 감지하고 환자 본인의 기준선 스냅샷 대비 변화를 산출한다.</td>
+              </tr>
+              <tr data-layer-row="machine" tabindex="0">
+                <td class="layer-name-cell"><span class="layer-swatch" style="background:#0f4c5c;"></span>마취기 계층</td>
+                <td class="param-list">인공호흡기 모드, 일회호흡량(Vt), PEEP, 기도압, 흡입마취제 농도 / MAC</td>
+                <td>혈역학 또는 리듬 변화가 기도압 변동, 환기 설정 변경, 마취제 투여와 맞물려 발생할 때 환기 및 흡입마취제 맥락을 제공한다.</td>
+              </tr>
+              <tr data-layer-row="lab" tabindex="0">
+                <td class="layer-name-cell"><span class="layer-swatch" style="background:#9e2f24;"></span>검사 계층</td>
+                <td class="param-list">ABGA 및 혈액검사 수치</td>
+                <td>진단적 앵커(anchor) 역할을 수행한다. 잠정 파형 해석을 객관적 생화학 수치와 교차 검증하며, 결과가 도착할 때마다 버전화된 재해석을 유발한다.</td>
+              </tr>
+              <tr data-layer-row="depth" tabindex="0">
+                <td class="layer-name-cell"><span class="layer-swatch" style="background:#624b8f;"></span>심도 계층</td>
+                <td class="param-list">BIS/PSI, 돌발억제(burst suppression)</td>
+                <td>수술 중 서맥과 저혈압 감별진단에 직접적으로 연관되는 마취 심도 맥락을 제공한다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="arch-notes-row">
+          <div class="arch-note">
+            <h3>모두 수집하고, 선택적으로 해석한다</h3>
+            <p>ECG 이상이 발생했을 때 기준선 맥락과 이벤트 직전 추이를 즉시 참조할 수 있도록 4개 계층 데이터를 모두 연속 기록한다. 해석은 임상의에게 끊임없는 알림을 쏟아내는 대신 임상적 트리거가 발생할 때 선택적으로 제시한다.</p>
+          </div>
+          <div class="arch-note">
+            <h3>초기부터 제조사 중립적 설계</h3>
+            <p>내부 데이터 모델은 특정 모니터 제조사의 스키마를 따르지 않는다. 각 제조사 장비는 전용 어댑터를 통해 연결되므로, 해석 로직이 특정 환자 모니터 하드웨어와 분리된 구조를 유지한다.</p>
+          </div>
+        </div>
+
+        <div class="reinterp-band">
+          <div class="reinterp-head">
+            <h3>앵커 재해석과 설명 가능한 로그</h3>
+            <p>수술 중 정보는 비동기적으로 도착한다. Aegis는 모든 해석을 근거가 되는 정확한 특징과 수치가 인용된 고정 설명 가능 로그 형식으로 기록하며, 객관적 자료가 도착할 때마다 해석을 개정하고 이전 버전을 보존한다.</p>
+          </div>
+          <div class="reinterp-steps">
+            <div class="reinterp-step">
+              <div class="reinterp-stage-tag">잠정 해석 (v1)</div>
+              <h4>기준선 대비 변화 기반 감별진단</h4>
+              <p>ST 변화, 서맥, 부정맥, T파 역전이 나타나면 Aegis는 환자 기준선 스냅샷 대비 변화량(delta)을 계산하고 명시적 불확실성과 함께 순위형 감별진단을 제시한다.</p>
+            </div>
+            <div class="reinterp-step">
+              <div class="reinterp-stage-tag">객관적 자료 도착</div>
+              <h4>앵커 수치와의 교차 검증</h4>
+              <p>새로 도착한 ABGA 수치, 혈액검사 결과, 관찰된 약물 반응이 내부 기록에 반영되어 잠정 가설을 객관적 측정치와 대조 검증한다.</p>
+            </div>
+            <div class="reinterp-step">
+              <div class="reinterp-stage-tag">감사 가능한 개정 (v2+)</div>
+              <h4>변경 내용과 사유 명시</h4>
+              <p>해석을 개정하면서 무엇이 왜 바뀌었는지 명시적으로 보고한다. 임상의가 추론의 변화 과정을 추적할 수 있도록 이전 버전은 손상 없이 그대로 보존된다.</p>
+            </div>
+          </div>
+
+          <!-- 순위형 감별진단 로그 시각화 (임상 모니터 출력 형식 예시) -->
+          <figure class="ddx-figure" aria-labelledby="fig3-caption">
+            <div class="ddx-readout">
+              <div class="ddx-bar">
+                <div class="ddx-bar-left">
+                  <span class="ddx-title">순위형 감별진단 로그 | 항목 #04 (예시)</span>
+                  <span class="mon-tag mon-tag-example">합성 예시 출력 (EXAMPLE)</span>
+                </div>
+                <div class="ddx-rev-switch" role="group" aria-label="로그 개정 버전 확인">
+                  <button type="button" class="ddx-rev-btn" data-ddx-rev="v2" aria-pressed="true">v2 현재 (ABGA 반영 후)</button>
+                  <button type="button" class="ddx-rev-btn" data-ddx-rev="v1" aria-pressed="false">v1 보존본 (ABGA 도착 전)</button>
+                </div>
+              </div>
+
+              <div class="ddx-trigger-strip">
+                <div class="ddx-trigger-line">
+                  <span class="ddx-trigger-event">트리거 변화량(DELTA): 동서맥 HR 44 bpm (BL 68 대비 Δ -24) + ST-V5 Δ -0.14 mV (BL 0.00 대비)</span>
+                  <span class="ddx-trigger-time" id="ddx-timestamp">증례 T+01:24 | 개정 v2 (v1 보존됨)</span>
+                </div>
+                <div class="ddx-context-grid">
+                  <div class="ddx-ctx-box ctx-patient">
+                    <span class="ddx-ctx-lbl">환자 계층 (PATIENT)</span>
+                    <span class="ddx-ctx-val num">ABP 76/44 (55) | PPV 15% | SpO2 99% | EtCO2 33</span>
+                  </div>
+                  <div class="ddx-ctx-box ctx-machine">
+                    <span class="ddx-ctx-lbl">마취기 계층 (MACHINE)</span>
+                    <span class="ddx-ctx-val num">VCV | Vt 450 | PEEP 5 | Paw 19 | Sevo 1.4 MAC</span>
+                  </div>
+                  <div class="ddx-ctx-box ctx-lab">
+                    <span class="ddx-ctx-lbl">검사 앵커 (ABGA)</span>
+                    <span class="ddx-ctx-val num" id="ddx-lab-val">K+ 4.3 | Hb 10.8 | pH 7.37 | Lac 1.4</span>
+                  </div>
+                  <div class="ddx-ctx-box ctx-depth">
+                    <span class="ddx-ctx-lbl">심도 계층 (DEPTH)</span>
+                    <span class="ddx-ctx-val num">BIS 29 (BL 46) | 돌발억제 12%</span>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="ddx-entries" id="ddx-entries" aria-live="polite">
+                <li class="ddx-row rank-primary">
+                  <div class="ddx-rank-num num">#1<span class="ddx-rank-sub">순위</span></div>
+                  <div>
+                    <div class="ddx-row-head">
+                      <span class="ddx-cause">과도한 마취 심도로 인한 서맥 및 저혈압</span>
+                      <span class="ddx-status-pill pill-primary">1순위 추정 원인</span>
+                    </div>
+                    <p class="ddx-rationale">활발한 돌발억제(burst suppression)가 동반된 깊은 흡입마취 상태가 동시 발생한 미주신경성 서맥과 전신 저혈압을 설명한다.</p>
+                    <div class="evidence-chips">
+                      <span class="ev-chip"><span class="ev-src ev-src-depth">심도</span>BIS 29 (BL 46 대비 Δ -17)</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-depth">심도</span>돌발억제 12%</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-machine">마취기</span>Sevo 1.4 MAC</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-patient">환자</span>HR 44 bpm, MAP 55 mmHg</span>
+                    </div>
+                  </div>
+                </li>
+                <li class="ddx-row rank-secondary">
+                  <div class="ddx-rank-num num">#2<span class="ddx-rank-sub">순위</span></div>
+                  <div>
+                    <div class="ddx-row-head">
+                      <span class="ddx-cause">저혈압에 이차적인 수급 불균형 심근허혈</span>
+                      <span class="ddx-status-pill pill-secondary">활성 2순위 위험</span>
+                    </div>
+                    <p class="ddx-rationale">새로 나타난 ST-V5 하강이 관류압 저하 및 맥압 변동성(PPV) 상승과 시점이 일치하며, 도착한 혈색소 수치는 급성 중증 빈혈이 단독 원인일 가능성을 낮춘다.</p>
+                    <div class="evidence-chips">
+                      <span class="ev-chip"><span class="ev-src ev-src-patient">환자</span>ST-V5 Δ -0.14 mV (BL 대비)</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-patient">환자</span>MAP 55 mmHg, PPV 15%</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-lab">검사</span>Hb 10.8 g/dL, Lac 1.4 mmol/L</span>
+                    </div>
+                  </div>
+                </li>
+                <li class="ddx-row rank-deprioritized">
+                  <div class="ddx-rank-num num">#3<span class="ddx-rank-sub">순위</span></div>
+                  <div>
+                    <div class="ddx-row-head">
+                      <span class="ddx-cause">전해질 또는 산염기 이상에 따른 전도 장애</span>
+                      <span class="ddx-status-pill pill-excluded">앵커에 의해 후순위화</span>
+                    </div>
+                    <p class="ddx-rationale">검사 결과 도착 전 잠정 v1에서는 2순위였으나, 정상 범위의 혈청 칼륨과 동맥혈 pH로 고칼륨혈증 및 중증 산증이 배제되었다.</p>
+                    <div class="evidence-chips">
+                      <span class="ev-chip"><span class="ev-src ev-src-lab">검사</span>ABGA K+ 4.3 mmol/L</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-lab">검사</span>pH 7.37</span>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="ddx-footer-blocks">
+                <div class="ddx-note-box is-uncertainty" id="ddx-uncertainty">
+                  <strong>명시적 불확실성:</strong> ST-V5 하강은 저혈압에 의한 단순 수요 증가 때문일 수도 있고 기저 관상동맥 허혈을 반영할 수도 있으므로, 마취 심도 조절과 혈역학 반응 이후 ST 변화량을 재평가해야 한다. 임상적 결정은 임상의의 몫이다.
+                </div>
+                <div class="ddx-note-box is-audit" id="ddx-audit">
+                  <strong>변경 내용 (v1 -&gt; v2):</strong> ABGA 앵커 도착(K+ 4.3, Hb 10.8, pH 7.37). 전해질 원인이 2순위에서 3순위로 하향되었고, 중증 빈혈이 배제되면서 수급 불균형 허혈이 3순위에서 2순위로 상향되었다. 이전 v1 항목은 원본 그대로 보존된다.
+                </div>
+              </div>
+
+              <div class="ddx-disclaimer-strip">
+                <span>예시 항목 전용 | 합성 모니터 및 검사 수치 (실제 환자 자료 아님)</span>
+                <span>고정된 설명 가능 형식 | 블랙박스 배제</span>
+              </div>
+            </div>
+            <figcaption class="figure-caption" id="fig3-caption">
+              <strong>그림 3.</strong> <strong>합성 예시 수치</strong>를 사용하여 수술실 모니터 출력 형식으로 구성한 순위형 감별진단 로그 예시이다. 환자, 마취기, 검사, 심도 계층 전반의 인용 근거, 명시적 불확실성, 버전화된 재해석을 보여준다(상단 버튼으로 v2 현재 버전과 보존된 v1 잠정 버전을 전환해 확인할 수 있다).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles" class="section">
+      <div class="container section-grid">
+        <div>
+          <h2 class="section-heading">설계 원칙</h2>
+          <p class="section-aside-note">프로젝트 전반의 데이터 처리, 해석 출력 형식, 개정 동작을 규정하는 5가지 구조적 원칙이다.</p>
+        </div>
+
+        <ol class="principles-list">
+          <li class="principle-item">
+            <h3 class="principle-title">절댓값이 아닌 기준선 대비 변화(delta)</h3>
+            <div>
+              <p class="principle-body">환자 모니터의 필터 특성이 ST 분절을 왜곡하므로, 단독 절댓값 임계치는 환자 간 그리고 필터 모드 간 신뢰도가 떨어진다. 따라서 판단의 단위는 환자 본인의 기준선 스냅샷 대비 변화량(delta)으로 삼는다.</p>
+              <svg class="delta-inline-svg" viewBox="0 0 436 54" role="img" aria-label="절댓값이 아니라 환자 기준선 스냅샷 대비 변화량(delta)으로 ST 변화를 측정하는 개념도">
+                <rect x="0.5" y="0.5" width="435" height="53" rx="3" fill="#faf9f6" stroke="#dcd9cf"/>
+                <line x1="16" y1="34" x2="176" y2="34" stroke="#bdb9ac" stroke-width="1" stroke-dasharray="3 3"/>
+                <path d="M 18 34 L 46 34 L 51 39 L 56 11 L 61 44 L 66 34 L 84 34 C 91 34 95 24 102 24 C 109 24 113 34 122 34 L 164 34" fill="none" stroke="#666f7a" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <path d="M 18 34 L 46 34 L 51 39 L 56 11 L 61 44 L 66 25 L 86 25 C 93 25 97 16 104 16 C 111 16 115 34 124 34 L 164 34" fill="none" stroke="#0f4c5c" stroke-width="1.8"/>
+                <line x1="76" y1="25" x2="76" y2="34" stroke="#9e2f24" stroke-width="1.5"/>
+                <text x="184" y="23" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.6" font-weight="600" fill="#151a21">판단 단위: 기준선 대비 변화량(Delta)</text>
+                <text x="184" y="38" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.5" fill="#666f7a">모니터 ST 필터 왜곡을 보정한다</text>
+              </svg>
+            </div>
+          </li>
+
+          <li class="principle-item">
+            <h3 class="principle-title">앵커(anchor)로서의 ABGA</h3>
+            <div>
+              <p class="principle-body">혈액가스검사 및 혈액검사 수치로 파형 해석을 교차 검증한다. 동일한 ECG 형태라도 객관적 생화학 결과에 따라 서로 다른 결론에 도달해야 한다.</p>
+              <div class="principle-micro">
+                <div class="anchor-pair" aria-label="ABGA 앵커 대조 예시">
+                  <div class="anchor-branch branch-act">뾰족한 T파 + <strong>K+ 6.2</strong> -&gt; <strong>조치 필요 (Act)</strong></div>
+                  <div class="anchor-branch branch-exclude">뾰족한 T파 + <strong>K+ 4.0</strong> -&gt; <strong>고칼륨혈증 아님</strong></div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="principle-item">
+            <h3 class="principle-title">블랙박스 배제</h3>
+            <div>
+              <p class="principle-body">모든 해석은 판단의 근거가 된 구체적인 파형 특징과 원시 수치를 명시적으로 인용하며, 임상의가 전제를 즉시 검증할 수 있도록 고정된 설명 가능 형식으로 출력한다.</p>
+            </div>
+          </li>
+
+          <li class="principle-item">
+            <h3 class="principle-title">명시적 불확실성과 임상의의 판단 권한</h3>
+            <div>
+              <p class="principle-body">자료가 불완전하거나 감별진단이 열려 있을 때마다 불확실성을 명시적으로 밝힌다. 최종 임상적 결정은 임상의에게 남긴다.</p>
+            </div>
+          </li>
+
+          <li class="principle-item">
+            <h3 class="principle-title">이전 이력을 보존하는 앵커 재해석</h3>
+            <div>
+              <p class="principle-body">객관적 자료(ABGA, 혈액검사 수치, 약물 반응)가 도착할 때마다 잠정 해석을 개정한다. 모든 개정은 무엇이 왜 변경되었는지 반드시 보고하며, 이전 버전은 삭제하지 않고 보존한다.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="validation" class="section section-band">
+      <div class="container">
+        <div class="validation-intro">
+          <div>
+            <h2 class="section-heading">검증</h2>
+            <p class="section-aside-note">실패 사례를 누락하지 않고 3단계에 걸쳐 검증을 보고한다. 선행 단계에서 해석 정확도가 입증되기 전에는 환자를 대상으로 한 임상 적용을 진행하지 않는다.</p>
+          </div>
+          <div class="prose">
+            <p>평가 기준은 시작 단계부터 엄격하게 설정했다. Phase 0은 평가를 완료했으며 현재 <strong>전체 미통과(not passing overall)</strong>로 보고된다. Phase 1은 실제 VitalDB 수술 중 기록 데이터를 대상으로 설계 중이며, Phase 2는 수술실 1곳에서의 섀도우 파일럿(shadow pilot)으로 예정되어 있다.</p>
+          </div>
+        </div>
+
+        <div class="phase-progress-bar" aria-label="검증 단계별 현황 요약">
+          <div class="progress-cell" id="status-validation-overview-phase-0">
+            <span class="phase-chip chip-fail">Phase 0 미통과: COMPLETE, NOT PASSING OVERALL</span>
+            <div class="progress-phase-name">합성 반사실적 평가</div>
+            <div class="progress-phase-sub">엄격한 기준 아래 <span class="num">28</span>개 시나리오 평가 완료, 칼슘 기준 1건 미통과.</div>
+          </div>
+          <div class="progress-cell" id="status-validation-overview-phase-1">
+            <span class="phase-chip chip-design">Phase 1 설계 중: IN DESIGN</span>
+            <div class="progress-phase-name">후향적 VitalDB 평가</div>
+            <div class="progress-phase-sub"><span class="num">3,227</span>건 증례, 혈액가스검사 <span class="num">8,675</span>회, ST 에피소드 <span class="num">215</span>건 준비 완료.</div>
+          </div>
+          <div class="progress-cell" id="status-validation-overview-phase-2">
+            <span class="phase-chip chip-planned">Phase 2 예정: PLANNED</span>
+            <div class="progress-phase-name">실시간 섀도우 파일럿</div>
+            <div class="progress-phase-sub">수술실 1곳 대상, Philips IntelliVue 모니터 데이터 추출 경로 준비 중.</div>
+          </div>
+        </div>
+
+        <div class="phase-ledger">
+          <article class="phase-entry" id="validation-phase-0">
+            <div class="phase-meta">
+              <h3>Phase 0: 합성 시나리오 평가</h3>
+              <div class="phase-badges">
+                <span class="phase-chip chip-fail" id="status-phase-0-chip">Phase 0 미통과: COMPLETE, NOT PASSING OVERALL</span>
+              </div>
+              <p class="phase-scope-note"><span class="num">28</span>개 시나리오<br>반사실적(counterfactual) 시나리오 쌍</p>
+            </div>
+
+            <div class="phase-content">
+              <p><strong>반사실적 시나리오 쌍(counterfactual scenario pairs)</strong>을 이용해 LLM 임상 해석을 합성 평가한다. 이는 단 하나의 변수(예: ABGA 칼륨 수치)만 다르고 나머지 모든 입력이 동일한 증례 쌍으로 구성된다. 이를 통해 모델이 일반적인 교과서 문구를 반복하는 것이 아니라 실제 임상 앵커에 반응해 해석을 바꾸는지 검증한다.</p>
+
+              <div class="honest-finding" id="status-phase-0-finding" role="note" aria-label="Phase 0 평가 미통과 결과 공개">
+                <p class="honest-finding-title">보고 결과: 전체 미통과 (NOT PASSING OVERALL)</p>
+                <p>평가 기준은 의도적으로 엄격하게 설정했으며, 현재 Phase 0 결과는 전체 미통과로 보고한다. <strong>칼슘 증례에서 모델이 단일 원인 설명을 단정하여 평가 기준 하나를 통과하지 못했다.</strong> 평가 방법론과 실패 결과는 모두 숨기지 않고 연구 산출물의 일부로 기록한다.</p>
+              </div>
+
+              <figure class="phase-diagram">
+                <svg viewBox="0 0 680 128" role="img" aria-label="동일한 기준선과 모니터 맥락을 공유하고 ABGA 칼륨 등 단일 변수만 다른 두 시나리오를 비교 채점하는 Phase 0 반사실적 쌍 평가 도식">
+                  <rect x="0" y="0" width="680" height="128" fill="#faf9f6"/>
+                  <rect x="16" y="24" width="176" height="80" rx="3" fill="#f3f1eb" stroke="#bdb9ac"/>
+                  <text x="28" y="45" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#151a21">동일한 맥락 입력</text>
+                  <text x="28" y="63" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">동일한 기준선 스냅샷,</text>
+                  <text x="28" y="78" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">모니터 지표,</text>
+                  <text x="28" y="93" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">마취기 및 마취 심도.</text>
+
+                  <path d="M 192 50 L 234 38" stroke="#434b56" stroke-width="1.3"/>
+                  <path d="M 192 78 L 234 90" stroke="#434b56" stroke-width="1.3"/>
+
+                  <rect x="234" y="16" width="184" height="40" rx="3" fill="#fbf0ee" stroke="#e4bbb6"/>
+                  <text x="245" y="33" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#9e2f24">쌍 A: 단일 변수 X1</text>
+                  <text x="245" y="48" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.5" fill="#434b56">예: ABGA K+ 6.2</text>
+
+                  <rect x="234" y="72" width="184" height="40" rx="3" fill="#e7f0f2" stroke="#b8d2d9"/>
+                  <text x="245" y="89" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#0f4c5c">쌍 B: 단일 변수 X2</text>
+                  <text x="245" y="104" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.5" fill="#434b56">예: ABGA K+ 4.0</text>
+
+                  <path d="M 418 36 L 440 54" stroke="#434b56" stroke-width="1.3"/>
+                  <path d="M 418 92 L 440 74" stroke="#434b56" stroke-width="1.3"/>
+
+                  <rect x="440" y="20" width="226" height="88" rx="3" fill="#faf9f6" stroke="#9e2f24" stroke-width="1.2"/>
+                  <text x="451" y="41" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.8" font-weight="600" fill="#9e2f24">엄격한 쌍 채점 (28개 시나리오)</text>
+                  <text x="451" y="59" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#151a21">앵커 민감도와 감별진단의</text>
+                  <text x="451" y="74" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#151a21">포괄성을 함께 검증.</text>
+                  <text x="451" y="94" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.8" fill="#9e2f24">미통과: 칼슘 증례 단일 원인 단정</text>
+                </svg>
+              </figure>
+            </div>
+          </article>
+
+          <article class="phase-entry" id="validation-phase-1">
+            <div class="phase-meta">
+              <h3>Phase 1: 후향적 VitalDB 평가</h3>
+              <div class="phase-badges">
+                <span class="phase-chip chip-design" id="status-phase-1-chip">Phase 1 설계 중: IN DESIGN</span>
+              </div>
+              <p class="phase-scope-note">실제 수술실 기록 데이터<br>객관적 검사 수치 채점</p>
+            </div>
+
+            <div class="phase-content">
+              <p>실제 수술 중 기록이 담긴 <strong>VitalDB</strong> 데이터를 활용한 후향적 검증이다. 각 증례 스냅샷은 혈액가스검사 채혈 직전 <strong>30분</strong>간의 모니터 수치로 구성한다. 사람이 작성한 정답지 대신 실제 후속 검사 결과에 대조하여 채점함으로써 주관적 채점 편향을 배제한다.</p>
+
+              <div class="phase-metrics-strip" id="status-phase-1-metrics" aria-label="준비된 VitalDB 평가 자료">
+                <div class="metric-cell">
+                  <div class="metric-val num">3,227</div>
+                  <div class="metric-lbl">준비된 증례</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-val num">8,675</div>
+                  <div class="metric-lbl">혈액가스검사 횟수</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-val num">215</div>
+                  <div class="metric-lbl">ST 에피소드</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-val num">30분</div>
+                  <div class="metric-lbl">채혈 직전 구간</div>
+                </div>
+              </div>
+
+              <figure class="phase-diagram">
+                <svg viewBox="0 0 680 102" role="img" aria-label="혈액가스검사 채혈 직전 30분간의 VitalDB 모니터 수치로 증례 스냅샷을 구성하고 실제 검사 결과와 대조 채점하는 타임라인 도식">
+                  <rect x="0" y="0" width="680" height="102" fill="#faf9f6"/>
+                  <line x1="16" y1="54" x2="664" y2="54" stroke="#bdb9ac" stroke-width="1.5"/>
+                  <rect x="18" y="34" width="318" height="40" rx="3" fill="#e7f0f2" stroke="#0f4c5c" stroke-width="1.3"/>
+                  <text x="30" y="51" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#0f4c5c">채혈 직전 30분간 모니터 수치</text>
+                  <text x="30" y="65" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#434b56">기록된 VitalDB 스트림에서 증례 스냅샷 구성</text>
+
+                  <circle cx="366" cy="54" r="6" fill="#9e2f24"/>
+                  <line x1="366" y1="16" x2="366" y2="48" stroke="#9e2f24" stroke-width="1.2"/>
+                  <text x="376" y="26" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.2" font-weight="600" fill="#9e2f24">ABGA 채혈 (t = 0)</text>
+
+                  <rect x="402" y="34" width="262" height="40" rx="3" fill="#faf4e8" stroke="#e3cea9" stroke-width="1.3"/>
+                  <text x="414" y="51" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#855714">객관적 검사 수치 채점</text>
+                  <text x="414" y="65" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#434b56">인간 정답지 대신 실제 검사 결과로 평가</text>
+                </svg>
+              </figure>
+            </div>
+          </article>
+
+          <article class="phase-entry" id="validation-phase-2">
+            <div class="phase-meta">
+              <h3>Phase 2: 실시간 섀도우 파일럿</h3>
+              <div class="phase-badges">
+                <span class="phase-chip chip-planned" id="status-phase-2-chip">Phase 2 예정: PLANNED</span>
+              </div>
+              <p class="phase-scope-note">수술실 1곳 대상<br>Philips IntelliVue 추출</p>
+            </div>
+
+            <div class="phase-content">
+              <p>실제 수술 워크플로 환경에서 실시간 데이터 스트림 처리, 지연 시간(latency), 데스크톱 사용성을 관찰하기 위해 <strong>수술실 1곳</strong>에서 진행하는 실시간 섀도우 파일럿(live shadow pilot)이다. 현재 <strong>Philips IntelliVue</strong> 모니터 데이터 추출 경로를 준비 중이다.</p>
+              <div class="safety-gate-note">
+                <strong>임상 전 관문(Pre-clinical gate):</strong> Phase 0과 Phase 1에서 해석 정확도가 입증되기 전에는 환자를 대상으로 한 임상 사용을 일절 진행하지 않는다.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="outputs" class="section">
+      <div class="container section-grid">
+        <div>
+          <h2 class="section-heading">연구 산출물</h2>
+          <p class="section-aside-note">실증 예측, 데이터 품질, 평가 방법론을 다루는 3편의 원고 및 기술 노트가 현재 진행 중이다.</p>
+        </div>
+
+        <table class="outputs-table" aria-label="진행 중인 연구 산출물">
+          <tbody>
+            <tr id="output-anchor-validation">
+              <td class="output-title">앵커 검증 연구</td>
+              <td class="output-status"><span class="phase-chip chip-design" id="status-output-anchor-validation">진행 중: IN PROGRESS</span></td>
+              <td class="output-desc">이전 혈액가스검사 결과가 다음 이상 소견의 가장 강력한 단일 예측 인자인지 검증하고, 주변 모니터 맥락이 추가로 기여하는 바를 분석한다.</td>
+            </tr>
+            <tr id="output-vitaldb-preprocessing">
+              <td class="output-title">VitalDB 전처리 방법론 노트</td>
+              <td class="output-status"><span class="phase-chip chip-design" id="status-output-vitaldb-preprocessing">진행 중: IN PROGRESS</span></td>
+              <td class="output-desc">VitalDB 기록 데이터에서 확인된 데이터 함정과 오류 유형을 체계적으로 정리한 카탈로그와 재현 스크립트이다.</td>
+            </tr>
+            <tr id="output-phase0-methodology">
+              <td class="output-title">Phase 0 평가 방법론 논문</td>
+              <td class="output-status"><span class="phase-chip chip-design" id="status-output-phase0-methodology">진행 중: IN PROGRESS</span></td>
+              <td class="output-desc">엄격한 평가 기준과 전체 미통과 결과에 대한 완전한 보고를 포함하여, LLM 임상 해석의 반사실적 쌍(counterfactual-pair) 채점 방법론을 기술한다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-notice" role="note" aria-label="임상 미사용 및 의료기기 아님 고지">
+        <p class="footer-notice-head">
+          <svg class="footer-notice-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5L14.8 13.5H1.2L8 1.5Z" stroke="#9e2f24" stroke-width="1.4" stroke-linejoin="round"/>
+            <line x1="8" y1="6" x2="8" y2="9.6" stroke="#9e2f24" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="8" cy="11.6" r="0.8" fill="#9e2f24"/>
+          </svg>
+          <span>의료기기 아님 | 임상 진료용 아님 (NOT A MEDICAL DEVICE / NOT FOR CLINICAL USE)</span>
+        </p>
+        <p>Aegis는 단계적 오프라인 평가가 진행 중인 실험적 개인 연구 프로젝트이다. 본 소프트웨어는 <strong>의료기기가 아니며</strong> <strong>임상 진료 목적으로 사용할 수 없다</strong>. 임상 진단, 환자 모니터링, 환자 대면 진료를 위해 인허가를 받았거나 이를 의도한 제품이 아니다. 임상적 판단과 책임은 전적으로 임상의에게 있다.</p>
+      </div>
+
+      <div class="footer-colophon">
+        <div>
+          <p class="footer-brand">Aegis</p>
+          <p class="footer-origin">기존 수술실 데스크톱 환경에서 맥락 인식 기반 수술 중 ECG 해석을 탐구하는 마취통증의학과 전공의의 개인 연구 프로젝트이다.</p>
+        </div>
+        <div class="footer-links" aria-label="푸터 탐색">
+          <a href="#top">맨 위로</a>
+          <a href="#architecture">4개 입력 계층</a>
+          <a href="#validation">검증 현황</a>
+          <a href="#outputs">연구 산출물</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* 히어로 반사실적 앵커 전환기 (그림 1) */
+      var heroStates = {
+        v1: {
+          anchorHtml: 'ABGA 대기 중<span class="layer-cell-sub">이전 K+ 4.2 (T-55m)</span>',
+          anchorClass: 'layer-cell-val val-amber',
+          badgeText: 'v1 잠정 해석 / ABGA 도착 전',
+          badgeClass: 'rev-badge rev-provisional',
+          historyText: '저장된 버전: v1',
+          diffs: [
+            {
+              rank: '#1',
+              heading: '고칼륨혈증 (Hyperkalemia)',
+              tag: '잠정 후보',
+              detail: '인용 근거: 환자 기준선 스냅샷 대비 Lead II 뾰족한 T파 관찰, 혈역학 안정(ABP 114/68, HR 66). 확진 또는 배제를 위해 ABGA 칼륨 수치 확인이 필요하다.'
+            },
+            {
+              rank: '#2',
+              heading: '비고칼륨혈증성 재분극 변화',
+              tag: '대체 감별진단',
+              detail: '인용 맥락: 기준선 대비 ST-II +0.05 mV, 안정적 VCV 환기(EtCO2 36, Sevo 1.0 MAC) 및 적절한 마취 심도(BIS 45) 유지 상태에서 검사 앵커 대기 중.'
+            }
+          ],
+          uncertainty: '<strong>명시적 불확실성:</strong> ABGA 결과 도착 전 불확실성이 높다. 파형 소견만으로는 혈청 칼륨 수치를 확진할 수 없다. 임상적 결정은 임상의의 몫이다.',
+          revlog: '<strong>개정 로그 (v1):</strong> 기준선 대비 변화(delta) 감지로 초기 잠정 해석을 기록했다. 객관적 자료(hard data)가 도착해도 이전 버전은 보존된다.'
+        },
+        v2a: {
+          anchorHtml: 'ABGA K+ 6.2<span class="layer-cell-sub" style="color:#ef6461;">pH 7.32 | 조치 필요</span>',
+          anchorClass: 'layer-cell-val val-red',
+          badgeText: 'v2a 개정 / ABGA K+ 6.2: 조치 필요 (ACT)',
+          badgeClass: 'rev-badge rev-act',
+          historyText: '저장된 버전: v1 (보존됨), v2a',
+          diffs: [
+            {
+              rank: '#1',
+              heading: '고칼륨혈증 (Hyperkalemia)',
+              tag: '조치 필요 (앵커 확인)',
+              detail: '인용 근거: 환자 기준선 대비 Lead II 뾰족한 T파가 ABGA K+ 6.2 mmol/L (pH 7.32)와 교차 확인되었다. 일치하는 ECG 변화와 칼륨 앵커 수치로 즉각적인 임상적 조치가 시사된다.'
+            },
+            {
+              rank: '#2',
+              heading: '동반 생리적 맥락',
+              tag: '지속 관찰',
+              detail: '인용 맥락: 약물 반응 및 추적 ABGA와 함께 유도별 ST 변화, ABP 114/68 (PPV 7%), 환기 설정(VCV, EtCO2 36), BIS 45를 지속 추적한다.'
+            }
+          ],
+          uncertainty: '<strong>명시적 불확실성:</strong> 일치하는 ABGA K+ 6.2 앵커로 불확실성이 감소했으나, 추적 검사 및 약물 반응에 따라 추가 개정이 이루어진다. 임상적 결정은 임상의의 몫이다.',
+          revlog: '<strong>v1 대비 변경 내용 및 사유:</strong> 뾰족한 T파 변화를 뒷받침하는 객관적 자료(ABGA K+ 6.2)가 도착하여 고칼륨혈증이 잠정 후보에서 조치 대상 1순위 소견으로 전환되었다. v1 버전은 그대로 보존된다.'
+        },
+        v2b: {
+          anchorHtml: 'ABGA K+ 4.0<span class="layer-cell-sub" style="color:#57b6df;">pH 7.38 | 배제됨</span>',
+          anchorClass: 'layer-cell-val val-cyan',
+          badgeText: 'v2b 개정 / ABGA K+ 4.0: 고칼륨혈증 아님',
+          badgeClass: 'rev-badge rev-ruled-out',
+          historyText: '저장된 버전: v1 (보존됨), v2b',
+          diffs: [
+            {
+              rank: '#1',
+              heading: '비고칼륨혈증성 T파 변화 원인',
+              tag: '1순위 미확정 감별',
+              detail: '인용 근거: 기준선 대비 뾰족한 T파는 지속되나 ABGA K+ 4.0 mmol/L (pH 7.38)로 고칼륨혈증이 배제되었다. 유도별 ST 추이, ABP 114/68, 환기 상태, BIS 45를 재평가한다.'
+            },
+            {
+              rank: '#2',
+              heading: '고칼륨혈증 (Hyperkalemia)',
+              tag: 'ABGA 앵커로 배제',
+              detail: '인용 근거: K+ 6.2 시나리오와 ECG 형태 및 모니터 수치가 완전히 동일함에도 ABGA K+ 4.0 수치로 고칼륨혈증이 배제되었다.'
+            }
+          ],
+          uncertainty: '<strong>명시적 불확실성:</strong> 고칼륨혈증은 배제되었으나 뾰족한 T파의 기저 원인은 미확정 상태이며 임상적 상관관계 확인이 필요하다. 임상적 결정은 임상의의 몫이다.',
+          revlog: '<strong>v1 대비 변경 내용 및 사유:</strong> 동일한 모니터 입력 조건에서 잠정 가설과 상반되는 객관적 자료(ABGA K+ 4.0)가 도착하여 고칼륨혈증을 활성 원인에서 제외했다. v1 버전은 그대로 보존된다.'
+        }
+      };
+
+      var tabs = document.querySelectorAll('.scenario-btn');
+      var anchorVal = document.getElementById('anchor-cell-val');
+      var badge = document.getElementById('interp-badge');
+      var historyEl = document.getElementById('interp-history');
+      var diffList = document.getElementById('interp-diff-list');
+      var uncertaintyEl = document.getElementById('interp-uncertainty');
+      var revlogEl = document.getElementById('interp-revlog');
+
+      function renderHeroState(key) {
+        var s = heroStates[key];
+        if (!s) return;
+        tabs.forEach(function (btn) {
+          btn.setAttribute('aria-selected', btn.getAttribute('data-state') === key ? 'true' : 'false');
+        });
+        anchorVal.className = s.anchorClass;
+        anchorVal.innerHTML = s.anchorHtml;
+        badge.className = s.badgeClass;
+        badge.textContent = s.badgeText;
+        historyEl.textContent = s.historyText;
+
+        diffList.innerHTML = s.diffs.map(function (d) {
+          return '<li class="diff-item">' +
+            '<span class="diff-rank">' + d.rank + '</span>' +
+            '<div>' +
+              '<div class="diff-heading">' + d.heading + ' <span class="diff-tag">' + d.tag + '</span></div>' +
+              '<div class="diff-detail">' + d.detail + '</div>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+
+        uncertaintyEl.innerHTML = s.uncertainty;
+        revlogEl.innerHTML = s.revlog;
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderHeroState(btn.getAttribute('data-state'));
+        });
+      });
+
+      /* 히어로 ECG 기준선 표시 토글 */
+      var baselineBtn = document.getElementById('baseline-toggle');
+      var ecgStage = document.getElementById('ecg-stage');
+      if (baselineBtn && ecgStage) {
+        baselineBtn.addEventListener('click', function () {
+          var isOn = baselineBtn.getAttribute('aria-pressed') === 'true';
+          baselineBtn.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+          baselineBtn.textContent = isOn ? '기준선: 꺼짐' : '기준선: 켜짐';
+          ecgStage.classList.toggle('baseline-hidden', isOn);
+        });
+      }
+
+      /* 인터랙티브 4계층 아키텍처 다이어그램 및 표 연동 (그림 2) */
+      var archSvg = document.getElementById('arch-svg');
+      var filterBtns = document.querySelectorAll('.layer-filter-btn');
+      var layerRows = document.querySelectorAll('[data-layer-row]');
+
+      function setLayerFocus(layer) {
+        if (!archSvg) return;
+        archSvg.setAttribute('data-focus', layer);
+        filterBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-layer-filter') === layer ? 'true' : 'false');
+        });
+        layerRows.forEach(function (row) {
+          row.classList.toggle('is-highlighted', layer !== 'all' && row.getAttribute('data-layer-row') === layer);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLayerFocus(btn.getAttribute('data-layer-filter'));
+        });
+      });
+
+      layerRows.forEach(function (row) {
+        function toggleRowLayer() {
+          var target = row.getAttribute('data-layer-row');
+          var current = archSvg.getAttribute('data-focus');
+          setLayerFocus(current === target ? 'all' : target);
+        }
+        row.addEventListener('click', toggleRowLayer);
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleRowLayer();
+          }
+        });
+      });
+
+      /* 순위형 감별진단 로그 개정 버전 전환기 (그림 3) */
+      var ddxRevisions = {
+        v2: {
+          timestamp: '증례 T+01:24 | 개정 v2 (v1 보존됨)',
+          labVal: 'K+ 4.3 | Hb 10.8 | pH 7.37 | Lac 1.4',
+          uncertainty: '<strong>명시적 불확실성:</strong> ST-V5 하강은 저혈압에 의한 단순 수요 증가 때문일 수도 있고 기저 관상동맥 허혈을 반영할 수도 있으므로, 마취 심도 조절과 혈역학 반응 이후 ST 변화량을 재평가해야 한다. 임상적 결정은 임상의의 몫이다.',
+          audit: '<strong>변경 내용 (v1 -&gt; v2):</strong> ABGA 앵커 도착(K+ 4.3, Hb 10.8, pH 7.37). 전해질 원인이 2순위에서 3순위로 하향되었고, 중증 빈혈이 배제되면서 수급 불균형 허혈이 3순위에서 2순위로 상향되었다. 이전 v1 항목은 원본 그대로 보존된다.',
+          entries: [
+            {
+              rank: '#1',
+              rowClass: 'ddx-row rank-primary',
+              cause: '과도한 마취 심도로 인한 서맥 및 저혈압',
+              pillClass: 'ddx-status-pill pill-primary',
+              pillText: '1순위 추정 원인',
+              rationale: '활발한 돌발억제(burst suppression)가 동반된 깊은 흡입마취 상태가 동시 발생한 미주신경성 서맥과 전신 저혈압을 설명한다.',
+              evidence: [
+                { src: '심도', cls: 'ev-src-depth', text: 'BIS 29 (BL 46 대비 Δ -17)' },
+                { src: '심도', cls: 'ev-src-depth', text: '돌발억제 12%' },
+                { src: '마취기', cls: 'ev-src-machine', text: 'Sevo 1.4 MAC' },
+                { src: '환자', cls: 'ev-src-patient', text: 'HR 44 bpm, MAP 55 mmHg' }
+              ]
+            },
+            {
+              rank: '#2',
+              rowClass: 'ddx-row rank-secondary',
+              cause: '저혈압에 이차적인 수급 불균형 심근허혈',
+              pillClass: 'ddx-status-pill pill-secondary',
+              pillText: '활성 2순위 위험',
+              rationale: '새로 나타난 ST-V5 하강이 관류압 저하 및 맥압 변동성(PPV) 상승과 시점이 일치하며, 도착한 혈색소 수치는 급성 중증 빈혈이 단독 원인일 가능성을 낮춘다.',
+              evidence: [
+                { src: '환자', cls: 'ev-src-patient', text: 'ST-V5 Δ -0.14 mV (BL 대비)' },
+                { src: '환자', cls: 'ev-src-patient', text: 'MAP 55 mmHg, PPV 15%' },
+                { src: '검사', cls: 'ev-src-lab', text: 'Hb 10.8 g/dL, Lac 1.4 mmol/L' }
+              ]
+            },
+            {
+              rank: '#3',
+              rowClass: 'ddx-row rank-deprioritized',
+              cause: '전해질 또는 산염기 이상에 따른 전도 장애',
+              pillClass: 'ddx-status-pill pill-excluded',
+              pillText: '앵커에 의해 후순위화',
+              rationale: '검사 결과 도착 전 잠정 v1에서는 2순위였으나, 정상 범위의 혈청 칼륨과 동맥혈 pH로 고칼륨혈증 및 중증 산증이 배제되었다.',
+              evidence: [
+                { src: '검사', cls: 'ev-src-lab', text: 'ABGA K+ 4.3 mmol/L' },
+                { src: '검사', cls: 'ev-src-lab', text: 'pH 7.37' }
+              ]
+            }
+          ]
+        },
+        v1: {
+          timestamp: '증례 T+01:18 | 개정 v1 (읽기 전용 보존본)',
+          labVal: 'ABGA 채혈 완료 | 결과 대기 중',
+          uncertainty: '<strong>명시적 불확실성:</strong> ABGA 도착 전 불확실성이 높다. 전해질 상태와 혈색소가 아직 확인되지 않았으며, ST-V5 하강을 마취 심도 유발 저혈압만으로 단정할 수 없다. 임상적 결정은 임상의의 몫이다.',
+          audit: '<strong>보존된 항목 (v1):</strong> 혈액가스검사 결과가 도착하기 전 기준선 대비 변화 트리거 시점에 기록된 초기 잠정 순위이다. T+01:24에 v2로 대체되었으며 감사 추적을 위해 원본 그대로 보존된다.',
+          entries: [
+            {
+              rank: '#1',
+              rowClass: 'ddx-row rank-primary',
+              cause: '과도한 마취 심도로 인한 서맥 및 저혈압',
+              pillClass: 'ddx-status-pill pill-primary',
+              pillText: '잠정 1순위',
+              rationale: '돌발억제를 동반한 낮은 BIS와 높은 MAC 수치가 동시 발생한 서맥 및 저혈압과 밀접하게 부합한다.',
+              evidence: [
+                { src: '심도', cls: 'ev-src-depth', text: 'BIS 29 (BL 46 대비 Δ -17)' },
+                { src: '심도', cls: 'ev-src-depth', text: '돌발억제 12%' },
+                { src: '마취기', cls: 'ev-src-machine', text: 'Sevo 1.4 MAC' },
+                { src: '환자', cls: 'ev-src-patient', text: 'HR 44 bpm, MAP 55 mmHg' }
+              ]
+            },
+            {
+              rank: '#2',
+              rowClass: 'ddx-row rank-secondary',
+              cause: '미확인 전해질 또는 산염기 장애',
+              pillClass: 'ddx-status-pill pill-secondary',
+              pillText: 'ABGA 앵커 대기',
+              rationale: '고칼륨혈증이나 대사성 산증을 배제하기 전에 전도 지연 및 ST 변화에 대한 생화학적 확인이 필요하다.',
+              evidence: [
+                { src: '환자', cls: 'ev-src-patient', text: 'HR Δ -24 bpm, ST-V5 Δ -0.14 mV' },
+                { src: '검사', cls: 'ev-src-lab', text: 'ABGA 결과 대기 중' }
+              ]
+            },
+            {
+              rank: '#3',
+              rowClass: 'ddx-row rank-secondary',
+              cause: '저혈압에 이차적인 수급 불균형 심근허혈',
+              pillClass: 'ddx-status-pill pill-secondary',
+              pillText: '동시 고려 감별',
+              rationale: 'MAP 55 mmHg 및 PPV 15% 상태에서 새로 발생한 ST-V5 하강은 ABGA 도착 후 혈색소 수치와 함께 면밀히 추적해야 한다.',
+              evidence: [
+                { src: '환자', cls: 'ev-src-patient', text: 'ST-V5 Δ -0.14 mV (BL 대비)' },
+                { src: '환자', cls: 'ev-src-patient', text: 'MAP 55 mmHg, PPV 15%' }
+              ]
+            }
+          ]
+        }
+      };
+
+      var ddxBtns = document.querySelectorAll('.ddx-rev-btn');
+      var ddxTimestamp = document.getElementById('ddx-timestamp');
+      var ddxLabVal = document.getElementById('ddx-lab-val');
+      var ddxEntries = document.getElementById('ddx-entries');
+      var ddxUncertainty = document.getElementById('ddx-uncertainty');
+      var ddxAudit = document.getElementById('ddx-audit');
+
+      function renderDdxRev(revKey) {
+        var r = ddxRevisions[revKey];
+        if (!r) return;
+        ddxBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-ddx-rev') === revKey ? 'true' : 'false');
+        });
+        ddxTimestamp.textContent = r.timestamp;
+        ddxLabVal.textContent = r.labVal;
+        ddxUncertainty.innerHTML = r.uncertainty;
+        ddxAudit.innerHTML = r.audit;
+
+        ddxEntries.innerHTML = r.entries.map(function (entry) {
+          var chips = entry.evidence.map(function (ev) {
+            return '<span class="ev-chip"><span class="ev-src ' + ev.cls + '">' + ev.src + '</span>' + ev.text + '</span>';
+          }).join('');
+          return '<li class="' + entry.rowClass + '">' +
+            '<div class="ddx-rank-num num">' + entry.rank + '<span class="ddx-rank-sub">순위</span></div>' +
+            '<div>' +
+              '<div class="ddx-row-head">' +
+                '<span class="ddx-cause">' + entry.cause + '</span>' +
+                '<span class="' + entry.pillClass + '">' + entry.pillText + '</span>' +
+              '</div>' +
+              '<p class="ddx-rationale">' + entry.rationale + '</p>' +
+              '<div class="evidence-chips">' + chips + '</div>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+      }
+
+      ddxBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderDdxRev(btn.getAttribute('data-ddx-rev'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

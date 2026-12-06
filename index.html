@@ -1,0 +1,3374 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  AEGIS PROJECT INTRODUCTION PAGE — LIVING STATUS MAINTENANCE GUIDE
+  =============================================================================
+  Updatable status blocks and their element IDs:
+
+  1. HERO STATUS SUMMARY
+     - #status-project-overview         : Top-level research prototype notice
+     - #status-hero-phase-0             : Hero Phase 0 status chip + summary
+     - #status-hero-phase-1             : Hero Phase 1 status chip + summary
+     - #status-hero-phase-2             : Hero Phase 2 status chip + summary
+
+  2. VALIDATION PHASE OVERVIEW STRIP (#validation)
+     - #status-validation-overview-phase-0 : Overview chip + Phase 0 summary
+     - #status-validation-overview-phase-1 : Overview chip + Phase 1 summary
+     - #status-validation-overview-phase-2 : Overview chip + Phase 2 summary
+
+  3. VALIDATION DETAILED PHASE BLOCKS (#validation)
+     - #validation-phase-0              : Full Phase 0 entry container
+         - #status-phase-0-chip         : Phase 0 crisp status chip
+         - #status-phase-0-finding      : Phase 0 result / failure disclosure
+     - #validation-phase-1              : Full Phase 1 entry container
+         - #status-phase-1-chip         : Phase 1 crisp status chip
+         - #status-phase-1-metrics      : Prepared VitalDB dataset counts
+     - #validation-phase-2              : Full Phase 2 entry container
+         - #status-phase-2-chip         : Phase 2 crisp status chip
+
+  4. RESEARCH OUTPUTS (#outputs)
+     - #output-anchor-validation        : Row for Anchor validation study
+         - #status-output-anchor-validation      : Status chip
+     - #output-vitaldb-preprocessing    : Row for VitalDB preprocessing note
+         - #status-output-vitaldb-preprocessing  : Status chip
+     - #output-phase0-methodology       : Row for Phase 0 methodology paper
+         - #status-output-phase0-methodology     : Status chip
+
+  Chip CSS modifier classes available for status transitions:
+     .chip-fail     (crimson — not passing / failed criterion)
+     .chip-design   (amber   — in design / in progress)
+     .chip-planned  (slate   — planned / pending)
+     .chip-pass     (green   — passing / complete / published)
+     .chip-info     (teal    — neutral research prototype label)
+  =============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aegis: Intraoperative ECG Context Interpretation Research</title>
+  <style>
+    :root {
+      --paper: #faf9f6;
+      --paper-alt: #f3f1eb;
+      --paper-rule: #dcd9cf;
+      --paper-rule-strong: #bdb9ac;
+
+      --ink: #151a21;
+      --ink-secondary: #434b56;
+      --ink-muted: #666f7a;
+
+      --accent: #0f4c5c;
+      --accent-soft: #e7f0f2;
+      --accent-border: #b8d2d9;
+
+      --status-fail: #9e2f24;
+      --status-fail-dot: #c0392b;
+      --status-fail-bg: #fbf0ee;
+      --status-fail-border: #dfa8a1;
+
+      --status-design: #855714;
+      --status-design-dot: #b7791f;
+      --status-design-bg: #faf4e8;
+      --status-design-border: #dec391;
+
+      --status-planned: #475569;
+      --status-planned-dot: #64748b;
+      --status-planned-bg: #eef2f6;
+      --status-planned-border: #c5d0dc;
+
+      --status-pass: #1b6e4a;
+      --status-pass-dot: #1e7d53;
+      --status-pass-bg: #ebf7f1;
+      --status-pass-border: #a6d9c1;
+
+      --mon-bg: #0f151d;
+      --mon-panel: #141c26;
+      --mon-screen: #0a0f15;
+      --mon-border: #243140;
+      --mon-border-soft: #1a2430;
+      --mon-text: #e6edf4;
+      --mon-secondary: #a5b4c5;
+      --mon-muted: #76879b;
+      --mon-ecg: #38d388;
+      --mon-baseline: #63798f;
+      --mon-amber: #e6ab42;
+      --mon-red: #ef6461;
+      --mon-cyan: #57b6df;
+      --mon-violet: #a78bfa;
+
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Liberation Serif", "DejaVu Serif", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+
+      --max-w: 1200px;
+      --gutter: 32px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-inline: var(--gutter);
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Crisp Status Chips */
+    .phase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      line-height: 1.3;
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .phase-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: currentColor;
+    }
+
+    .chip-fail {
+      color: var(--status-fail);
+      background: var(--status-fail-bg);
+      border-color: var(--status-fail-border);
+    }
+
+    .chip-fail::before {
+      background: var(--status-fail-dot);
+    }
+
+    .chip-design {
+      color: var(--status-design);
+      background: var(--status-design-bg);
+      border-color: var(--status-design-border);
+    }
+
+    .chip-design::before {
+      background: var(--status-design-dot);
+    }
+
+    .chip-planned {
+      color: var(--status-planned);
+      background: var(--status-planned-bg);
+      border-color: var(--status-planned-border);
+    }
+
+    .chip-planned::before {
+      background: var(--status-planned-dot);
+    }
+
+    .chip-pass {
+      color: var(--status-pass);
+      background: var(--status-pass-bg);
+      border-color: var(--status-pass-border);
+    }
+
+    .chip-pass::before {
+      background: var(--status-pass-dot);
+    }
+
+    .chip-info {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--paper-rule-strong);
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.005em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .site-nav a {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      padding-block: 4px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .site-nav a.lang-switch {
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 3px 12px;
+    }
+
+    .site-nav a.lang-switch:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: 48px 58px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+      gap: 42px;
+      align-items: start;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 4.6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(1.14rem, 1.55vw, 1.3rem);
+      line-height: 1.48;
+      color: var(--ink);
+      margin: 0 0 16px;
+      max-width: 34em;
+    }
+
+    .hero-positioning {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      margin: 0 0 26px;
+      max-width: 50ch;
+    }
+
+    .status-ledger {
+      margin: 0;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--paper-rule-strong);
+      padding: 0;
+    }
+
+    .status-row {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--paper-rule);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .status-row:last-child {
+      border-bottom: none;
+    }
+
+    .status-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-row-detail {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.46;
+    }
+
+    /* Hero Figure 1: Dense Patient-Monitor Instrument */
+    .figure-wrap {
+      margin: 0;
+    }
+
+    .specimen-frame {
+      background: var(--mon-bg);
+      border: 1px solid var(--mon-border);
+      border-radius: 6px;
+      color: var(--mon-text);
+      overflow: hidden;
+      box-shadow: 0 20px 42px -22px rgba(10, 15, 21, 0.42);
+    }
+
+    .specimen-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 13px;
+      background: var(--mon-panel);
+      border-bottom: 1px solid var(--mon-border);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--mon-secondary);
+    }
+
+    .specimen-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--mon-text);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mon-ecg);
+      box-shadow: 0 0 0 3px rgba(56, 211, 136, 0.16);
+      flex-shrink: 0;
+    }
+
+    .specimen-bar-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mon-tag {
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 0.66rem;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--mon-border);
+      color: var(--mon-muted);
+    }
+
+    .mon-tag-example {
+      color: #f2c46d;
+      background: rgba(230, 171, 66, 0.1);
+      border-color: rgba(230, 171, 66, 0.38);
+      font-weight: 600;
+    }
+
+    /* Dense Multi-Channel Patient Monitor Deck */
+    .monitor-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 156px;
+      background: var(--mon-screen);
+      border-bottom: 1px solid var(--mon-border);
+    }
+
+    .waveforms-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--mon-border);
+      min-width: 0;
+    }
+
+    .wave-channel {
+      padding: 8px 11px 6px;
+    }
+
+    .wave-channel + .wave-channel {
+      border-top: 1px solid var(--mon-border-soft);
+    }
+
+    .wave-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--mon-secondary);
+    }
+
+    .wave-lead-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+    }
+
+    .wave-lead-ecg { color: var(--mon-ecg); }
+    .wave-lead-art { color: var(--mon-red); }
+
+    .wave-sub {
+      color: var(--mon-muted);
+      font-weight: 400;
+    }
+
+    .ecg-legend-compact {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--mon-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch-current {
+      width: 11px;
+      height: 2px;
+      background: var(--mon-ecg);
+      display: inline-block;
+    }
+
+    .swatch-baseline {
+      width: 11px;
+      height: 0;
+      border-top: 1.5px dashed var(--mon-baseline);
+      display: inline-block;
+    }
+
+    .baseline-toggle {
+      appearance: none;
+      background: #131c26;
+      border: 1px solid var(--mon-border);
+      color: var(--mon-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 2px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .baseline-toggle:hover {
+      border-color: var(--mon-baseline);
+      color: var(--mon-text);
+    }
+
+    .wave-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .baseline-trace,
+    .delta-annotation {
+      transition: opacity 0.2s ease;
+    }
+
+    .baseline-hidden .baseline-trace,
+    .baseline-hidden .delta-annotation {
+      opacity: 0;
+    }
+
+    /* Bedside Monitor Right Numeric Stack */
+    .vitals-col {
+      display: flex;
+      flex-direction: column;
+      background: #0d131b;
+      font-family: var(--font-mono);
+    }
+
+    .vital-block {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--mon-border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .vital-block:last-child {
+      border-bottom: none;
+    }
+
+    .vital-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 0.63rem;
+      letter-spacing: 0.04em;
+      color: var(--mon-muted);
+      margin-bottom: 2px;
+    }
+
+    .vital-num {
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .vital-num-sm {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .vital-sub {
+      font-size: 0.64rem;
+      color: var(--mon-muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .vital-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .c-ecg { color: var(--mon-ecg); }
+    .c-red { color: var(--mon-red); }
+    .c-cyan { color: var(--mon-cyan); }
+    .c-amber { color: var(--mon-amber); }
+    .c-violet { color: var(--mon-violet); }
+
+    /* Four-Layer Telemetry Strip */
+    .layers-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--mon-border);
+      background: #121922;
+    }
+
+    .layer-cell {
+      padding: 8px 10px;
+      border-right: 1px solid var(--mon-border);
+      font-family: var(--font-mono);
+      position: relative;
+    }
+
+    .layer-cell:last-child {
+      border-right: none;
+    }
+
+    .layer-cell-name {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.63rem;
+      color: var(--mon-muted);
+      margin-bottom: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .layer-pip {
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+
+    .layer-cell-val {
+      font-size: 0.72rem;
+      color: var(--mon-text);
+      line-height: 1.35;
+    }
+
+    .layer-cell-sub {
+      display: block;
+      color: var(--mon-muted);
+      font-size: 0.64rem;
+      margin-top: 1px;
+    }
+
+    .layer-cell-val.val-ecg { color: var(--mon-ecg); }
+    .layer-cell-val.val-amber { color: var(--mon-amber); font-weight: 600; }
+    .layer-cell-val.val-red { color: var(--mon-red); font-weight: 600; }
+    .layer-cell-val.val-cyan { color: var(--mon-cyan); font-weight: 600; }
+    .layer-cell-val.val-violet { color: var(--mon-violet); }
+
+    /* Counterfactual Scenario Switcher */
+    .scenario-controls {
+      padding: 9px 13px;
+      background: var(--mon-panel);
+      border-bottom: 1px solid var(--mon-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scenario-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--mon-muted);
+    }
+
+    .scenario-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .scenario-btn {
+      appearance: none;
+      background: #0d131a;
+      border: 1px solid var(--mon-border);
+      color: var(--mon-secondary);
+      border-radius: 4px;
+      padding: 6px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      line-height: 1.32;
+    }
+
+    .scenario-btn:hover {
+      border-color: #42566e;
+      color: var(--mon-text);
+    }
+
+    .scenario-btn[aria-selected="true"] {
+      background: #1b2836;
+      border-color: #5b8799;
+      color: var(--mon-text);
+    }
+
+    .scenario-btn strong {
+      display: block;
+      font-weight: 600;
+      color: inherit;
+    }
+
+    .scenario-btn span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--mon-muted);
+      margin-top: 1px;
+    }
+
+    .scenario-btn[aria-selected="true"] span {
+      color: #9ec4d1;
+    }
+
+    .interp-body {
+      padding: 12px 13px;
+      font-size: 0.81rem;
+      line-height: 1.48;
+    }
+
+    .interp-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .rev-badge {
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .rev-provisional {
+      background: rgba(230, 171, 66, 0.12);
+      border-color: rgba(230, 171, 66, 0.35);
+      color: var(--mon-amber);
+    }
+
+    .rev-act {
+      background: rgba(239, 100, 97, 0.15);
+      border-color: rgba(239, 100, 97, 0.42);
+      color: #f38c89;
+    }
+
+    .rev-ruled-out {
+      background: rgba(87, 182, 223, 0.13);
+      border-color: rgba(87, 182, 223, 0.38);
+      color: #7cc9ea;
+    }
+
+    .interp-history-note {
+      color: var(--mon-muted);
+    }
+
+    .diff-list {
+      list-style: none;
+      margin: 0 0 10px;
+      padding: 0;
+      border-top: 1px solid var(--mon-border);
+    }
+
+    .diff-item {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #1b2531;
+      align-items: start;
+    }
+
+    .diff-rank {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--mon-muted);
+      padding-top: 1px;
+    }
+
+    .diff-heading {
+      font-weight: 600;
+      color: var(--mon-text);
+      margin-bottom: 2px;
+    }
+
+    .diff-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 500;
+      margin-left: 6px;
+      color: var(--mon-secondary);
+    }
+
+    .diff-detail {
+      color: var(--mon-secondary);
+      font-size: 0.78rem;
+      line-height: 1.46;
+    }
+
+    .uncertainty-line {
+      padding: 7px 10px;
+      background: #141c25;
+      border-left: 2px solid var(--mon-amber);
+      color: #ced9e5;
+      font-size: 0.76rem;
+      margin-bottom: 8px;
+    }
+
+    .revision-diff {
+      padding: 8px 10px;
+      background: #0c1219;
+      border: 1px solid var(--mon-border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--mon-secondary);
+      line-height: 1.48;
+    }
+
+    .revision-diff strong {
+      color: var(--mon-text);
+      font-weight: 600;
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 0.81rem;
+      line-height: 1.52;
+      color: var(--ink-muted);
+    }
+
+    .figure-caption strong {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    /* Standard Section Layout */
+    .section {
+      padding-block: 68px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .section-band {
+      background: var(--paper-alt);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.018em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .section-aside-note {
+      font-size: 0.91rem;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .prose p {
+      margin: 0 0 18px;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+      font-size: 0.99rem;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section: The Gap */
+    .question-contrast {
+      margin-top: 26px;
+      border-top: 1px solid var(--paper-rule-strong);
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .question-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--paper-rule);
+      align-items: start;
+    }
+
+    .question-row:last-child {
+      border-bottom: none;
+    }
+
+    .question-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding-top: 3px;
+    }
+
+    .question-quote {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin: 0 0 5px;
+      line-height: 1.32;
+    }
+
+    .question-row.is-aegis .question-label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .question-row.is-aegis .question-quote {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .question-desc {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      max-width: 58ch;
+    }
+
+    .editorial-statement {
+      margin: 28px 0;
+      padding: 2px 0 2px 20px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .editorial-statement p {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.56;
+      color: var(--ink);
+      margin: 0 0 8px;
+      max-width: 60ch;
+    }
+
+    .editorial-statement p:last-child {
+      margin-bottom: 0;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .form-spec {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--paper-rule);
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 20px;
+      align-items: baseline;
+    }
+
+    .form-spec-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Section: How It Works */
+    .section-header-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    .arch-figure {
+      margin: 0 0 34px;
+    }
+
+    .arch-canvas {
+      background: #f5f4ef;
+      border: 1px solid var(--paper-rule-strong);
+      border-radius: 5px;
+      padding: 18px 18px 12px;
+      overflow-x: auto;
+    }
+
+    .arch-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .arch-toolbar-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .layer-filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .layer-filter-btn {
+      appearance: none;
+      background: var(--paper);
+      border: 1px solid var(--paper-rule-strong);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .layer-filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .layer-filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .arch-svg {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+    }
+
+    .arch-node,
+    .arch-edge {
+      transition: opacity 0.18s ease;
+    }
+
+    .arch-svg[data-focus="patient"] .arch-node:not([data-layer="patient"]):not([data-layer="core"]),
+    .arch-svg[data-focus="patient"] .arch-edge:not([data-layer="patient"]):not([data-layer="core"]),
+    .arch-svg[data-focus="machine"] .arch-node:not([data-layer="machine"]):not([data-layer="core"]),
+    .arch-svg[data-focus="machine"] .arch-edge:not([data-layer="machine"]):not([data-layer="core"]),
+    .arch-svg[data-focus="lab"] .arch-node:not([data-layer="lab"]):not([data-layer="core"]),
+    .arch-svg[data-focus="lab"] .arch-edge:not([data-layer="lab"]):not([data-layer="core"]),
+    .arch-svg[data-focus="depth"] .arch-node:not([data-layer="depth"]):not([data-layer="core"]),
+    .arch-svg[data-focus="depth"] .arch-edge:not([data-layer="depth"]):not([data-layer="core"]) {
+      opacity: 0.22;
+    }
+
+    /* Four-Layer Specification Table */
+    .spec-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 36px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--paper-rule-strong);
+      font-size: 0.91rem;
+    }
+
+    .spec-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 11px 14px 11px 0;
+      border-bottom: 1px solid var(--paper-rule-strong);
+    }
+
+    .spec-table td {
+      padding: 14px 16px 14px 0;
+      border-bottom: 1px solid var(--paper-rule);
+      vertical-align: top;
+      color: var(--ink-secondary);
+      line-height: 1.52;
+    }
+
+    .spec-table tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .spec-table tbody tr:hover {
+      background: rgba(15, 76, 92, 0.04);
+    }
+
+    .spec-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-table tbody tr.is-highlighted {
+      background: var(--accent-soft);
+    }
+
+    .layer-name-cell {
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--ink);
+      padding-left: 6px;
+    }
+
+    .layer-swatch {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .param-list {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      line-height: 1.58;
+    }
+
+    .arch-notes-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--paper-rule);
+      margin-bottom: 42px;
+    }
+
+    .arch-note h3 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .arch-note p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Anchor Reinterpretation Strip */
+    .reinterp-band {
+      padding-top: 32px;
+      border-top: 1.5px solid var(--paper-rule-strong);
+    }
+
+    .reinterp-head {
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: 48px;
+      margin-bottom: 24px;
+      align-items: baseline;
+    }
+
+    .reinterp-head h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .reinterp-head p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      max-width: 64ch;
+    }
+
+    .reinterp-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--paper-rule);
+      border-bottom: 1px solid var(--paper-rule);
+      margin-bottom: 34px;
+    }
+
+    .reinterp-step {
+      padding: 20px 22px 20px 0;
+      border-right: 1px solid var(--paper-rule);
+    }
+
+    .reinterp-step:not(:first-child) {
+      padding-left: 22px;
+    }
+
+    .reinterp-step:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .reinterp-stage-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .reinterp-step h4 {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .reinterp-step p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Ranked Differential Diagnosis Log Visual (Clinical Monitor Readout) */
+    .ddx-figure {
+      margin: 0;
+    }
+
+    .ddx-readout {
+      background: var(--mon-bg);
+      border: 1px solid var(--mon-border);
+      border-radius: 6px;
+      color: var(--mon-text);
+      overflow: hidden;
+      box-shadow: 0 18px 36px -22px rgba(10, 15, 21, 0.36);
+    }
+
+    .ddx-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--mon-panel);
+      border-bottom: 1px solid var(--mon-border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .ddx-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ddx-title {
+      color: var(--mon-text);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .ddx-rev-switch {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ddx-rev-btn {
+      appearance: none;
+      background: #0c1219;
+      border: 1px solid var(--mon-border);
+      color: var(--mon-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 4px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ddx-rev-btn:hover {
+      border-color: #465b73;
+      color: var(--mon-text);
+    }
+
+    .ddx-rev-btn[aria-pressed="true"] {
+      background: #1b2836;
+      border-color: #5b8799;
+      color: var(--mon-text);
+      font-weight: 600;
+    }
+
+    .ddx-trigger-strip {
+      padding: 11px 16px;
+      background: var(--mon-screen);
+      border-bottom: 1px solid var(--mon-border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-family: var(--font-mono);
+    }
+
+    .ddx-trigger-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+    }
+
+    .ddx-trigger-event {
+      color: var(--mon-amber);
+      font-weight: 600;
+    }
+
+    .ddx-trigger-time {
+      color: var(--mon-muted);
+      font-size: 0.71rem;
+    }
+
+    .ddx-context-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .ddx-ctx-box {
+      padding: 7px 9px;
+      background: #111822;
+      border: 1px solid var(--mon-border-soft);
+      border-left: 2px solid var(--mon-border);
+      border-radius: 3px;
+      font-size: 0.69rem;
+      line-height: 1.4;
+    }
+
+    .ddx-ctx-box.ctx-patient { border-left-color: var(--mon-ecg); }
+    .ddx-ctx-box.ctx-machine { border-left-color: var(--mon-cyan); }
+    .ddx-ctx-box.ctx-lab { border-left-color: var(--mon-red); }
+    .ddx-ctx-box.ctx-depth { border-left-color: var(--mon-violet); }
+
+    .ddx-ctx-lbl {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--mon-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .ddx-ctx-val {
+      color: var(--mon-text);
+    }
+
+    .ddx-entries {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ddx-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--mon-border-soft);
+      border-left: 3px solid transparent;
+      align-items: start;
+    }
+
+    .ddx-row.rank-primary {
+      border-left-color: var(--mon-amber);
+      background: rgba(230, 171, 66, 0.04);
+    }
+
+    .ddx-row.rank-secondary {
+      border-left-color: var(--mon-cyan);
+    }
+
+    .ddx-row.rank-deprioritized {
+      border-left-color: #3a495c;
+      opacity: 0.84;
+    }
+
+    .ddx-rank-num {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--mon-text);
+      padding-top: 1px;
+    }
+
+    .ddx-rank-sub {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 400;
+      color: var(--mon-muted);
+      margin-top: 2px;
+    }
+
+    .ddx-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .ddx-cause {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--mon-text);
+    }
+
+    .ddx-status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+    }
+
+    .pill-primary {
+      color: var(--mon-amber);
+      background: rgba(230, 171, 66, 0.13);
+      border-color: rgba(230, 171, 66, 0.36);
+    }
+
+    .pill-secondary {
+      color: #7cc9ea;
+      background: rgba(87, 182, 223, 0.12);
+      border-color: rgba(87, 182, 223, 0.35);
+    }
+
+    .pill-excluded {
+      color: var(--mon-secondary);
+      background: rgba(118, 135, 155, 0.12);
+      border-color: #344354;
+    }
+
+    .ddx-rationale {
+      margin: 0 0 8px;
+      font-size: 0.83rem;
+      color: var(--mon-secondary);
+      line-height: 1.5;
+      max-width: 78ch;
+    }
+
+    .evidence-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ev-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: #0c1219;
+      border: 1px solid var(--mon-border);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #d1dce8;
+    }
+
+    .ev-src {
+      font-weight: 700;
+      font-size: 0.63rem;
+      letter-spacing: 0.03em;
+    }
+
+    .ev-src-patient { color: var(--mon-ecg); }
+    .ev-src-machine { color: var(--mon-cyan); }
+    .ev-src-lab { color: var(--mon-red); }
+    .ev-src-depth { color: var(--mon-violet); }
+
+    .ddx-footer-blocks {
+      padding: 12px 16px;
+      background: #0d131a;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      border-bottom: 1px solid var(--mon-border);
+    }
+
+    .ddx-note-box {
+      padding: 9px 11px;
+      background: #131b24;
+      border: 1px solid var(--mon-border-soft);
+      border-radius: 3px;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      color: var(--mon-secondary);
+    }
+
+    .ddx-note-box.is-uncertainty {
+      border-left: 2px solid var(--mon-amber);
+    }
+
+    .ddx-note-box.is-audit {
+      border-left: 2px solid var(--mon-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .ddx-note-box strong {
+      color: var(--mon-text);
+      font-weight: 600;
+    }
+
+    .ddx-disclaimer-strip {
+      padding: 8px 16px;
+      background: var(--mon-panel);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--mon-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Section: Design Principles */
+    .principles-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .principle-item {
+      display: grid;
+      grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+      gap: 28px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--paper-rule);
+      align-items: start;
+    }
+
+    .principle-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .principle-body {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .principle-micro {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .anchor-pair {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      gap: 0;
+      border: 1px solid var(--paper-rule-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      background: var(--paper);
+    }
+
+    .anchor-branch {
+      padding: 7px 12px;
+      line-height: 1.4;
+    }
+
+    .anchor-branch:first-child {
+      border-right: 1px solid var(--paper-rule-strong);
+    }
+
+    .anchor-branch strong {
+      font-weight: 600;
+    }
+
+    .branch-act strong {
+      color: var(--status-fail);
+    }
+
+    .branch-exclude strong {
+      color: var(--accent);
+    }
+
+    .delta-inline-svg {
+      display: block;
+      max-width: 436px;
+      width: 100%;
+      height: auto;
+      margin-top: 12px;
+    }
+
+    /* Section: Validation */
+    .validation-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .phase-progress-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--paper-rule-strong);
+      margin-bottom: 36px;
+      background: var(--paper);
+    }
+
+    .progress-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--paper-rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .progress-cell:last-child {
+      border-right: none;
+    }
+
+    .progress-phase-name {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .progress-phase-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .phase-ledger {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .phase-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 336px) minmax(0, 1fr);
+      gap: 40px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--paper-rule-strong);
+      align-items: start;
+    }
+
+    .phase-entry:first-child {
+      padding-top: 8px;
+    }
+
+    .phase-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .phase-meta h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin: 0 0 10px;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+
+    .phase-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .phase-badges .phase-chip {
+      white-space: normal;
+    }
+
+    .phase-scope-note {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .phase-content p {
+      margin: 0 0 16px;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+      line-height: 1.62;
+    }
+
+    .phase-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .honest-finding {
+      margin: 18px 0 22px;
+      padding: 14px 18px;
+      background: var(--status-fail-bg);
+      border-left: 3px solid var(--status-fail);
+      border-top: 1px solid var(--status-fail-border);
+      border-right: 1px solid var(--status-fail-border);
+      border-bottom: 1px solid var(--status-fail-border);
+      max-width: 66ch;
+    }
+
+    .honest-finding-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--status-fail);
+      margin: 0 0 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .honest-finding p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.56;
+    }
+
+    .phase-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--paper-rule-strong);
+      border-bottom: 1px solid var(--paper-rule-strong);
+      margin: 18px 0 22px;
+      max-width: 680px;
+    }
+
+    .metric-cell {
+      padding: 12px 14px 12px 0;
+      border-right: 1px solid var(--paper-rule);
+    }
+
+    .metric-cell:not(:first-child) {
+      padding-left: 14px;
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .metric-lbl {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .phase-diagram {
+      margin: 16px 0 0;
+      max-width: 680px;
+    }
+
+    .phase-diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--paper);
+      border: 1px solid var(--paper-rule-strong);
+      border-radius: 4px;
+    }
+
+    .safety-gate-note {
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-left: 3px solid var(--ink-muted);
+      background: var(--paper);
+      font-size: 0.9rem;
+      color: var(--ink);
+      max-width: 66ch;
+    }
+
+    /* Section: Research Outputs */
+    .outputs-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .outputs-table tr {
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .outputs-table td {
+      padding: 20px 18px 20px 0;
+      vertical-align: top;
+    }
+
+    .outputs-table td:last-child {
+      padding-right: 0;
+    }
+
+    .output-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 34%;
+      line-height: 1.34;
+    }
+
+    .output-status {
+      width: 17%;
+      white-space: nowrap;
+      padding-top: 22px;
+    }
+
+    .output-desc {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Footer with Prominent Clinical Boundary Notice */
+    .site-footer {
+      background: var(--paper-alt);
+      border-top: 2px solid var(--ink);
+      padding-block: 38px 46px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-notice {
+      padding: 18px 22px;
+      background: #fcf4f3;
+      border: 1px solid var(--status-fail-border);
+      border-left: 4px solid var(--status-fail);
+      border-radius: 4px;
+      margin-bottom: 28px;
+    }
+
+    .footer-notice-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--status-fail);
+      margin: 0 0 8px;
+    }
+
+    .footer-notice-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .footer-notice p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.58;
+      color: var(--ink);
+      max-width: 86ch;
+    }
+
+    .footer-colophon {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid var(--paper-rule-strong);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .footer-origin {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      line-height: 1.56;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1060px) {
+      .hero-grid,
+      .section-grid,
+      .section-header-wide,
+      .validation-intro,
+      .reinterp-head,
+      .phase-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .hero {
+        padding-block: 38px 46px;
+      }
+
+      .section {
+        padding-block: 52px;
+      }
+
+      .arch-notes-row,
+      .ddx-footer-blocks {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .reinterp-steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .reinterp-step {
+        border-right: none;
+        border-bottom: 1px solid var(--paper-rule);
+        padding: 18px 0;
+      }
+
+      .reinterp-step:not(:first-child) {
+        padding-left: 0;
+      }
+
+      .reinterp-step:last-child {
+        border-bottom: none;
+      }
+
+      .phase-progress-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .progress-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--paper-rule);
+      }
+
+      .progress-cell:last-child {
+        border-bottom: none;
+      }
+
+      .ddx-context-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --gutter: 20px;
+      }
+
+      .brand-divider,
+      .brand-sub {
+        display: none;
+      }
+
+      .site-nav {
+        gap: 14px;
+      }
+
+      .site-nav a {
+        font-size: 0.82rem;
+      }
+
+      .monitor-deck {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .waveforms-col {
+        border-right: none;
+        border-bottom: 1px solid var(--mon-border);
+      }
+
+      .vitals-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .vital-block {
+        border-right: 1px solid var(--mon-border-soft);
+      }
+
+      .vital-block:nth-child(2n) {
+        border-right: none;
+      }
+
+      .question-row,
+      .form-spec,
+      .principle-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      .layers-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .layer-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .layer-cell:nth-child(1),
+      .layer-cell:nth-child(2) {
+        border-bottom: 1px solid var(--mon-border);
+      }
+
+      .scenario-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ddx-context-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ddx-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      .phase-metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .metric-cell:nth-child(3) {
+        padding-left: 0;
+        border-top: 1px solid var(--paper-rule);
+      }
+
+      .metric-cell:nth-child(4) {
+        border-top: 1px solid var(--paper-rule);
+      }
+
+      .outputs-table,
+      .outputs-table tbody,
+      .outputs-table tr,
+      .outputs-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .outputs-table td {
+        padding: 4px 0;
+      }
+
+      .outputs-table tr {
+        padding: 16px 0;
+      }
+
+      .output-status {
+        padding-top: 4px;
+      }
+
+      .anchor-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .anchor-branch:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--paper-rule-strong);
+      }
+
+      .phase-chip {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Aegis home">
+        <svg class="brand-mark" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+          <path d="M1 12H6.5L8.5 9.5L10.5 14L13 3L15.5 16.5L17.5 12H20.5C21.5 12 22.3 7.2 23.4 7.2C24.5 7.2 25.2 12 26.2 12H27" stroke="#0f4c5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Aegis</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">Intraoperative ECG context research</span>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#gap">The gap</a>
+        <a href="#architecture">How it works</a>
+        <a href="#principles">Design principles</a>
+        <a href="#validation">Validation</a>
+        <a href="#outputs">Outputs</a>
+        <a class="lang-switch" href="ko/" hreflang="ko" lang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Aegis</h1>
+          <p class="hero-lead">An intraoperative ECG interpretation aid for anesthesiologists that reads cardiac abnormalities alongside monitor parameters, the anesthesia machine, blood gas results, and anesthetic depth to explain a ranked differential diagnosis with its reasoning.</p>
+          <p class="hero-positioning">A personal research project by an anesthesia resident. The clinician keeps the judgment and the responsibility; the software assists with data collection, interpretation, and prediction support. Assistance, not replacement.</p>
+
+          <div class="status-ledger" aria-label="Project validation and research status">
+            <div class="status-row" id="status-project-overview">
+              <div class="status-row-head">
+                <span class="phase-chip chip-info">RESEARCH PROTOTYPE</span>
+              </div>
+              <p class="status-row-detail">Personal research project. Not a medical device, not for clinical use.</p>
+            </div>
+            <div class="status-row" id="status-hero-phase-0">
+              <div class="status-row-head">
+                <span class="phase-chip chip-fail">PHASE 0: COMPLETE, NOT PASSING OVERALL</span>
+              </div>
+              <p class="status-row-detail"><span class="num">28</span> synthetic counterfactual scenarios evaluated under strict criteria; one criterion failed on a calcium case.</p>
+            </div>
+            <div class="status-row" id="status-hero-phase-1">
+              <div class="status-row-head">
+                <span class="phase-chip chip-design">PHASE 1: IN DESIGN</span>
+              </div>
+              <p class="status-row-detail">Retrospective VitalDB evaluation (<span class="num">3,227</span> cases, <span class="num">8,675</span> blood gas draws, <span class="num">215</span> ST episodes prepared).</p>
+            </div>
+            <div class="status-row" id="status-hero-phase-2">
+              <div class="status-row-head">
+                <span class="phase-chip chip-planned">PHASE 2: PLANNED</span>
+              </div>
+              <p class="status-row-detail">Live shadow pilot in one operating room (Philips IntelliVue monitor data export path under preparation).</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-wrap" aria-labelledby="fig1-caption">
+          <div class="specimen-frame" id="specimen-frame">
+            <div class="specimen-bar">
+              <div class="specimen-title-group">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>AEGIS OR DESKTOP OBSERVER</span>
+              </div>
+              <div class="specimen-bar-tags">
+                <span class="mon-tag mon-tag-example">SYNTHETIC EXAMPLE</span>
+                <span class="mon-tag">PASSIVE WATCH / NO QUERY BOX</span>
+              </div>
+            </div>
+
+            <div class="monitor-deck" id="ecg-stage">
+              <div class="waveforms-col">
+                <div class="wave-channel">
+                  <div class="wave-head">
+                    <span class="wave-lead-id wave-lead-ecg">II <span class="wave-sub">25 mm/s · ST +0.05 (BL 0.00)</span></span>
+                    <div class="ecg-legend-compact">
+                      <span class="legend-item"><span class="swatch-current"></span>Cur</span>
+                      <span class="legend-item"><span class="swatch-baseline"></span>BL</span>
+                      <button type="button" class="baseline-toggle" id="baseline-toggle" aria-pressed="true">Baseline: On</button>
+                    </div>
+                  </div>
+
+                  <svg class="wave-svg" viewBox="0 0 430 104" role="img" aria-label="Synthetic calibrated ECG Lead II trace showing patient baseline snapshot overlaid with current peaked T waves">
+                    <defs>
+                      <pattern id="ecg-minor" width="10" height="10" patternUnits="userSpaceOnUse">
+                        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#131d27" stroke-width="0.6"/>
+                      </pattern>
+                      <pattern id="ecg-major" width="50" height="50" patternUnits="userSpaceOnUse">
+                        <rect width="50" height="50" fill="url(#ecg-minor)"/>
+                        <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#1c2a38" stroke-width="0.9"/>
+                      </pattern>
+                    </defs>
+                    <rect x="0" y="0" width="430" height="104" fill="url(#ecg-major)"/>
+                    <line x1="0" y1="70" x2="430" y2="70" stroke="#1e2f40" stroke-width="0.8"/>
+
+                    <!-- Patient baseline snapshot (3 normal cycles, rounded T waves) -->
+                    <path class="baseline-trace" fill="none" stroke="#63798f" stroke-width="1.35" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"
+                      d="M 6 70 L 22 70 C 26 70 29 63 33 63 C 37 63 40 70 44 70 L 50 70 L 53 75 L 59 25 L 65 82 L 69 70 L 82 70 C 89 70 94 56 101 56 C 108 56 113 70 121 70 L 148 70
+                         L 164 70 C 168 70 171 63 175 63 C 179 63 182 70 186 70 L 192 70 L 195 75 L 201 25 L 207 82 L 211 70 L 224 70 C 231 70 236 56 243 56 C 250 56 255 70 263 70 L 290 70
+                         L 306 70 C 310 70 313 63 317 63 C 321 63 324 70 328 70 L 334 70 L 337 75 L 343 25 L 349 82 L 353 70 L 366 70 C 373 70 378 56 385 56 C 392 56 397 70 405 70 L 424 70"/>
+
+                    <!-- Current ECG trace (3 cycles, symmetrically peaked T waves) -->
+                    <path fill="none" stroke="#38d388" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                      d="M 6 70 L 22 70 C 26 70 29 63 33 63 C 37 63 40 70 44 70 L 50 70 L 53 75 L 59 25 L 65 82 L 69 70 L 85 70 C 92 70 96 40 101 32 C 106 40 110 70 117 70 L 148 70
+                         L 164 70 C 168 70 171 63 175 63 C 179 63 182 70 186 70 L 192 70 L 195 75 L 201 25 L 207 82 L 211 70 L 227 70 C 234 70 238 40 243 32 C 248 40 252 70 259 70 L 290 70
+                         L 306 70 C 310 70 313 63 317 63 C 321 63 324 70 328 70 L 334 70 L 337 75 L 343 25 L 349 82 L 353 70 L 369 70 C 376 70 380 40 385 32 C 390 40 394 70 401 70 L 424 70"/>
+
+                    <!-- Delta annotation on middle beat -->
+                    <g class="delta-annotation">
+                      <line x1="243" y1="32" x2="243" y2="56" stroke="#e6ab42" stroke-width="1.3"/>
+                      <line x1="239" y1="32" x2="247" y2="32" stroke="#e6ab42" stroke-width="1.2"/>
+                      <line x1="239" y1="56" x2="247" y2="56" stroke="#e6ab42" stroke-width="1.2"/>
+                      <line x1="248" y1="32" x2="265" y2="18" stroke="#e6ab42" stroke-width="0.9"/>
+                      <rect x="265" y="7" width="155" height="19" rx="3" fill="#17202a" stroke="#e6ab42" stroke-opacity="0.68" stroke-width="0.9"/>
+                      <text x="272" y="19.5" fill="#f1c56c" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9">Delta: peaked T vs. BL</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="wave-channel">
+                  <div class="wave-head">
+                    <span class="wave-lead-id wave-lead-art">ART <span class="wave-sub">0-160 mmHg · Radial</span></span>
+                    <span class="wave-sub">PPV 7% · Dicrotic notch intact</span>
+                  </div>
+                  <svg class="wave-svg" viewBox="0 0 430 50" role="img" aria-label="Synthetic arterial blood pressure waveform synchronized with ECG cycles">
+                    <rect x="0" y="0" width="430" height="50" fill="#0a0f15"/>
+                    <line x1="0" y1="12" x2="430" y2="12" stroke="#16212c" stroke-width="0.7" stroke-dasharray="2 3"/>
+                    <line x1="0" y1="28" x2="430" y2="28" stroke="#16212c" stroke-width="0.7" stroke-dasharray="2 3"/>
+                    <line x1="0" y1="42" x2="430" y2="42" stroke="#16212c" stroke-width="0.7"/>
+                    <path fill="none" stroke="#ef6461" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                      d="M 6 38 L 62 39 L 70 11 C 74 10 78 21 83 25 C 87 22 91 22 95 25 C 110 31 132 36 150 38 L 204 39 L 212 11 C 216 10 220 21 225 25 C 229 22 233 22 237 25 C 252 31 274 36 292 38 L 346 39 L 354 11 C 358 10 362 21 367 25 C 371 22 375 22 379 25 C 394 31 412 36 424 38"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="vitals-col" aria-label="Synthetic bedside monitor numeric readouts">
+                <div class="vital-block">
+                  <div class="vital-top"><span>HR</span><span>bpm</span></div>
+                  <div class="vital-num c-ecg num">66</div>
+                  <div class="vital-sub">BL 70 · ΔT peaked</div>
+                </div>
+                <div class="vital-block">
+                  <div class="vital-top"><span>ART</span><span>mmHg</span></div>
+                  <div class="vital-num-sm c-red num">114/68</div>
+                  <div class="vital-sub">MAP (83) · PPV 7%</div>
+                </div>
+                <div class="vital-block">
+                  <div class="vital-split">
+                    <div>
+                      <div class="vital-top"><span>SpO2</span></div>
+                      <div class="vital-num-sm c-cyan num">99<span style="font-size:0.7rem;">%</span></div>
+                    </div>
+                    <div>
+                      <div class="vital-top"><span>EtCO2</span></div>
+                      <div class="vital-num-sm c-amber num">36</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="vital-block">
+                  <div class="vital-top"><span>BIS</span><span>BSR 0%</span></div>
+                  <div class="vital-num-sm c-violet num">45</div>
+                  <div class="vital-sub">Sevo 1.0 MAC</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="layers-strip" aria-label="Active input layers">
+              <div class="layer-cell">
+                <div class="layer-cell-name"><span class="layer-pip" style="background:#38d388;"></span>PATIENT</div>
+                <div class="layer-cell-val val-ecg">ΔT peaked<span class="layer-cell-sub">ST +0.05 · PPV 7%</span></div>
+              </div>
+              <div class="layer-cell">
+                <div class="layer-cell-name"><span class="layer-pip" style="background:#57b6df;"></span>MACHINE</div>
+                <div class="layer-cell-val">VCV · Vt 460<span class="layer-cell-sub">PEEP 5 · 1.0 MAC</span></div>
+              </div>
+              <div class="layer-cell">
+                <div class="layer-cell-name"><span class="layer-pip" style="background:#ef6461;"></span>LAB ANCHOR</div>
+                <div class="layer-cell-val val-amber" id="anchor-cell-val">ABGA pending<span class="layer-cell-sub">Prior K+ 4.2 (T-55m)</span></div>
+              </div>
+              <div class="layer-cell">
+                <div class="layer-cell-name"><span class="layer-pip" style="background:#a78bfa;"></span>DEPTH</div>
+                <div class="layer-cell-val val-violet">BIS 45 · BSR 0%<span class="layer-cell-sub">No burst supp.</span></div>
+              </div>
+            </div>
+
+            <div class="scenario-controls">
+              <div class="scenario-label">Inspect anchor reinterpretation (brief counterfactual K+ pair, synthetic example):</div>
+              <div class="scenario-tabs" role="tablist" aria-label="Anchor reinterpretation states">
+                <button type="button" class="scenario-btn" role="tab" id="tab-v1" aria-selected="true" data-state="v1">
+                  <strong>v1 Provisional</strong>
+                  <span>Pre-ABGA anchor</span>
+                </button>
+                <button type="button" class="scenario-btn" role="tab" id="tab-v2a" aria-selected="false" data-state="v2a">
+                  <strong>v2a Anchor: K+ 6.2</strong>
+                  <span>Concordant lab -> Act</span>
+                </button>
+                <button type="button" class="scenario-btn" role="tab" id="tab-v2b" aria-selected="false" data-state="v2b">
+                  <strong>v2b Anchor: K+ 4.0</strong>
+                  <span>Not hyperkalemia</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="interp-body" id="interp-panel" role="tabpanel" aria-live="polite">
+              <div class="interp-meta">
+                <span class="rev-badge rev-provisional" id="interp-badge">v1 Provisional / pre-ABGA</span>
+                <span class="interp-history-note" id="interp-history">Versions stored: v1</span>
+              </div>
+              <ol class="diff-list" id="interp-diff-list">
+                <li class="diff-item">
+                  <span class="diff-rank">#1</span>
+                  <div>
+                    <div class="diff-heading">Hyperkalemia <span class="diff-tag">Provisional candidate</span></div>
+                    <div class="diff-detail">Cited evidence: Lead II peaked T waves relative to patient baseline snapshot; hemodynamics stable (ABP 114/68, HR 66). Requires ABGA potassium to confirm or exclude.</div>
+                  </div>
+                </li>
+                <li class="diff-item">
+                  <span class="diff-rank">#2</span>
+                  <div>
+                    <div class="diff-heading">Non-hyperkalemic repolarization change <span class="diff-tag">Alternate differential</span></div>
+                    <div class="diff-detail">Cited context: ST-II +0.05 mV vs. baseline with stable VCV ventilation (EtCO2 36, Sevo 1.0 MAC) and adequate depth (BIS 45) while awaiting lab anchor.</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="uncertainty-line" id="interp-uncertainty">
+                <strong>Explicit uncertainty:</strong> High prior to ABGA arrival. Waveform features alone do not confirm serum potassium. Clinical decisions remain the clinician's.
+              </div>
+              <div class="revision-diff" id="interp-revlog">
+                <strong>Revision log (v1):</strong> Initial provisional interpretation recorded on baseline-delta trigger. Earlier versions are preserved when hard data arrives.
+              </div>
+            </div>
+          </div>
+          <figcaption class="figure-caption" id="fig1-caption">
+            <strong>Figure 1.</strong> Illustrative passive OR desktop monitor view using <strong>synthetic example values</strong> built around the project's counterfactual ABGA potassium example (peaked T waves with K+ 6.2 versus K+ 4.0). Demonstrates baseline-delta comparison, four-layer telemetry context, explicit uncertainty, and versioned anchor reinterpretation.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="gap" class="section">
+      <div class="container section-grid">
+        <div>
+          <h2 class="section-heading">Why context interpretation is missing</h2>
+          <p class="section-aside-note">Existing monitors flag waveform events. Understanding the cause in the operating room requires cross-referencing four separate clinical streams.</p>
+        </div>
+
+        <div class="prose">
+          <p>Rhythm classification tools already exist, and bedside monitors continuously emit ST alarms, bradycardia flags, and arrhythmia labels. Yet when ST changes, bradycardia, arrhythmia, or T-wave inversion appear during surgery, naming the rhythm rarely resolves the clinical question.</p>
+          <p>In the operating room, the open question is not <strong>"what rhythm is this"</strong> but <strong>"why is this happening"</strong>. Answering that requires reading the ECG change together with arterial pressure, pulse pressure variation, oxygenation, capnography, ventilator settings, anesthetic agent concentration, blood gas values, and anesthetic depth. Context interpretation is the layer monitor vendors and standalone classification tools do not cover.</p>
+
+          <div class="question-contrast" aria-label="Comparison of rhythm classification and context interpretation">
+            <div class="question-row">
+              <div class="question-label">Current tools</div>
+              <div>
+                <p class="question-quote">"What rhythm is this?"</p>
+                <p class="question-desc">Single-stream classification and threshold alarms on the bedside monitor (ST flags, rate alarms, rhythm labels) without synthesizing ventilator, lab, or depth state.</p>
+              </div>
+            </div>
+            <div class="question-row is-aegis">
+              <div class="question-label">Aegis target layer</div>
+              <div>
+                <p class="question-quote">"Why is this happening?"</p>
+                <p class="question-desc">Cross-stream interpretation that evaluates ECG changes from the patient's own baseline alongside monitor parameters, the anesthesia machine, ABGA anchors, and anesthetic depth to present a ranked differential diagnosis with cited reasoning.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-statement">
+            <p>Assistance, not replacement. The clinician keeps the judgment and the responsibility; the software assists with data collection, interpretation, and prediction support.</p>
+            <p>Aegis is scoped as an interpretation aid for anesthesiologists, built as a personal research project by an anesthesia resident.</p>
+          </div>
+
+          <div class="form-spec">
+            <h3 class="form-spec-title">Operating room form</h3>
+            <div>
+              <p>Operating rooms already have too many dedicated vendor terminals. Aegis does not introduce another piece of hardware. It is designed as software running on the existing OR desktop, watching incoming clinical streams continuously and presenting its structured interpretation passively without requiring the clinician to stop and type a query.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-band">
+      <div class="container">
+        <div class="section-header-wide">
+          <div>
+            <h2 class="section-heading">How Aegis works</h2>
+            <p class="section-aside-note">Four input layers feed a vendor-neutral internal model. Data is collected continuously, interpreted selectively on ECG change, and revised whenever hard data arrives.</p>
+          </div>
+          <div class="prose">
+            <p>Rather than building directly on proprietary monitor protocols or raw waveform pipelines from the outset, Aegis starts from parameters the patient monitor already computes and aligns them with machine, laboratory, and anesthetic depth data through vendor adapters.</p>
+          </div>
+        </div>
+
+        <figure class="arch-figure" aria-labelledby="fig2-caption">
+          <div class="arch-canvas">
+            <div class="arch-toolbar">
+              <span class="arch-toolbar-note">Figure 2. Vendor-neutral architecture and anchor reinterpretation flow</span>
+              <div class="layer-filter-group" role="group" aria-label="Highlight input layer">
+                <button type="button" class="layer-filter-btn" data-layer-filter="all" aria-pressed="true">All layers</button>
+                <button type="button" class="layer-filter-btn" data-layer-filter="patient" aria-pressed="false">Patient</button>
+                <button type="button" class="layer-filter-btn" data-layer-filter="machine" aria-pressed="false">Machine</button>
+                <button type="button" class="layer-filter-btn" data-layer-filter="lab" aria-pressed="false">Lab (Anchor)</button>
+                <button type="button" class="layer-filter-btn" data-layer-filter="depth" aria-pressed="false">Depth</button>
+              </div>
+            </div>
+
+            <svg class="arch-svg" id="arch-svg" data-focus="all" viewBox="0 0 1040 340" role="img" aria-label="Architecture diagram showing four input layers entering through vendor adapters into a vendor-neutral model, baseline delta store, selective context interpreter, and versioned anchor reinterpretation loop outputting to the existing OR desktop">
+              <defs>
+                <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#434b56"/>
+                </marker>
+                <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#0f4c5c"/>
+                </marker>
+                <marker id="arrow-anchor" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#9e2f24"/>
+                </marker>
+              </defs>
+
+              <text x="20" y="22" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10.5" fill="#666f7a">FOUR INPUT LAYERS</text>
+              <text x="278" y="22" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10.5" fill="#666f7a">ADAPTER BOUNDARY</text>
+              <text x="454" y="22" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10.5" fill="#666f7a">SELECTIVE INTERPRETATION</text>
+              <text x="766" y="22" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10.5" fill="#666f7a">VERSIONED OUTPUT</text>
+
+              <g class="arch-node" data-layer="core">
+                <rect x="278" y="38" width="136" height="240" rx="4" fill="#faf9f6" stroke="#bdb9ac" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <text x="290" y="64" font-family="Georgia, Liberation Serif, serif" font-size="13.5" font-weight="700" fill="#151a21">Vendor</text>
+                <text x="290" y="81" font-family="Georgia, Liberation Serif, serif" font-size="13.5" font-weight="700" fill="#151a21">adapters</text>
+                <text x="290" y="106" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">Vendor-neutral</text>
+                <text x="290" y="121" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">internal model</text>
+                <text x="290" y="136" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">from day one.</text>
+                <line x1="290" y1="156" x2="402" y2="156" stroke="#dcd9cf" stroke-width="1"/>
+                <text x="290" y="176" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.6" fill="#0f4c5c">Collect everything</text>
+                <text x="290" y="191" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.6" fill="#666f7a">Interpret selectively</text>
+                <line x1="290" y1="208" x2="402" y2="208" stroke="#dcd9cf" stroke-width="1"/>
+                <text x="290" y="226" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#666f7a">Phase 2 path:</text>
+                <text x="290" y="241" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#151a21" font-weight="600">Philips IntelliVue</text>
+                <text x="290" y="256" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#666f7a">export in prep</text>
+              </g>
+
+              <g class="arch-node" data-layer="patient">
+                <rect x="20" y="38" width="232" height="52" rx="4" fill="#faf9f6" stroke="#1e7d53" stroke-width="1.3"/>
+                <rect x="20" y="38" width="5" height="52" rx="2" fill="#1e7d53"/>
+                <text x="34" y="57" font-family="Georgia, Liberation Serif, serif" font-size="13" font-weight="700" fill="#151a21">Patient layer</text>
+                <text x="34" y="74" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.7" fill="#434b56">ST, arrhythmia, ABP, PPV, SpO2, EtCO2</text>
+              </g>
+              <path class="arch-edge" data-layer="patient" d="M 252 64 L 276 64" stroke="#1e7d53" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+              <g class="arch-node" data-layer="machine">
+                <rect x="20" y="101" width="232" height="52" rx="4" fill="#faf9f6" stroke="#0f4c5c" stroke-width="1.3"/>
+                <rect x="20" y="101" width="5" height="52" rx="2" fill="#0f4c5c"/>
+                <text x="34" y="120" font-family="Georgia, Liberation Serif, serif" font-size="13" font-weight="700" fill="#151a21">Machine layer</text>
+                <text x="34" y="137" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.7" fill="#434b56">Mode, Vt, PEEP, airway press., MAC</text>
+              </g>
+              <path class="arch-edge" data-layer="machine" d="M 252 127 L 276 127" stroke="#0f4c5c" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+              <g class="arch-node" data-layer="lab">
+                <rect x="20" y="164" width="232" height="52" rx="4" fill="#fbf0ee" stroke="#9e2f24" stroke-width="1.4"/>
+                <rect x="20" y="164" width="5" height="52" rx="2" fill="#9e2f24"/>
+                <text x="34" y="183" font-family="Georgia, Liberation Serif, serif" font-size="13" font-weight="700" fill="#9e2f24">Lab layer (Anchor)</text>
+                <text x="34" y="200" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.7" fill="#434b56">ABGA and laboratory values</text>
+              </g>
+              <path class="arch-edge" data-layer="lab" d="M 252 190 L 276 190" stroke="#9e2f24" stroke-width="1.5" marker-end="url(#arrow-anchor)"/>
+
+              <g class="arch-node" data-layer="depth">
+                <rect x="20" y="227" width="232" height="52" rx="4" fill="#faf9f6" stroke="#624b8f" stroke-width="1.3"/>
+                <rect x="20" y="227" width="5" height="52" rx="2" fill="#624b8f"/>
+                <text x="34" y="246" font-family="Georgia, Liberation Serif, serif" font-size="13" font-weight="700" fill="#151a21">Depth layer</text>
+                <text x="34" y="263" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.7" fill="#434b56">BIS / PSI, burst suppression</text>
+              </g>
+              <path class="arch-edge" data-layer="depth" d="M 252 253 L 276 253" stroke="#624b8f" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+
+              <path class="arch-edge" data-layer="core" d="M 414 148 L 451 148" stroke="#0f4c5c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+
+              <g class="arch-node" data-layer="core">
+                <rect x="454" y="38" width="272" height="240" rx="4" fill="#faf9f6" stroke="#0f4c5c" stroke-width="1.5"/>
+                <rect x="454" y="38" width="272" height="32" rx="4" fill="#e7f0f2"/>
+                <line x1="454" y1="70" x2="726" y2="70" stroke="#b8d2d9" stroke-width="1"/>
+                <text x="468" y="58" font-family="Georgia, Liberation Serif, serif" font-size="13.5" font-weight="700" fill="#0f4c5c">Context interpreter</text>
+
+                <rect x="468" y="84" width="244" height="54" rx="3" fill="#f5f4ef" stroke="#dcd9cf" stroke-width="1"/>
+                <text x="478" y="102" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" font-weight="600" fill="#151a21">Baseline delta detection</text>
+                <text x="478" y="118" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">Compares ECG change against patient's</text>
+                <text x="478" y="131" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">own baseline (ST, bradycardia, T-wave).</text>
+
+                <rect x="468" y="148" width="244" height="56" rx="3" fill="#f5f4ef" stroke="#dcd9cf" stroke-width="1"/>
+                <text x="478" y="166" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" font-weight="600" fill="#151a21">Fixed explainable format</text>
+                <text x="478" y="182" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">Ranked differential citing waveform</text>
+                <text x="478" y="195" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">features, numbers, and explicit uncertainty.</text>
+
+                <rect x="468" y="214" width="244" height="50" rx="3" fill="#fbf0ee" stroke="#e4bbb6" stroke-width="1"/>
+                <text x="478" y="232" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" font-weight="600" fill="#9e2f24">Anchor reinterpretation</text>
+                <text x="478" y="248" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#434b56">Revises on ABGA, labs, or drug response.</text>
+              </g>
+
+              <path class="arch-edge" data-layer="core" d="M 726 148 L 763 148" stroke="#0f4c5c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+
+              <g class="arch-node" data-layer="core">
+                <rect x="766" y="38" width="254" height="240" rx="4" fill="#0f151d" stroke="#243140" stroke-width="1.4"/>
+                <text x="782" y="63" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="10" fill="#7cc9ea">EXISTING OR DESKTOP</text>
+                <text x="782" y="83" font-family="Georgia, Liberation Serif, serif" font-size="13.5" font-weight="700" fill="#e6edf4">Passive presentation</text>
+                <text x="782" y="100" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#a4b3c4">No dedicated terminal; no manual query.</text>
+
+                <rect x="782" y="116" width="222" height="36" rx="3" fill="#17202b" stroke="#2a3a4c" stroke-width="1"/>
+                <text x="792" y="132" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" fill="#e6ab42">v1  Provisional reading</text>
+                <text x="792" y="145" font-family="-apple-system, Liberation Sans, sans-serif" font-size="9.8" fill="#899bb0">Preserved in version history</text>
+
+                <rect x="782" y="160" width="222" height="44" rx="3" fill="#1b2633" stroke="#5b8799" stroke-width="1.2"/>
+                <text x="792" y="176" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.8" fill="#e6edf4">v2  Anchored revision</text>
+                <text x="792" y="191" font-family="-apple-system, Liberation Sans, sans-serif" font-size="9.8" fill="#a4b3c4">Reports what changed and why</text>
+
+                <line x1="782" y1="220" x2="1004" y2="220" stroke="#243140" stroke-width="1"/>
+                <text x="782" y="239" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#e6edf4" font-weight="600">Clinician retains judgment</text>
+                <text x="782" y="256" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.4" fill="#899bb0">and full clinical responsibility.</text>
+              </g>
+
+              <path class="arch-edge" data-layer="lab" d="M 136 216 L 136 312 L 590 312 L 590 280" fill="none" stroke="#9e2f24" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arrow-anchor)"/>
+              <rect class="arch-node" data-layer="lab" x="196" y="299" width="374" height="24" rx="3" fill="#fbf0ee" stroke="#e4bbb6" stroke-width="1"/>
+              <text class="arch-node" data-layer="lab" x="208" y="314.5" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.2" fill="#9e2f24">Hard data trigger (ABGA, labs, drug response) -&gt; revise v(n+1)</text>
+            </svg>
+          </div>
+          <figcaption class="figure-caption" id="fig2-caption">
+            <strong>Figure 2.</strong> Four-layer input architecture and versioned anchor reinterpretation loop. Use the filter buttons above or click a table row below to trace each layer through the adapter boundary.
+          </figcaption>
+        </figure>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table" aria-label="Four input layers specification">
+            <thead>
+              <tr>
+                <th scope="col">Input layer</th>
+                <th scope="col">Parameters read</th>
+                <th scope="col">Role in intraoperative interpretation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-layer-row="patient" tabindex="0">
+                <td class="layer-name-cell"><span class="layer-swatch" style="background:#1e7d53;"></span>Patient layer</td>
+                <td class="param-list">Per-lead ST, arrhythmia flags, arterial pressure, PPV, SpO2, EtCO2</td>
+                <td>Starts from parameters the bedside monitor already computes rather than raw waveforms. Detects ECG abnormalities and establishes change from the patient's own baseline snapshot.</td>
+              </tr>
+              <tr data-layer-row="machine" tabindex="0">
+                <td class="layer-name-cell"><span class="layer-swatch" style="background:#0f4c5c;"></span>Machine layer</td>
+                <td class="param-list">Ventilator mode, tidal volume, PEEP, airway pressure, agent concentration / MAC</td>
+                <td>Supplies ventilation and volatile-agent context when hemodynamic or rhythm changes coincide with airway pressure shifts, ventilation changes, or anesthetic delivery.</td>
+              </tr>
+              <tr data-layer-row="lab" tabindex="0">
+                <td class="layer-name-cell"><span class="layer-swatch" style="background:#9e2f24;"></span>Lab layer</td>
+                <td class="param-list">ABGA and laboratory values</td>
+                <td>Serves as the diagnostic anchor. Cross-checks provisional waveform readings against objective biochemical data and triggers versioned reinterpretation whenever results arrive.</td>
+              </tr>
+              <tr data-layer-row="depth" tabindex="0">
+                <td class="layer-name-cell"><span class="layer-swatch" style="background:#624b8f;"></span>Depth layer</td>
+                <td class="param-list">BIS / PSI, burst suppression</td>
+                <td>Provides anesthetic depth context specifically relevant to bradycardia and hypotension differentials during surgery.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="arch-notes-row">
+          <div class="arch-note">
+            <h3>Collect everything, interpret selectively</h3>
+            <p>All four layers are recorded continuously so baseline context and pre-event trends are available when an ECG abnormality occurs. Interpretation surfaces selectively when clinically triggered rather than flooding the clinician with constant commentary.</p>
+          </div>
+          <div class="arch-note">
+            <h3>Vendor-neutral from day one</h3>
+            <p>The internal data model does not mirror any single monitor manufacturer's schema. Monitor vendors connect through dedicated adapters, keeping interpretation logic decoupled from specific bedside hardware.</p>
+          </div>
+        </div>
+
+        <div class="reinterp-band">
+          <div class="reinterp-head">
+            <h3>Anchor reinterpretation and explainable log</h3>
+            <p>Intraoperative information arrives asynchronously. Aegis writes every interpretation in a fixed explainable log entry citing the exact features and numbers it rests on, then revises and preserves earlier versions whenever hard data returns.</p>
+          </div>
+          <div class="reinterp-steps">
+            <div class="reinterp-step">
+              <div class="reinterp-stage-tag">Provisional reading (v1)</div>
+              <h4>Baseline-delta differential</h4>
+              <p>When ST changes, bradycardia, arrhythmia, or T-wave inversion appear, Aegis computes the delta from the patient's baseline snapshot and states a ranked differential with explicit uncertainty.</p>
+            </div>
+            <div class="reinterp-step">
+              <div class="reinterp-stage-tag">Hard data arrives</div>
+              <h4>Cross-check against anchor</h4>
+              <p>New ABGA values, laboratory results, or observed drug responses enter the internal record and test the provisional hypotheses against objective measurements.</p>
+            </div>
+            <div class="reinterp-step">
+              <div class="reinterp-stage-tag">Auditable revision (v2+)</div>
+              <h4>Report what changed and why</h4>
+              <p>The interpretation is revised and explicitly reports what changed and why. Earlier versions are preserved intact so the clinician can trace how reasoning evolved.</p>
+            </div>
+          </div>
+
+          <!-- Ranked Differential Diagnosis Log Visual (Clinical Monitor Readout) -->
+          <figure class="ddx-figure" aria-labelledby="fig3-caption">
+            <div class="ddx-readout">
+              <div class="ddx-bar">
+                <div class="ddx-bar-left">
+                  <span class="ddx-title">RANKED DIFFERENTIAL DIAGNOSIS LOG · ENTRY #04</span>
+                  <span class="mon-tag mon-tag-example">SYNTHETIC EXAMPLE READOUT</span>
+                </div>
+                <div class="ddx-rev-switch" role="group" aria-label="Inspect log revision">
+                  <button type="button" class="ddx-rev-btn" data-ddx-rev="v2" aria-pressed="true">v2 Current (Post-ABGA)</button>
+                  <button type="button" class="ddx-rev-btn" data-ddx-rev="v1" aria-pressed="false">v1 Archived (Pre-ABGA)</button>
+                </div>
+              </div>
+
+              <div class="ddx-trigger-strip">
+                <div class="ddx-trigger-line">
+                  <span class="ddx-trigger-event">TRIGGER DELTA: Sinus bradycardia HR 44 bpm (Δ -24 vs. BL 68) + ST-V5 Δ -0.14 mV (vs. BL 0.00)</span>
+                  <span class="ddx-trigger-time" id="ddx-timestamp">CASE T+01:24 · REV v2 (v1 archived)</span>
+                </div>
+                <div class="ddx-context-grid">
+                  <div class="ddx-ctx-box ctx-patient">
+                    <span class="ddx-ctx-lbl">PATIENT LAYER</span>
+                    <span class="ddx-ctx-val num">ABP 76/44 (55) · PPV 15% · SpO2 99% · EtCO2 33</span>
+                  </div>
+                  <div class="ddx-ctx-box ctx-machine">
+                    <span class="ddx-ctx-lbl">MACHINE LAYER</span>
+                    <span class="ddx-ctx-val num">VCV · Vt 450 · PEEP 5 · Paw 19 · Sevo 1.4 MAC</span>
+                  </div>
+                  <div class="ddx-ctx-box ctx-lab">
+                    <span class="ddx-ctx-lbl">LAB ANCHOR (ABGA)</span>
+                    <span class="ddx-ctx-val num" id="ddx-lab-val">K+ 4.3 · Hb 10.8 · pH 7.37 · Lac 1.4</span>
+                  </div>
+                  <div class="ddx-ctx-box ctx-depth">
+                    <span class="ddx-ctx-lbl">DEPTH LAYER</span>
+                    <span class="ddx-ctx-val num">BIS 29 (BL 46) · Burst supp. 12%</span>
+                  </div>
+                </div>
+              </div>
+
+              <ol class="ddx-entries" id="ddx-entries" aria-live="polite">
+                <li class="ddx-row rank-primary">
+                  <div class="ddx-rank-num num">#1<span class="ddx-rank-sub">RANK</span></div>
+                  <div>
+                    <div class="ddx-row-head">
+                      <span class="ddx-cause">Excessive anesthetic depth driving bradycardia and hypotension</span>
+                      <span class="ddx-status-pill pill-primary">PRIMARY WORKING CAUSE</span>
+                    </div>
+                    <p class="ddx-rationale">Deep volatile anesthesia with active burst suppression accounts for concurrent vagotonic bradycardia and systemic hypotension.</p>
+                    <div class="evidence-chips">
+                      <span class="ev-chip"><span class="ev-src ev-src-depth">DEPTH</span>BIS 29 (Δ -17 vs. BL 46)</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-depth">DEPTH</span>Burst suppression 12%</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-machine">MACHINE</span>Sevo 1.4 MAC</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-patient">PATIENT</span>HR 44 bpm, MAP 55 mmHg</span>
+                    </div>
+                  </div>
+                </li>
+                <li class="ddx-row rank-secondary">
+                  <div class="ddx-rank-num num">#2<span class="ddx-rank-sub">RANK</span></div>
+                  <div>
+                    <div class="ddx-row-head">
+                      <span class="ddx-cause">Supply-demand myocardial ischemia secondary to hypotension</span>
+                      <span class="ddx-status-pill pill-secondary">ACTIVE SECONDARY RISK</span>
+                    </div>
+                    <p class="ddx-rationale">New ST-V5 depression coincides with reduced perfusion pressure and elevated pulse pressure variation; returned hemoglobin argues against acute severe anemia as sole driver.</p>
+                    <div class="evidence-chips">
+                      <span class="ev-chip"><span class="ev-src ev-src-patient">PATIENT</span>ST-V5 Δ -0.14 mV vs. BL</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-patient">PATIENT</span>MAP 55 mmHg, PPV 15%</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-lab">LAB</span>Hb 10.8 g/dL, Lac 1.4 mmol/L</span>
+                    </div>
+                  </div>
+                </li>
+                <li class="ddx-row rank-deprioritized">
+                  <div class="ddx-rank-num num">#3<span class="ddx-rank-sub">RANK</span></div>
+                  <div>
+                    <div class="ddx-row-head">
+                      <span class="ddx-cause">Electrolyte or acid-base conduction abnormality</span>
+                      <span class="ddx-status-pill pill-excluded">DEPRIORITIZED BY ANCHOR</span>
+                    </div>
+                    <p class="ddx-rationale">Ranked #2 in provisional v1 prior to lab arrival; normal serum potassium and arterial pH exclude hyperkalemia and severe acidosis.</p>
+                    <div class="evidence-chips">
+                      <span class="ev-chip"><span class="ev-src ev-src-lab">LAB</span>ABGA K+ 4.3 mmol/L</span>
+                      <span class="ev-chip"><span class="ev-src ev-src-lab">LAB</span>pH 7.37</span>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="ddx-footer-blocks">
+                <div class="ddx-note-box is-uncertainty" id="ddx-uncertainty">
+                  <strong>Explicit uncertainty:</strong> ST-V5 depression may be purely demand-related from hypotension or reflect underlying coronary ischemia; reassess ST delta after depth adjustment and hemodynamic response. Clinical decisions remain the clinician's.
+                </div>
+                <div class="ddx-note-box is-audit" id="ddx-audit">
+                  <strong>WHAT CHANGED (v1 -> v2):</strong> ABGA anchor arrived (K+ 4.3, Hb 10.8, pH 7.37). Electrolyte cause moved #2 -> #3; supply-demand ischemia promoted #3 -> #2 with severe anemia excluded. Earlier v1 entry preserved intact.
+                </div>
+              </div>
+
+              <div class="ddx-disclaimer-strip">
+                <span>EXAMPLE ENTRY ONLY · SYNTHETIC MONITOR &amp; LAB VALUES (NOT REAL PATIENT DATA)</span>
+                <span>FIXED EXPLAINABLE FORMAT · NO BLACK BOX</span>
+              </div>
+            </div>
+            <figcaption class="figure-caption" id="fig3-caption">
+              <strong>Figure 3.</strong> Example ranked differential diagnosis log entry styled as an OR monitor readout using <strong>synthetic example values</strong>. Illustrates cited cross-layer evidence across Patient, Machine, Lab, and Depth streams, explicit uncertainty, and versioned reinterpretation (toggle between v2 current and preserved v1 provisional above).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles" class="section">
+      <div class="container section-grid">
+        <div>
+          <h2 class="section-heading">Design principles</h2>
+          <p class="section-aside-note">Five structural constraints govern data handling, interpretation format, and revision behavior across the project.</p>
+        </div>
+
+        <ol class="principles-list">
+          <li class="principle-item">
+            <h3 class="principle-title">Baseline delta, not absolute values</h3>
+            <div>
+              <p class="principle-body">Bedside monitor filters distort ST segments, making isolated absolute thresholds unreliable across patients and filter modes. The unit of judgment is the change from the patient's own baseline snapshot.</p>
+              <svg class="delta-inline-svg" viewBox="0 0 436 54" role="img" aria-label="Schematic illustrating measurement of ST change as delta from patient baseline snapshot rather than an absolute value">
+                <rect x="0.5" y="0.5" width="435" height="53" rx="3" fill="#faf9f6" stroke="#dcd9cf"/>
+                <line x1="16" y1="34" x2="176" y2="34" stroke="#bdb9ac" stroke-width="1" stroke-dasharray="3 3"/>
+                <path d="M 18 34 L 46 34 L 51 39 L 56 11 L 61 44 L 66 34 L 84 34 C 91 34 95 24 102 24 C 109 24 113 34 122 34 L 164 34" fill="none" stroke="#666f7a" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <path d="M 18 34 L 46 34 L 51 39 L 56 11 L 61 44 L 66 25 L 86 25 C 93 25 97 16 104 16 C 111 16 115 34 124 34 L 164 34" fill="none" stroke="#0f4c5c" stroke-width="1.8"/>
+                <line x1="76" y1="25" x2="76" y2="34" stroke="#9e2f24" stroke-width="1.5"/>
+                <text x="184" y="23" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.6" font-weight="600" fill="#151a21">Unit of judgment: Delta vs. baseline</text>
+                <text x="184" y="38" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.5" fill="#666f7a">Accounts for monitor ST filter distortion</text>
+              </svg>
+            </div>
+          </li>
+
+          <li class="principle-item">
+            <h3 class="principle-title">ABGA as the anchor</h3>
+            <div>
+              <p class="principle-body">Blood gas and laboratory values cross-check waveform interpretation so the same ECG morphology yields a different conclusion depending on objective biochemistry.</p>
+              <div class="principle-micro">
+                <div class="anchor-pair" aria-label="ABGA anchor contrast example">
+                  <div class="anchor-branch branch-act">Peaked T waves + <strong>K+ 6.2</strong> -&gt; <strong>Act</strong></div>
+                  <div class="anchor-branch branch-exclude">Peaked T waves + <strong>K+ 4.0</strong> -&gt; <strong>Not hyperkalemia</strong></div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="principle-item">
+            <h3 class="principle-title">No black box</h3>
+            <div>
+              <p class="principle-body">Every interpretation cites the specific waveform features and underlying numbers it rests on, output in a fixed explainable format so the clinician can inspect every premise immediately.</p>
+            </div>
+          </li>
+
+          <li class="principle-item">
+            <h3 class="principle-title">Explicit uncertainty and clinician authority</h3>
+            <div>
+              <p class="principle-body">Uncertainty is stated explicitly whenever data is incomplete or differentials remain open. Clinical decisions remain the clinician's.</p>
+            </div>
+          </li>
+
+          <li class="principle-item">
+            <h3 class="principle-title">Anchor reinterpretation with preserved history</h3>
+            <div>
+              <p class="principle-body">A provisional interpretation is revised each time hard data arrives (ABGA, laboratory values, or drug response). Every revision must report what changed and why, and earlier versions are kept.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="validation" class="section section-band">
+      <div class="container">
+        <div class="validation-intro">
+          <div>
+            <h2 class="section-heading">Validation</h2>
+            <p class="section-aside-note">Staged across three phases, reported without omitting failures. No patient-facing clinical use occurs before earlier phases establish interpretation accuracy.</p>
+          </div>
+          <div class="prose">
+            <p>Evaluation criteria were set strictly from the start. Phase 0 is complete and is currently reported as <strong>not passing overall</strong>; Phase 1 is in design on real VitalDB intraoperative recordings; Phase 2 is planned as a single-OR shadow pilot.</p>
+          </div>
+        </div>
+
+        <div class="phase-progress-bar" aria-label="Validation phase status overview">
+          <div class="progress-cell" id="status-validation-overview-phase-0">
+            <span class="phase-chip chip-fail">PHASE 0: COMPLETE, NOT PASSING OVERALL</span>
+            <div class="progress-phase-name">Synthetic counterfactuals</div>
+            <div class="progress-phase-sub"><span class="num">28</span> scenarios evaluated under strict criteria; one calcium criterion failed.</div>
+          </div>
+          <div class="progress-cell" id="status-validation-overview-phase-1">
+            <span class="phase-chip chip-design">PHASE 1: IN DESIGN</span>
+            <div class="progress-phase-name">Retrospective VitalDB</div>
+            <div class="progress-phase-sub"><span class="num">3,227</span> cases, <span class="num">8,675</span> blood gas draws, and <span class="num">215</span> ST episodes prepared.</div>
+          </div>
+          <div class="progress-cell" id="status-validation-overview-phase-2">
+            <span class="phase-chip chip-planned">PHASE 2: PLANNED</span>
+            <div class="progress-phase-name">Live shadow pilot</div>
+            <div class="progress-phase-sub">One operating room; Philips IntelliVue monitor data export in preparation.</div>
+          </div>
+        </div>
+
+        <div class="phase-ledger">
+          <article class="phase-entry" id="validation-phase-0">
+            <div class="phase-meta">
+              <h3>Phase 0: Synthetic scenario evaluation</h3>
+              <div class="phase-badges">
+                <span class="phase-chip chip-fail" id="status-phase-0-chip">PHASE 0: COMPLETE, NOT PASSING OVERALL</span>
+              </div>
+              <p class="phase-scope-note"><span class="num">28</span> scenarios<br>Counterfactual scenario pairs</p>
+            </div>
+
+            <div class="phase-content">
+              <p>Synthetic evaluation of LLM clinical interpretation scored using <strong>counterfactual scenario pairs</strong>: pairs of cases identical in every input except one single variable (for example, changing only the ABGA potassium). This tests whether the interpretation genuinely responds to the clinical anchor rather than reciting generic textbook templates.</p>
+
+              <div class="honest-finding" id="status-phase-0-finding" role="note" aria-label="Phase 0 evaluation failure disclosure">
+                <p class="honest-finding-title">REPORTED RESULT: NOT PASSING OVERALL</p>
+                <p>The evaluation criteria were deliberately strict, and the current Phase 0 result is reported as not passing overall: <strong>one criterion failed on a calcium case where the model asserted a single-cause explanation</strong>. Both the evaluation methodology and the failure are documented as part of the research output, not hidden.</p>
+              </div>
+
+              <figure class="phase-diagram">
+                <svg viewBox="0 0 680 128" role="img" aria-label="Diagram of counterfactual scenario pair scoring in Phase 0 where two scenarios share identical baseline and monitor context and differ in one variable such as ABGA potassium">
+                  <rect x="0" y="0" width="680" height="128" fill="#faf9f6"/>
+                  <rect x="16" y="24" width="176" height="80" rx="3" fill="#f3f1eb" stroke="#bdb9ac"/>
+                  <text x="28" y="45" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#151a21">IDENTICAL CONTEXT</text>
+                  <text x="28" y="63" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">Same baseline snapshot,</text>
+                  <text x="28" y="78" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">monitor parameters,</text>
+                  <text x="28" y="93" font-family="-apple-system, Liberation Sans, sans-serif" font-size="11" fill="#434b56">machine, and depth.</text>
+
+                  <path d="M 192 50 L 234 38" stroke="#434b56" stroke-width="1.3"/>
+                  <path d="M 192 78 L 234 90" stroke="#434b56" stroke-width="1.3"/>
+
+                  <rect x="234" y="16" width="184" height="40" rx="3" fill="#fbf0ee" stroke="#e4bbb6"/>
+                  <text x="245" y="33" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#9e2f24">Pair A: single variable X1</text>
+                  <text x="245" y="48" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.5" fill="#434b56">e.g. ABGA K+ 6.2</text>
+
+                  <rect x="234" y="72" width="184" height="40" rx="3" fill="#e7f0f2" stroke="#b8d2d9"/>
+                  <text x="245" y="89" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#0f4c5c">Pair B: single variable X2</text>
+                  <text x="245" y="104" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.5" fill="#434b56">e.g. ABGA K+ 4.0</text>
+
+                  <path d="M 418 36 L 440 54" stroke="#434b56" stroke-width="1.3"/>
+                  <path d="M 418 92 L 440 74" stroke="#434b56" stroke-width="1.3"/>
+
+                  <rect x="440" y="20" width="226" height="88" rx="3" fill="#faf9f6" stroke="#9e2f24" stroke-width="1.2"/>
+                  <text x="451" y="41" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.8" font-weight="600" fill="#9e2f24">STRICT PAIR SCORING (28 SCENARIOS)</text>
+                  <text x="451" y="59" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#151a21">Tests anchor sensitivity and</text>
+                  <text x="451" y="74" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.8" fill="#151a21">differential breadth.</text>
+                  <text x="451" y="94" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="8.8" fill="#9e2f24">Fail: calcium single-cause assertion</text>
+                </svg>
+              </figure>
+            </div>
+          </article>
+
+          <article class="phase-entry" id="validation-phase-1">
+            <div class="phase-meta">
+              <h3>Phase 1: Retrospective VitalDB evaluation</h3>
+              <div class="phase-badges">
+                <span class="phase-chip chip-design" id="status-phase-1-chip">PHASE 1: IN DESIGN</span>
+              </div>
+              <p class="phase-scope-note">Real recorded OR data<br>Objective lab scoring</p>
+            </div>
+
+            <div class="phase-content">
+              <p>Retrospective validation on real recorded intraoperative cases from <strong>VitalDB</strong>. Each case snapshot is built from the <strong>30 minutes</strong> of monitor values preceding a blood gas draw. Interpretations are scored against the actual subsequent laboratory result rather than a human-written answer key, avoiding subjective grading bias.</p>
+
+              <div class="phase-metrics-strip" id="status-phase-1-metrics" aria-label="Prepared VitalDB evaluation material">
+                <div class="metric-cell">
+                  <div class="metric-val num">3,227</div>
+                  <div class="metric-lbl">Prepared cases</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-val num">8,675</div>
+                  <div class="metric-lbl">Blood gas draws</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-val num">215</div>
+                  <div class="metric-lbl">ST episodes</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-val num">30 min</div>
+                  <div class="metric-lbl">Pre-draw window</div>
+                </div>
+              </div>
+
+              <figure class="phase-diagram">
+                <svg viewBox="0 0 680 102" role="img" aria-label="Timeline showing 30 minutes of VitalDB monitor values preceding a blood gas draw used to build a case snapshot scored against the actual lab result">
+                  <rect x="0" y="0" width="680" height="102" fill="#faf9f6"/>
+                  <line x1="16" y1="54" x2="664" y2="54" stroke="#bdb9ac" stroke-width="1.5"/>
+                  <rect x="18" y="34" width="318" height="40" rx="3" fill="#e7f0f2" stroke="#0f4c5c" stroke-width="1.3"/>
+                  <text x="30" y="51" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#0f4c5c">30 MINUTES PRE-DRAW MONITOR VALUES</text>
+                  <text x="30" y="65" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#434b56">Case snapshot assembled from recorded VitalDB stream</text>
+
+                  <circle cx="366" cy="54" r="6" fill="#9e2f24"/>
+                  <line x1="366" y1="16" x2="366" y2="48" stroke="#9e2f24" stroke-width="1.2"/>
+                  <text x="376" y="26" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.2" font-weight="600" fill="#9e2f24">ABGA DRAW (t = 0)</text>
+
+                  <rect x="402" y="34" width="262" height="40" rx="3" fill="#faf4e8" stroke="#e3cea9" stroke-width="1.3"/>
+                  <text x="414" y="51" font-family="ui-monospace, SF Mono, Liberation Mono, monospace" font-size="9.5" font-weight="600" fill="#855714">OBJECTIVE LAB SCORING</text>
+                  <text x="414" y="65" font-family="-apple-system, Liberation Sans, sans-serif" font-size="10.2" fill="#434b56">Scored against actual lab result, not human key</text>
+                </svg>
+              </figure>
+            </div>
+          </article>
+
+          <article class="phase-entry" id="validation-phase-2">
+            <div class="phase-meta">
+              <h3>Phase 2: Live shadow pilot</h3>
+              <div class="phase-badges">
+                <span class="phase-chip chip-planned" id="status-phase-2-chip">PHASE 2: PLANNED</span>
+              </div>
+              <p class="phase-scope-note">One operating room<br>Philips IntelliVue export</p>
+            </div>
+
+            <div class="phase-content">
+              <p>A live shadow pilot in <strong>one operating room</strong> to observe real-time stream handling, latency, and desktop ergonomics under actual surgical workflow. A <strong>Philips IntelliVue</strong> monitor data export path is currently under preparation.</p>
+              <div class="safety-gate-note">
+                <strong>Pre-clinical gate:</strong> No patient-facing use will take place before Phases 0 and 1 establish interpretation accuracy.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="outputs" class="section">
+      <div class="container section-grid">
+        <div>
+          <h2 class="section-heading">Research outputs</h2>
+          <p class="section-aside-note">Three manuscripts and technical notes currently in progress, covering empirical prediction, data quality, and evaluation methodology.</p>
+        </div>
+
+        <table class="outputs-table" aria-label="Research outputs in progress">
+          <tbody>
+            <tr id="output-anchor-validation">
+              <td class="output-title">Anchor validation study</td>
+              <td class="output-status"><span class="phase-chip chip-design" id="status-output-anchor-validation">IN PROGRESS</span></td>
+              <td class="output-desc">Tests whether a previous blood gas result is the strongest single predictor of the next abnormality, and examines what surrounding monitor context adds.</td>
+            </tr>
+            <tr id="output-vitaldb-preprocessing">
+              <td class="output-title">VitalDB preprocessing methodology note</td>
+              <td class="output-status"><span class="phase-chip chip-design" id="status-output-vitaldb-preprocessing">IN PROGRESS</span></td>
+              <td class="output-desc">A structured catalog of data pitfalls found in VitalDB recordings, accompanied by reproduction scripts.</td>
+            </tr>
+            <tr id="output-phase0-methodology">
+              <td class="output-title">Phase 0 evaluation methodology paper</td>
+              <td class="output-status"><span class="phase-chip chip-design" id="status-output-phase0-methodology">IN PROGRESS</span></td>
+              <td class="output-desc">Describes counterfactual-pair scoring for LLM clinical interpretation, including full reporting of the strict criteria and the not-passing result.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-notice" role="note" aria-label="Clinical non-use and medical device disclaimer">
+        <p class="footer-notice-head">
+          <svg class="footer-notice-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1.5L14.8 13.5H1.2L8 1.5Z" stroke="#9e2f24" stroke-width="1.4" stroke-linejoin="round"/>
+            <line x1="8" y1="6" x2="8" y2="9.6" stroke="#9e2f24" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="8" cy="11.6" r="0.8" fill="#9e2f24"/>
+          </svg>
+          <span>NOT A MEDICAL DEVICE · NOT FOR CLINICAL USE</span>
+        </p>
+        <p>Aegis is an experimental personal research project under staged offline evaluation. It is <strong>not a medical device</strong> and is <strong>not for clinical use</strong>; it is neither cleared nor intended for clinical diagnosis, patient monitoring, or patient-facing care. Clinical judgment and responsibility remain solely with the clinician.</p>
+      </div>
+
+      <div class="footer-colophon">
+        <div>
+          <p class="footer-brand">Aegis</p>
+          <p class="footer-origin">Personal research project by an anesthesia resident exploring context-aware intraoperative ECG interpretation on the existing operating room desktop.</p>
+        </div>
+        <div class="footer-links" aria-label="Footer navigation">
+          <a href="#top">Top</a>
+          <a href="#architecture">Four layers</a>
+          <a href="#validation">Validation status</a>
+          <a href="#outputs">Research outputs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Hero Counterfactual Anchor Switcher (Figure 1) */
+      var heroStates = {
+        v1: {
+          anchorHtml: 'ABGA pending<span class="layer-cell-sub">Prior K+ 4.2 (T-55m)</span>',
+          anchorClass: 'layer-cell-val val-amber',
+          badgeText: 'v1 Provisional / pre-ABGA',
+          badgeClass: 'rev-badge rev-provisional',
+          historyText: 'Versions stored: v1',
+          diffs: [
+            {
+              rank: '#1',
+              heading: 'Hyperkalemia',
+              tag: 'Provisional candidate',
+              detail: 'Cited evidence: Lead II peaked T waves relative to patient baseline snapshot; hemodynamics stable (ABP 114/68, HR 66). Requires ABGA potassium to confirm or exclude.'
+            },
+            {
+              rank: '#2',
+              heading: 'Non-hyperkalemic repolarization change',
+              tag: 'Alternate differential',
+              detail: 'Cited context: ST-II +0.05 mV vs. baseline with stable VCV ventilation (EtCO2 36, Sevo 1.0 MAC) and adequate depth (BIS 45) while awaiting lab anchor.'
+            }
+          ],
+          uncertainty: '<strong>Explicit uncertainty:</strong> High prior to ABGA arrival. Waveform features alone do not confirm serum potassium. Clinical decisions remain the clinician\'s.',
+          revlog: '<strong>Revision log (v1):</strong> Initial provisional interpretation recorded on baseline-delta trigger. Earlier versions are preserved when hard data arrives.'
+        },
+        v2a: {
+          anchorHtml: 'ABGA K+ 6.2<span class="layer-cell-sub" style="color:#ef6461;">pH 7.32 · Act</span>',
+          anchorClass: 'layer-cell-val val-red',
+          badgeText: 'v2a Revised / ABGA K+ 6.2 — ACT',
+          badgeClass: 'rev-badge rev-act',
+          historyText: 'Versions stored: v1 (preserved), v2a',
+          diffs: [
+            {
+              rank: '#1',
+              heading: 'Hyperkalemia',
+              tag: 'Act (anchor confirmed)',
+              detail: 'Cited evidence: Lead II peaked T waves relative to patient baseline cross-checked against ABGA K+ 6.2 mmol/L (pH 7.32). Concordant ECG change and potassium anchor indicate action.'
+            },
+            {
+              rank: '#2',
+              heading: 'Concurrent physiological context',
+              tag: 'Ongoing watch',
+              detail: 'Cited context: track per-lead ST, ABP 114/68 (PPV 7%), ventilator settings (VCV, EtCO2 36), and BIS 45 alongside drug response and repeat ABGA.'
+            }
+          ],
+          uncertainty: '<strong>Explicit uncertainty:</strong> Reduced by concordant ABGA K+ 6.2 anchor; follow-up labs and drug response will trigger further revision. Clinical decisions remain the clinician\'s.',
+          revlog: '<strong>What changed from v1 and why:</strong> Hyperkalemia moved from provisional candidate to actionable primary finding because hard data arrived (ABGA K+ 6.2) corroborating the peaked T-wave delta. Version v1 retained.'
+        },
+        v2b: {
+          anchorHtml: 'ABGA K+ 4.0<span class="layer-cell-sub" style="color:#57b6df;">pH 7.38 · Ruled out</span>',
+          anchorClass: 'layer-cell-val val-cyan',
+          badgeText: 'v2b Revised / ABGA K+ 4.0 — NOT HYPERKALEMIA',
+          badgeClass: 'rev-badge rev-ruled-out',
+          historyText: 'Versions stored: v1 (preserved), v2b',
+          diffs: [
+            {
+              rank: '#1',
+              heading: 'Non-hyperkalemic causes of T-wave change',
+              tag: 'Primary open differential',
+              detail: 'Cited evidence: peaked T waves vs. baseline persist while ABGA K+ 4.0 mmol/L (pH 7.38) excludes hyperkalemia. Re-evaluate per-lead ST trend, ABP 114/68, ventilation, and BIS 45.'
+            },
+            {
+              rank: '#2',
+              heading: 'Hyperkalemia',
+              tag: 'Excluded by ABGA anchor',
+              detail: 'Cited evidence: ABGA K+ 4.0 rules out hyperkalemia despite identical ECG morphology and monitor values to the K+ 6.2 scenario.'
+            }
+          ],
+          uncertainty: '<strong>Explicit uncertainty:</strong> Hyperkalemia is excluded, but the underlying cause of the peaked T waves remains open and requires clinical correlation. Clinical decisions remain the clinician\'s.',
+          revlog: '<strong>What changed from v1 and why:</strong> Hyperkalemia removed as active cause because hard data arrived (ABGA K+ 4.0) contradicting the provisional hypothesis under identical monitor inputs. Version v1 retained.'
+        }
+      };
+
+      var tabs = document.querySelectorAll('.scenario-btn');
+      var anchorVal = document.getElementById('anchor-cell-val');
+      var badge = document.getElementById('interp-badge');
+      var historyEl = document.getElementById('interp-history');
+      var diffList = document.getElementById('interp-diff-list');
+      var uncertaintyEl = document.getElementById('interp-uncertainty');
+      var revlogEl = document.getElementById('interp-revlog');
+
+      function renderHeroState(key) {
+        var s = heroStates[key];
+        if (!s) return;
+        tabs.forEach(function (btn) {
+          btn.setAttribute('aria-selected', btn.getAttribute('data-state') === key ? 'true' : 'false');
+        });
+        anchorVal.className = s.anchorClass;
+        anchorVal.innerHTML = s.anchorHtml;
+        badge.className = s.badgeClass;
+        badge.textContent = s.badgeText;
+        historyEl.textContent = s.historyText;
+
+        diffList.innerHTML = s.diffs.map(function (d) {
+          return '<li class="diff-item">' +
+            '<span class="diff-rank">' + d.rank + '</span>' +
+            '<div>' +
+              '<div class="diff-heading">' + d.heading + ' <span class="diff-tag">' + d.tag + '</span></div>' +
+              '<div class="diff-detail">' + d.detail + '</div>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+
+        uncertaintyEl.innerHTML = s.uncertainty;
+        revlogEl.innerHTML = s.revlog;
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderHeroState(btn.getAttribute('data-state'));
+        });
+      });
+
+      /* Hero ECG Baseline Toggle */
+      var baselineBtn = document.getElementById('baseline-toggle');
+      var ecgStage = document.getElementById('ecg-stage');
+      if (baselineBtn && ecgStage) {
+        baselineBtn.addEventListener('click', function () {
+          var isOn = baselineBtn.getAttribute('aria-pressed') === 'true';
+          baselineBtn.setAttribute('aria-pressed', isOn ? 'false' : 'true');
+          baselineBtn.textContent = isOn ? 'Baseline: Off' : 'Baseline: On';
+          ecgStage.classList.toggle('baseline-hidden', isOn);
+        });
+      }
+
+      /* Interactive Four-Layer Architecture Diagram + Table Sync (Figure 2) */
+      var archSvg = document.getElementById('arch-svg');
+      var filterBtns = document.querySelectorAll('.layer-filter-btn');
+      var layerRows = document.querySelectorAll('[data-layer-row]');
+
+      function setLayerFocus(layer) {
+        if (!archSvg) return;
+        archSvg.setAttribute('data-focus', layer);
+        filterBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-layer-filter') === layer ? 'true' : 'false');
+        });
+        layerRows.forEach(function (row) {
+          row.classList.toggle('is-highlighted', layer !== 'all' && row.getAttribute('data-layer-row') === layer);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLayerFocus(btn.getAttribute('data-layer-filter'));
+        });
+      });
+
+      layerRows.forEach(function (row) {
+        function toggleRowLayer() {
+          var target = row.getAttribute('data-layer-row');
+          var current = archSvg.getAttribute('data-focus');
+          setLayerFocus(current === target ? 'all' : target);
+        }
+        row.addEventListener('click', toggleRowLayer);
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleRowLayer();
+          }
+        });
+      });
+
+      /* Ranked Differential Diagnosis Log Revision Switcher (Figure 3) */
+      var ddxRevisions = {
+        v2: {
+          timestamp: 'CASE T+01:24 · REV v2 (v1 archived)',
+          labVal: 'K+ 4.3 · Hb 10.8 · pH 7.37 · Lac 1.4',
+          uncertainty: '<strong>Explicit uncertainty:</strong> ST-V5 depression may be purely demand-related from hypotension or reflect underlying coronary ischemia; reassess ST delta after depth adjustment and hemodynamic response. Clinical decisions remain the clinician\'s.',
+          audit: '<strong>WHAT CHANGED (v1 -> v2):</strong> ABGA anchor arrived (K+ 4.3, Hb 10.8, pH 7.37). Electrolyte cause moved #2 -> #3; supply-demand ischemia promoted #3 -> #2 with severe anemia excluded. Earlier v1 entry preserved intact.',
+          entries: [
+            {
+              rank: '#1',
+              rowClass: 'ddx-row rank-primary',
+              cause: 'Excessive anesthetic depth driving bradycardia and hypotension',
+              pillClass: 'ddx-status-pill pill-primary',
+              pillText: 'PRIMARY WORKING CAUSE',
+              rationale: 'Deep volatile anesthesia with active burst suppression accounts for concurrent vagotonic bradycardia and systemic hypotension.',
+              evidence: [
+                { src: 'DEPTH', cls: 'ev-src-depth', text: 'BIS 29 (Δ -17 vs. BL 46)' },
+                { src: 'DEPTH', cls: 'ev-src-depth', text: 'Burst suppression 12%' },
+                { src: 'MACHINE', cls: 'ev-src-machine', text: 'Sevo 1.4 MAC' },
+                { src: 'PATIENT', cls: 'ev-src-patient', text: 'HR 44 bpm, MAP 55 mmHg' }
+              ]
+            },
+            {
+              rank: '#2',
+              rowClass: 'ddx-row rank-secondary',
+              cause: 'Supply-demand myocardial ischemia secondary to hypotension',
+              pillClass: 'ddx-status-pill pill-secondary',
+              pillText: 'ACTIVE SECONDARY RISK',
+              rationale: 'New ST-V5 depression coincides with reduced perfusion pressure and elevated pulse pressure variation; returned hemoglobin argues against acute severe anemia as sole driver.',
+              evidence: [
+                { src: 'PATIENT', cls: 'ev-src-patient', text: 'ST-V5 Δ -0.14 mV vs. BL' },
+                { src: 'PATIENT', cls: 'ev-src-patient', text: 'MAP 55 mmHg, PPV 15%' },
+                { src: 'LAB', cls: 'ev-src-lab', text: 'Hb 10.8 g/dL, Lac 1.4 mmol/L' }
+              ]
+            },
+            {
+              rank: '#3',
+              rowClass: 'ddx-row rank-deprioritized',
+              cause: 'Electrolyte or acid-base conduction abnormality',
+              pillClass: 'ddx-status-pill pill-excluded',
+              pillText: 'DEPRIORITIZED BY ANCHOR',
+              rationale: 'Ranked #2 in provisional v1 prior to lab arrival; normal serum potassium and arterial pH exclude hyperkalemia and severe acidosis.',
+              evidence: [
+                { src: 'LAB', cls: 'ev-src-lab', text: 'ABGA K+ 4.3 mmol/L' },
+                { src: 'LAB', cls: 'ev-src-lab', text: 'pH 7.37' }
+              ]
+            }
+          ]
+        },
+        v1: {
+          timestamp: 'CASE T+01:18 · REV v1 (archived read-only)',
+          labVal: 'ABGA drawn · result pending',
+          uncertainty: '<strong>Explicit uncertainty:</strong> Elevated prior to ABGA arrival. Electrolyte status and hemoglobin are unverified; ST-V5 depression cannot be attributed to depth-induced hypotension alone. Clinical decisions remain the clinician\'s.',
+          audit: '<strong>ARCHIVED ENTRY (v1):</strong> Initial provisional ranking logged on baseline-delta trigger before blood gas returned. Superseded at T+01:24 by v2 and retained intact for audit.',
+          entries: [
+            {
+              rank: '#1',
+              rowClass: 'ddx-row rank-primary',
+              cause: 'Excessive anesthetic depth driving bradycardia and hypotension',
+              pillClass: 'ddx-status-pill pill-primary',
+              pillText: 'PROVISIONAL PRIMARY',
+              rationale: 'Low BIS with burst suppression and elevated MAC align closely with concurrent bradycardia and hypotension.',
+              evidence: [
+                { src: 'DEPTH', cls: 'ev-src-depth', text: 'BIS 29 (Δ -17 vs. BL 46)' },
+                { src: 'DEPTH', cls: 'ev-src-depth', text: 'Burst suppression 12%' },
+                { src: 'MACHINE', cls: 'ev-src-machine', text: 'Sevo 1.4 MAC' },
+                { src: 'PATIENT', cls: 'ev-src-patient', text: 'HR 44 bpm, MAP 55 mmHg' }
+              ]
+            },
+            {
+              rank: '#2',
+              rowClass: 'ddx-row rank-secondary',
+              cause: 'Unverified electrolyte or acid-base disturbance',
+              pillClass: 'ddx-status-pill pill-secondary',
+              pillText: 'PENDING ABGA ANCHOR',
+              rationale: 'Conduction slowing and ST change require biochemical verification before excluding hyperkalemia or metabolic acidosis.',
+              evidence: [
+                { src: 'PATIENT', cls: 'ev-src-patient', text: 'HR Δ -24 bpm, ST-V5 Δ -0.14 mV' },
+                { src: 'LAB', cls: 'ev-src-lab', text: 'ABGA result pending' }
+              ]
+            },
+            {
+              rank: '#3',
+              rowClass: 'ddx-row rank-secondary',
+              cause: 'Supply-demand myocardial ischemia secondary to hypotension',
+              pillClass: 'ddx-status-pill pill-secondary',
+              pillText: 'CONCURRENT DIFFERENTIAL',
+              rationale: 'New ST-V5 depression during MAP 55 mmHg and PPV 15% warrants close tracking alongside hemoglobin once ABGA returns.',
+              evidence: [
+                { src: 'PATIENT', cls: 'ev-src-patient', text: 'ST-V5 Δ -0.14 mV vs. BL' },
+                { src: 'PATIENT', cls: 'ev-src-patient', text: 'MAP 55 mmHg, PPV 15%' }
+              ]
+            }
+          ]
+        }
+      };
+
+      var ddxBtns = document.querySelectorAll('.ddx-rev-btn');
+      var ddxTimestamp = document.getElementById('ddx-timestamp');
+      var ddxLabVal = document.getElementById('ddx-lab-val');
+      var ddxEntries = document.getElementById('ddx-entries');
+      var ddxUncertainty = document.getElementById('ddx-uncertainty');
+      var ddxAudit = document.getElementById('ddx-audit');
+
+      function renderDdxRev(revKey) {
+        var r = ddxRevisions[revKey];
+        if (!r) return;
+        ddxBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-ddx-rev') === revKey ? 'true' : 'false');
+        });
+        ddxTimestamp.textContent = r.timestamp;
+        ddxLabVal.textContent = r.labVal;
+        ddxUncertainty.innerHTML = r.uncertainty;
+        ddxAudit.innerHTML = r.audit;
+
+        ddxEntries.innerHTML = r.entries.map(function (entry) {
+          var chips = entry.evidence.map(function (ev) {
+            return '<span class="ev-chip"><span class="ev-src ' + ev.cls + '">' + ev.src + '</span>' + ev.text + '</span>';
+          }).join('');
+          return '<li class="' + entry.rowClass + '">' +
+            '<div class="ddx-rank-num num">' + entry.rank + '<span class="ddx-rank-sub">RANK</span></div>' +
+            '<div>' +
+              '<div class="ddx-row-head">' +
+                '<span class="ddx-cause">' + entry.cause + '</span>' +
+                '<span class="' + entry.pillClass + '">' + entry.pillText + '</span>' +
+              '</div>' +
+              '<p class="ddx-rationale">' + entry.rationale + '</p>' +
+              '<div class="evidence-chips">' + chips + '</div>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+      }
+
+      ddxBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderDdxRev(btn.getAttribute('data-ddx-rev'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
